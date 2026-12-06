@@ -1,0 +1,1756 @@
+{
+ "version": "L2-021-1",
+ "doc": "Règles de classement de la banque (021/L2). Données, pas code : un style = des listes de jetons par groupe d'étiquettes + des contraintes physiques. Lecture : voir references/styles/banque.md § Règle de classement.",
+ "groups": {
+  "tt": {
+   "p": 0.7,
+   "doc": "genre tagtraum (CD1, CD2, CD2C) ; 0,80 si au moins deux des trois fichiers portent le jeton, 0,55 s'il n'est que dans un seul (vote minoritaire : ne passe jamais seul le seuil)",
+   "single_file_q": 0.55
+  },
+  "aa": {
+   "p": 0.7,
+   "doc": "AllMusic : MAGD (21 genres) et MASD (25 styles), 0,70 ; jeton de MASD seul ou de MAGD seul, +0,10 s'ils concordent"
+  },
+  "lf": {
+   "p": 0.6,
+   "doc": "tags sociaux Last.fm du morceau ; p x min(1, valeur/60) ; p = 0,85 pour les jetons marqués specific"
+  },
+  "ti": {
+   "p": 0.5,
+   "doc": "mot du titre (MSD unique_tracks ; ou titre du site pour les sources hors MSD)"
+  },
+  "mx": {
+   "p": 0.4,
+   "doc": "texte embarqué dans le MIDI (noms de pistes, titre de séquence)"
+  },
+  "mc": {
+   "p": 0.35,
+   "doc": "genre prédit par MidiCaps (classifieur audio sur rendu du MIDI) : étiquette faible ; précision mesurée contre tagtraum sur 6 320 MIDI communs : jazz 0,37 (n=74), reggae 0,38 (n=21), rock 0,64, pop 0,33 (references/styles/bank/calibration-midicaps.json)",
+   "by_genre": {
+    "jazz": 0.35,
+    "reggae": 0.4
+   }
+  },
+  "pd": {
+   "p": 0.6,
+   "doc": "genre déclaré par l'auteur de la partition (MuseScore, PDMX)"
+  },
+  "bn": {
+   "p": 0.9,
+   "doc": "nom du style Band-in-a-Box du fichier (Groove2Groove)"
+  },
+  "sl": {
+   "p": 0.7,
+   "doc": "étiquette du site source (ex. site de piano jazz) : tout le fichier"
+  },
+  "xg": {
+   "p": 0.6,
+   "doc": "genre inscrit dans le nom de fichier XMIDI (source MIDI scrapée) ; un seul groupe, donc exactement au seuil : tout facteur physique < 1 le rejette"
+  }
+ },
+ "threshold": 0.6,
+ "prefilter": 0.3,
+ "margin": 0.1,
+ "tempo": {
+  "soft_factor": 0.8,
+  "far_factor": 0.5,
+  "soft_ratio": 0.15,
+  "far_ratio": 0.35
+ },
+ "feel_soft_factor": 0.6,
+ "veto_factor": 0.3,
+ "styles": {
+  "swing": {
+   "tier": "E1",
+   "tt": [
+    "jazz"
+   ],
+   "aa": [
+    "jazz",
+    "jazz_classic",
+    "big_band"
+   ],
+   "lf": [
+    "jazz",
+    "swing",
+    "big band",
+    "bebop",
+    "bop",
+    "hard bop",
+    "cool jazz",
+    "vocal jazz",
+    "jazz vocal",
+    "jazz piano",
+    "jazz standards",
+    "jazz guitar",
+    "trad jazz"
+   ],
+   "ti": [
+    "swing"
+   ],
+   "mc": [
+    "jazz",
+    "swing"
+   ],
+   "pd": [
+    "jazz",
+    "swing",
+    "jazz swing",
+    "bebop",
+    "big band"
+   ],
+   "sl": [
+    "jazz"
+   ],
+   "veto_lf": [
+    "acid jazz",
+    "nu jazz",
+    "smooth jazz",
+    "jazz fusion",
+    "free jazz",
+    "jazz rap",
+    "jazz funk",
+    "jazz-funk",
+    "latin jazz",
+    "bossa",
+    "gypsy",
+    "manouche",
+    "dixieland",
+    "electro"
+   ],
+   "meter": [
+    "4/4"
+   ],
+   "feel": [
+    "ternary"
+   ],
+   "feel_hard": true,
+   "tempo": [
+    80,
+    320
+   ],
+   "xg": [
+    "jazz"
+   ]
+  },
+  "ballad": {
+   "tier": "E1",
+   "tt": [
+    "jazz"
+   ],
+   "aa": [
+    "jazz",
+    "jazz_classic",
+    "big_band"
+   ],
+   "lf": [
+    "jazz",
+    "jazz ballad",
+    "jazz ballads",
+    "vocal jazz",
+    "jazz vocal",
+    "jazz piano",
+    "jazz standards",
+    "jazz guitar"
+   ],
+   "ti": [
+    "ballad"
+   ],
+   "mc": [
+    "jazz"
+   ],
+   "pd": [
+    "jazz ballad"
+   ],
+   "sl": [
+    "jazz"
+   ],
+   "veto_lf": [
+    "acid jazz",
+    "nu jazz",
+    "smooth jazz",
+    "jazz fusion",
+    "free jazz",
+    "jazz rap",
+    "latin jazz",
+    "bossa",
+    "electro",
+    "power ballad",
+    "rock ballad",
+    "metal ballad",
+    "murder ballad"
+   ],
+   "meter": [
+    "4/4",
+    "12/8",
+    "6/8"
+   ],
+   "feel": [
+    "any"
+   ],
+   "tempo": [
+    38,
+    79
+   ],
+   "xg": [
+    "jazz"
+   ],
+   "lf_specific": [
+    "jazz ballad",
+    "jazz ballads"
+   ]
+  },
+  "jazz_waltz": {
+   "tier": "E1",
+   "tt": [
+    "jazz"
+   ],
+   "aa": [
+    "jazz",
+    "jazz_classic",
+    "big_band"
+   ],
+   "lf": [
+    "jazz",
+    "jazz waltz",
+    "vocal jazz",
+    "jazz piano",
+    "jazz standards",
+    "jazz guitar"
+   ],
+   "lf_specific": [
+    "jazz waltz"
+   ],
+   "ti": [
+    "waltz",
+    "valse"
+   ],
+   "mc": [
+    "jazz"
+   ],
+   "pd": [
+    "jazz waltz",
+    "waltz"
+   ],
+   "sl": [
+    "jazz"
+   ],
+   "veto_lf": [
+    "acid jazz",
+    "nu jazz",
+    "smooth jazz",
+    "jazz fusion",
+    "free jazz",
+    "latin jazz",
+    "electro",
+    "viennese"
+   ],
+   "meter": [
+    "3/4"
+   ],
+   "feel": [
+    "any"
+   ],
+   "tempo": [
+    70,
+    300
+   ],
+   "xg": [
+    "jazz"
+   ]
+  },
+  "bossa": {
+   "tier": "E1",
+   "tt": [],
+   "aa": [],
+   "lf": [
+    "bossa nova",
+    "bossanova",
+    "bossa",
+    "bossa-nova",
+    "jazz bossa",
+    "bossa jazz",
+    "bossa vocal"
+   ],
+   "lf_specific": [
+    "bossa nova",
+    "bossanova",
+    "bossa",
+    "bossa-nova",
+    "jazz bossa",
+    "bossa jazz",
+    "bossa vocal"
+   ],
+   "ti": [
+    "bossa",
+    "bossanova",
+    "desafinado",
+    "ipanema"
+   ],
+   "mx": [
+    "bossa"
+   ],
+   "bn": [
+    "bossa"
+   ],
+   "pd": [
+    "bossa",
+    "bossa nova",
+    "bossanova"
+   ],
+   "sl": [],
+   "meter": [
+    "4/4",
+    "2/4"
+   ],
+   "feel": [
+    "straight"
+   ],
+   "tempo": [
+    80,
+    185
+   ]
+  },
+  "samba": {
+   "tier": "E1",
+   "lf": [
+    "samba",
+    "samba de raiz",
+    "samba jazz",
+    "jazz samba",
+    "samba rock",
+    "pagode",
+    "samba-rock",
+    "samba reggae"
+   ],
+   "lf_specific": [
+    "samba",
+    "samba de raiz",
+    "samba jazz",
+    "jazz samba",
+    "pagode"
+   ],
+   "ti": [
+    "samba",
+    "sambinha",
+    "pagode"
+   ],
+   "mx": [
+    "samba"
+   ],
+   "bn": [
+    "samba"
+   ],
+   "pd": [
+    "samba"
+   ],
+   "veto_lf": [
+    "bossa"
+   ],
+   "meter": [
+    "2/4",
+    "4/4"
+   ],
+   "feel": [
+    "straight"
+   ],
+   "tempo": [
+    80,
+    230
+   ]
+  },
+  "baiao": {
+   "tier": "E1",
+   "lf": [
+    "baiao",
+    "baião",
+    "forro",
+    "forró",
+    "xote",
+    "xaxado",
+    "forro pe de serra"
+   ],
+   "lf_specific": [
+    "baiao",
+    "baião",
+    "forro",
+    "forró",
+    "xote",
+    "xaxado"
+   ],
+   "ti": [
+    "baiao",
+    "baião",
+    "forro",
+    "forró",
+    "xote",
+    "xaxado"
+   ],
+   "mx": [
+    "baiao",
+    "baião",
+    "forro",
+    "forró"
+   ],
+   "bn": [
+    "baiao",
+    "forro"
+   ],
+   "pd": [
+    "baiao",
+    "forro"
+   ],
+   "meter": [
+    "2/4",
+    "4/4"
+   ],
+   "feel": [
+    "straight"
+   ],
+   "tempo": [
+    70,
+    165
+   ]
+  },
+  "afrocuban": {
+   "tier": "E1",
+   "tt": [],
+   "aa": [],
+   "lf": [
+    "salsa",
+    "afro-cuban",
+    "afrocuban",
+    "afro cuban",
+    "mambo",
+    "rumba",
+    "son cubano",
+    "cuban",
+    "cuban music",
+    "musica cubana",
+    "timba",
+    "salsa romantica",
+    "salsa cubana",
+    "cha cha cha",
+    "cha-cha-cha",
+    "guaracha",
+    "son",
+    "charanga",
+    "afro-cuban jazz"
+   ],
+   "lf_specific": [
+    "salsa",
+    "afro-cuban",
+    "afrocuban",
+    "afro cuban",
+    "mambo",
+    "rumba",
+    "son cubano",
+    "cuban",
+    "timba",
+    "salsa romantica",
+    "salsa cubana",
+    "cha cha cha",
+    "cha-cha-cha",
+    "guaracha",
+    "charanga",
+    "afro-cuban jazz",
+    "musica cubana",
+    "cuban music"
+   ],
+   "ti": [
+    "salsa",
+    "mambo",
+    "rumba",
+    "cha cha",
+    "cha-cha",
+    "guaracha",
+    "son montuno",
+    "montuno",
+    "guajira",
+    "cubano",
+    "cubana",
+    "afro-cuban",
+    "afro cuban",
+    "timba",
+    "songo",
+    "charanga",
+    "descarga",
+    "conga"
+   ],
+   "mx": [
+    "salsa",
+    "mambo",
+    "rumba",
+    "cha cha",
+    "montuno",
+    "afro-cuban",
+    "afro cuban"
+   ],
+   "bn": [
+    "salsa",
+    "mambo",
+    "rumba",
+    "cha cha",
+    "chacha",
+    "afro-cuban",
+    "afrocuban",
+    "cuban",
+    "songo",
+    "guaracha",
+    "son montuno",
+    "montuno"
+   ],
+   "pd": [
+    "salsa",
+    "mambo",
+    "rumba",
+    "cha cha",
+    "cuban"
+   ],
+   "veto_lf": [
+    "rumba catalana",
+    "timbaland",
+    "rumba flamenca"
+   ],
+   "meter": [
+    "4/4",
+    "2/4"
+   ],
+   "feel": [
+    "any"
+   ],
+   "tempo": [
+    70,
+    270
+   ]
+  },
+  "funk": {
+   "tier": "E1",
+   "tt": [],
+   "aa": [],
+   "lf": [
+    "funk",
+    "funky",
+    "jazz funk",
+    "jazz-funk",
+    "funk rock",
+    "p-funk",
+    "g-funk",
+    "afro funk",
+    "classic funk",
+    "soul funk"
+   ],
+   "lf_specific": [
+    "funk",
+    "p-funk",
+    "classic funk",
+    "soul funk"
+   ],
+   "ti": [
+    "funk",
+    "funky"
+   ],
+   "mx": [
+    "funk"
+   ],
+   "mc": [
+    "funk"
+   ],
+   "bn": [
+    "funk"
+   ],
+   "pd": [
+    "funk"
+   ],
+   "veto_tt": [
+    "rock",
+    "metal",
+    "rap",
+    "punk",
+    "electronic"
+   ],
+   "veto_aa": [
+    "metal_alternative",
+    "metal_heavy",
+    "metal_death",
+    "hip_hop_rap",
+    "rock_hard",
+    "punk",
+    "rap"
+   ],
+   "veto_lf": [
+    "liquid funk",
+    "funk metal",
+    "funky house",
+    "metro funky",
+    "scatter funk",
+    "armpit",
+    "funk rock",
+    "g-funk",
+    "funky breaks",
+    "electro",
+    "house"
+   ],
+   "meter": [
+    "4/4"
+   ],
+   "feel": [
+    "any"
+   ],
+   "tempo": [
+    70,
+    150
+   ]
+  },
+  "soul": {
+   "tier": "E1",
+   "tt": [],
+   "aa": [
+    "rnb_soul"
+   ],
+   "lf": [
+    "soul",
+    "motown",
+    "northern soul",
+    "classic soul",
+    "old school soul",
+    "philly soul",
+    "southern soul",
+    "deep soul",
+    "blue-eyed soul",
+    "soul and rnb classics",
+    "memphis soul"
+   ],
+   "lf_specific": [
+    "motown",
+    "northern soul",
+    "classic soul",
+    "old school soul",
+    "philly soul",
+    "southern soul",
+    "deep soul",
+    "memphis soul"
+   ],
+   "ti": [
+    "soul"
+   ],
+   "mx": [
+    "soul"
+   ],
+   "bn": [
+    "soul",
+    "motown"
+   ],
+   "pd": [
+    "soul",
+    "r&b",
+    "rnb",
+    "motown"
+   ],
+   "veto_tt": [
+    "rap",
+    "electronic",
+    "metal"
+   ],
+   "veto_aa": [
+    "hip_hop_rap",
+    "rap",
+    "electronica",
+    "dance"
+   ],
+   "veto_lf": [
+    "neo-soul",
+    "neo soul",
+    "nu soul",
+    "soulful house",
+    "soul jazz",
+    "electro",
+    "house",
+    "trip hop",
+    "soul metal"
+   ],
+   "meter": [
+    "4/4",
+    "12/8",
+    "6/8"
+   ],
+   "feel": [
+    "any"
+   ],
+   "tempo": [
+    50,
+    150
+   ]
+  },
+  "reggae": {
+   "tier": "E1",
+   "tt": [
+    "reggae"
+   ],
+   "aa": [
+    "reggae"
+   ],
+   "lf": [
+    "reggae",
+    "roots reggae",
+    "reggae roots",
+    "rocksteady",
+    "lovers rock",
+    "dub",
+    "one drop",
+    "classic reggae",
+    "jamaican",
+    "jamaica"
+   ],
+   "lf_specific": [
+    "reggae",
+    "roots reggae",
+    "reggae roots",
+    "rocksteady",
+    "lovers rock",
+    "one drop",
+    "classic reggae"
+   ],
+   "ti": [
+    "reggae",
+    "rocksteady",
+    "dub",
+    "skank"
+   ],
+   "mx": [
+    "reggae"
+   ],
+   "mc": [
+    "reggae"
+   ],
+   "bn": [
+    "reggae"
+   ],
+   "pd": [
+    "reggae"
+   ],
+   "veto_lf": [
+    "reggaeton",
+    "reggae rock",
+    "dancehall",
+    "ragga",
+    "ska",
+    "punk",
+    "metal",
+    "dubstep",
+    "psydub",
+    "skinhead"
+   ],
+   "meter": [
+    "4/4",
+    "12/8"
+   ],
+   "feel": [
+    "any"
+   ],
+   "tempo": [
+    55,
+    160
+   ]
+  },
+  "rock": {
+   "tier": "E1",
+   "tt": [
+    "rock"
+   ],
+   "aa": [
+    "rock_college",
+    "rock_contemporary",
+    "rock_alternative",
+    "rock_hard",
+    "rock_neo_psychedelia"
+   ],
+   "lf": [
+    "rock",
+    "classic rock",
+    "hard rock",
+    "rock and roll",
+    "rock n roll",
+    "70s rock",
+    "60s rock",
+    "80s rock",
+    "pop rock",
+    "southern rock",
+    "blues rock",
+    "soft rock",
+    "arena rock",
+    "garage rock"
+   ],
+   "ti": [
+    "rock"
+   ],
+   "mx": [
+    "rock"
+   ],
+   "mc": [],
+   "bn": [
+    "rock"
+   ],
+   "pd": [
+    "rock",
+    "heavy rock",
+    "medium rock",
+    "rock n' roll",
+    "rockabilly",
+    "surf"
+   ],
+   "veto_tt": [
+    "metal",
+    "punk",
+    "reggae",
+    "rnb",
+    "rap",
+    "electronic",
+    "jazz",
+    "blues",
+    "latin",
+    "country",
+    "folk"
+   ],
+   "veto_aa": [
+    "metal_alternative",
+    "metal_heavy",
+    "metal_death",
+    "punk",
+    "reggae",
+    "rnb_soul",
+    "hip_hop_rap",
+    "jazz_classic",
+    "big_band",
+    "blues_contemporary",
+    "pop_latin",
+    "country_traditional",
+    "dance",
+    "electronica"
+   ],
+   "veto_lf": [
+    "metal",
+    "punk",
+    "reggae",
+    "funk",
+    "soul",
+    "blues",
+    "jazz",
+    "latin",
+    "electro",
+    "rap",
+    "hip-hop",
+    "country",
+    "disco",
+    "ska"
+   ],
+   "meter": [
+    "4/4"
+   ],
+   "feel": [
+    "any"
+   ],
+   "tempo": [
+    60,
+    220
+   ],
+   "generic_text": true,
+   "xg": [
+    "rock"
+   ]
+  },
+  "pop": {
+   "tier": "E1",
+   "tt": [
+    "pop"
+   ],
+   "aa": [
+    "pop_contemporary",
+    "pop_indie"
+   ],
+   "lf": [
+    "pop",
+    "pop rock",
+    "soft rock",
+    "adult contemporary",
+    "britpop",
+    "synthpop",
+    "teen pop"
+   ],
+   "ti": [],
+   "mx": [
+    "pop"
+   ],
+   "mc": [],
+   "bn": [
+    "pop"
+   ],
+   "pd": [
+    "pop",
+    "lite pop",
+    "modern pop",
+    "synth pop",
+    "doo wop"
+   ],
+   "veto_tt": [
+    "reggae",
+    "rnb",
+    "latin",
+    "rap",
+    "electronic",
+    "metal",
+    "punk",
+    "jazz",
+    "country",
+    "blues",
+    "folk",
+    "rock"
+   ],
+   "veto_aa": [
+    "reggae",
+    "rnb_soul",
+    "pop_latin",
+    "hip_hop_rap",
+    "metal_alternative",
+    "metal_heavy",
+    "punk",
+    "dance",
+    "electronica",
+    "jazz_classic",
+    "country_traditional",
+    "rock_hard"
+   ],
+   "veto_lf": [
+    "reggae",
+    "funk",
+    "soul",
+    "latin",
+    "rap",
+    "hip-hop",
+    "metal",
+    "punk",
+    "electro",
+    "dance",
+    "house",
+    "disco",
+    "jazz",
+    "k-pop",
+    "j-pop"
+   ],
+   "meter": [
+    "4/4"
+   ],
+   "feel": [
+    "any"
+   ],
+   "tempo": [
+    60,
+    200
+   ],
+   "generic_text": true,
+   "xg": [
+    "pop"
+   ]
+  },
+  "blues_shuffle": {
+   "tier": "E1",
+   "tt": [
+    "blues"
+   ],
+   "aa": [
+    "blues",
+    "blues_contemporary"
+   ],
+   "lf": [
+    "blues",
+    "shuffle",
+    "chicago blues",
+    "delta blues",
+    "classic blues",
+    "blues rock",
+    "texas blues",
+    "electric blues",
+    "jump blues",
+    "rhythm and blues",
+    "12 bar blues"
+   ],
+   "lf_specific": [
+    "shuffle",
+    "chicago blues",
+    "texas blues",
+    "electric blues",
+    "jump blues",
+    "12 bar blues"
+   ],
+   "ti": [
+    "shuffle",
+    "blues"
+   ],
+   "mx": [
+    "blues",
+    "shuffle"
+   ],
+   "mc": [
+    "blues"
+   ],
+   "bn": [
+    "shuffle",
+    "blues"
+   ],
+   "pd": [
+    "blues",
+    "texas blues",
+    "shuffle"
+   ],
+   "sl": [],
+   "veto_lf": [
+    "jazz",
+    "gospel"
+   ],
+   "meter": [
+    "4/4",
+    "12/8",
+    "6/8"
+   ],
+   "feel": [
+    "ternary"
+   ],
+   "feel_hard": true,
+   "tempo": [
+    60,
+    210
+   ]
+  },
+  "hiphop": {
+   "tier": "hors_liste",
+   "tt": [
+    "rap"
+   ],
+   "aa": [
+    "hip_hop_rap",
+    "rap"
+   ],
+   "lf": [
+    "hip-hop",
+    "hip hop",
+    "hiphop",
+    "rap",
+    "boom bap",
+    "old school hip hop",
+    "gangsta rap",
+    "east coast rap",
+    "west coast rap",
+    "instrumental hip-hop",
+    "underground hip-hop"
+   ],
+   "lf_specific": [
+    "boom bap",
+    "old school hip hop",
+    "east coast rap",
+    "west coast rap",
+    "instrumental hip-hop"
+   ],
+   "ti": [
+    "hip hop",
+    "rap",
+    "boom bap"
+   ],
+   "mx": [
+    "hip hop",
+    "hiphop",
+    "boom bap"
+   ],
+   "mc": [
+    "hiphop"
+   ],
+   "bn": [
+    "hiphop",
+    "hip hop",
+    "rap"
+   ],
+   "pd": [
+    "hip hop",
+    "rap",
+    "hiphop"
+   ],
+   "meter": [
+    "4/4"
+   ],
+   "feel": [
+    "any"
+   ],
+   "tempo": [
+    60,
+    125
+   ]
+  },
+  "disco": {
+   "tier": "hors_liste",
+   "tt": [],
+   "aa": [],
+   "lf": [
+    "disco",
+    "70s disco",
+    "classic disco",
+    "disco funk",
+    "philly soul"
+   ],
+   "lf_specific": [
+    "disco",
+    "70s disco",
+    "classic disco",
+    "disco funk"
+   ],
+   "ti": [
+    "disco"
+   ],
+   "mx": [
+    "disco"
+   ],
+   "bn": [
+    "disco"
+   ],
+   "pd": [
+    "disco"
+   ],
+   "veto_lf": [
+    "italo disco",
+    "nu disco",
+    "indie disco",
+    "space disco",
+    "electro disco",
+    "disco house",
+    "disco punk",
+    "discopunk",
+    "discover",
+    "discovery",
+    "house"
+   ],
+   "meter": [
+    "4/4"
+   ],
+   "feel": [
+    "straight"
+   ],
+   "tempo": [
+    98,
+    138
+   ]
+  },
+  "afrobeat": {
+   "tier": "hors_liste",
+   "lf": [
+    "afrobeat",
+    "afro beat",
+    "afro-beat",
+    "highlife",
+    "juju",
+    "afro-funk",
+    "afrofunk",
+    "fela kuti"
+   ],
+   "lf_specific": [
+    "afrobeat",
+    "afro beat",
+    "afro-beat",
+    "highlife",
+    "afro-funk",
+    "afrofunk"
+   ],
+   "ti": [
+    "afrobeat",
+    "afro beat",
+    "highlife",
+    "juju"
+   ],
+   "mx": [
+    "afrobeat",
+    "highlife",
+    "afro beat"
+   ],
+   "bn": [
+    "afrobeat",
+    "highlife"
+   ],
+   "pd": [
+    "afrobeat",
+    "highlife"
+   ],
+   "veto_lf": [
+    "afro house",
+    "afro-peruvian",
+    "afro-pop",
+    "afro-caribbean",
+    "afromental",
+    "armpit"
+   ],
+   "meter": [
+    "4/4",
+    "12/8",
+    "6/8"
+   ],
+   "feel": [
+    "any"
+   ],
+   "tempo": [
+    85,
+    145
+   ]
+  },
+  "second_line": {
+   "tier": "hors_liste",
+   "lf": [
+    "second line",
+    "new orleans",
+    "new orleans funk",
+    "brass band",
+    "new orleans jazz",
+    "mardi gras",
+    "new orleans r&b"
+   ],
+   "lf_specific": [
+    "second line",
+    "new orleans funk",
+    "brass band",
+    "mardi gras",
+    "new orleans r&b"
+   ],
+   "ti": [
+    "second line",
+    "second-line",
+    "mardi gras",
+    "new orleans"
+   ],
+   "mx": [
+    "second line",
+    "mardi gras",
+    "new orleans"
+   ],
+   "bn": [
+    "second line",
+    "new orleans",
+    "neworleans"
+   ],
+   "pd": [
+    "second line",
+    "new orleans"
+   ],
+   "meter": [
+    "4/4",
+    "2/4"
+   ],
+   "feel": [
+    "any"
+   ],
+   "tempo": [
+    70,
+    150
+   ]
+  },
+  "country_bluegrass": {
+   "tier": "candidat",
+   "tt": [
+    "country"
+   ],
+   "aa": [
+    "country_traditional",
+    "country"
+   ],
+   "lf": [
+    "country",
+    "bluegrass",
+    "classic country",
+    "traditional country",
+    "old-time",
+    "honky tonk",
+    "outlaw country",
+    "country rock",
+    "alt-country",
+    "americana"
+   ],
+   "lf_specific": [
+    "bluegrass",
+    "classic country",
+    "traditional country",
+    "honky tonk",
+    "old-time",
+    "outlaw country"
+   ],
+   "ti": [
+    "bluegrass",
+    "honky tonk",
+    "honky-tonk",
+    "country"
+   ],
+   "mx": [
+    "country",
+    "bluegrass"
+   ],
+   "mc": [
+    "country"
+   ],
+   "bn": [
+    "country",
+    "bluegrass",
+    "hoedown",
+    "western"
+   ],
+   "pd": [
+    "country",
+    "bluegrass",
+    "country classic",
+    "country contemporary",
+    "country ballad",
+    "western"
+   ],
+   "veto_lf": [
+    "country rock",
+    "alt-country",
+    "alt country",
+    "alternative country",
+    "electro",
+    "country pop",
+    "pop",
+    "metal"
+   ],
+   "meter": [
+    "4/4",
+    "2/4",
+    "3/4"
+   ],
+   "feel": [
+    "any"
+   ],
+   "tempo": [
+    55,
+    260
+   ],
+   "xg": [
+    "country"
+   ]
+  },
+  "gospel": {
+   "tier": "candidat",
+   "tt": [],
+   "aa": [
+    "gospel",
+    "religious"
+   ],
+   "lf": [
+    "gospel",
+    "southern gospel",
+    "black gospel",
+    "old gospel",
+    "spiritual",
+    "gospel blues",
+    "negro spiritual",
+    "contemporary gospel"
+   ],
+   "lf_specific": [
+    "gospel",
+    "southern gospel",
+    "black gospel",
+    "old gospel",
+    "negro spiritual",
+    "gospel blues"
+   ],
+   "ti": [
+    "gospel",
+    "hallelujah",
+    "amen",
+    "spiritual",
+    "jesus",
+    "lord"
+   ],
+   "mx": [
+    "gospel"
+   ],
+   "bn": [
+    "gospel"
+   ],
+   "pd": [
+    "gospel",
+    "worship"
+   ],
+   "meter": [
+    "4/4",
+    "12/8",
+    "6/8",
+    "3/4"
+   ],
+   "feel": [
+    "any"
+   ],
+   "tempo": [
+    48,
+    170
+   ]
+  },
+  "manouche": {
+   "tier": "candidat",
+   "lf": [
+    "gypsy jazz",
+    "jazz manouche",
+    "jazz-manouche",
+    "swing manouche",
+    "gypsy swing jazz",
+    "django reinhardt",
+    "django",
+    "hot club",
+    "gypsy swing"
+   ],
+   "lf_specific": [
+    "gypsy jazz",
+    "jazz manouche",
+    "jazz-manouche",
+    "swing manouche",
+    "gypsy swing jazz",
+    "django reinhardt",
+    "hot club",
+    "gypsy swing"
+   ],
+   "ti": [
+    "manouche",
+    "django",
+    "minor swing",
+    "nuages",
+    "djangology",
+    "limehouse",
+    "belleville",
+    "douce ambiance"
+   ],
+   "mx": [
+    "manouche",
+    "django",
+    "minor swing"
+   ],
+   "bn": [
+    "manouche",
+    "gypsy"
+   ],
+   "pd": [
+    "gypsy jazz",
+    "manouche",
+    "django"
+   ],
+   "meter": [
+    "4/4"
+   ],
+   "feel": [
+    "any"
+   ],
+   "tempo": [
+    110,
+    330
+   ]
+  },
+  "trad_jazz": {
+   "tier": "candidat",
+   "tt": [],
+   "aa": [],
+   "lf": [
+    "dixieland",
+    "trad jazz",
+    "new orleans jazz",
+    "ragtime",
+    "traditional jazz",
+    "early jazz",
+    "classic jazz"
+   ],
+   "lf_specific": [
+    "dixieland",
+    "trad jazz",
+    "new orleans jazz",
+    "ragtime",
+    "traditional jazz",
+    "early jazz",
+    "classic jazz"
+   ],
+   "ti": [
+    "dixie",
+    "dixieland",
+    "stomp",
+    "ragtime",
+    "rag",
+    "tiger rag",
+    "saints",
+    "basin street",
+    "muskrat",
+    "struttin"
+   ],
+   "mx": [
+    "dixie",
+    "ragtime",
+    "stomp",
+    "tiger rag"
+   ],
+   "bn": [
+    "dixie",
+    "trad",
+    "ragtime"
+   ],
+   "pd": [
+    "dixieland",
+    "ragtime",
+    "trad jazz",
+    "new orleans"
+   ],
+   "veto_lf": [
+    "acid jazz",
+    "nu jazz",
+    "smooth jazz",
+    "jazz fusion",
+    "free jazz",
+    "latin jazz",
+    "electro"
+   ],
+   "meter": [
+    "4/4",
+    "2/4"
+   ],
+   "feel": [
+    "any"
+   ],
+   "tempo": [
+    90,
+    260
+   ]
+  },
+  "afro_12_8": {
+   "tier": "candidat",
+   "lf": [
+    "afrobeat",
+    "afro",
+    "african",
+    "juju",
+    "highlife",
+    "bembe",
+    "yoruba",
+    "afro-cuban",
+    "west african",
+    "world music",
+    "worldbeat",
+    "gospel",
+    "spiritual"
+   ],
+   "lf_specific": [
+    "afrobeat",
+    "juju",
+    "highlife",
+    "bembe",
+    "yoruba",
+    "west african"
+   ],
+   "ti": [
+    "bembe",
+    "bembé",
+    "afro",
+    "yoruba",
+    "orisha",
+    "abakua",
+    "abakuá",
+    "shango",
+    "ogun",
+    "ochun",
+    "yemaya",
+    "elegua"
+   ],
+   "mx": [
+    "bembe",
+    "afro",
+    "6/8",
+    "12/8"
+   ],
+   "bn": [
+    "afro 6/8",
+    "afro 12/8",
+    "afro_6_8",
+    "bembe",
+    "6/8 afro",
+    "12/8 afro"
+   ],
+   "pd": [
+    "afro",
+    "african"
+   ],
+   "veto_lf": [
+    "afro house",
+    "afro-peruvian",
+    "afro-pop",
+    "afromental",
+    "armpit"
+   ],
+   "meter": [
+    "12/8",
+    "6/8"
+   ],
+   "feel": [
+    "any"
+   ],
+   "tempo": [
+    60,
+    170
+   ]
+  },
+  "bolero": {
+   "tier": "candidat",
+   "lf": [
+    "bolero",
+    "boleros",
+    "son-bolero",
+    "bolero ranchero",
+    "romantic bolero"
+   ],
+   "lf_specific": [
+    "bolero",
+    "boleros",
+    "son-bolero"
+   ],
+   "ti": [
+    "bolero",
+    "bolero's"
+   ],
+   "mx": [
+    "bolero"
+   ],
+   "bn": [
+    "bolero"
+   ],
+   "pd": [
+    "bolero"
+   ],
+   "meter": [
+    "4/4",
+    "2/4"
+   ],
+   "feel": [
+    "any"
+   ],
+   "tempo": [
+    48,
+    105
+   ]
+  },
+  "tango": {
+   "tier": "candidat",
+   "lf": [
+    "tango",
+    "tango argentino",
+    "argentine tango",
+    "tango nuevo",
+    "nuevo tango",
+    "tango instrumental",
+    "neotango",
+    "neo tango",
+    "milonga"
+   ],
+   "lf_specific": [
+    "tango",
+    "tango argentino",
+    "argentine tango",
+    "tango nuevo",
+    "nuevo tango",
+    "tango instrumental",
+    "milonga"
+   ],
+   "ti": [
+    "tango",
+    "milonga"
+   ],
+   "mx": [
+    "tango",
+    "milonga"
+   ],
+   "bn": [
+    "tango",
+    "milonga"
+   ],
+   "pd": [
+    "tango",
+    "milonga"
+   ],
+   "veto_lf": [
+    "electrotango",
+    "tango electronico",
+    "finnish tango",
+    "tango splits",
+    "garten tango",
+    "electro"
+   ],
+   "meter": [
+    "4/4",
+    "2/4"
+   ],
+   "feel": [
+    "any"
+   ],
+   "tempo": [
+    48,
+    150
+   ]
+  },
+  "chacarera": {
+   "tier": "candidat",
+   "lf": [
+    "chacarera",
+    "chacarera gringa",
+    "folklore argentino",
+    "zamba",
+    "folklore",
+    "folklore sudamericano",
+    "chamame"
+   ],
+   "lf_specific": [
+    "chacarera",
+    "chacarera gringa",
+    "folklore argentino",
+    "chamame"
+   ],
+   "ti": [
+    "chacarera",
+    "zamba",
+    "chamame",
+    "chamamé",
+    "gato",
+    "escondido"
+   ],
+   "mx": [
+    "chacarera",
+    "zamba"
+   ],
+   "bn": [
+    "chacarera",
+    "zamba",
+    "chamame"
+   ],
+   "pd": [
+    "chacarera",
+    "zamba"
+   ],
+   "veto_lf": [
+    "rambazamba"
+   ],
+   "meter": [
+    "6/8",
+    "3/4",
+    "12/8"
+   ],
+   "feel": [
+    "any"
+   ],
+   "tempo": [
+    60,
+    200
+   ]
+  }
+ },
+ "sampling": {
+  "doc": "Échantillonnage stratifié déterministe (SHA256 du nom de fichier) pour borner le calcul ; fraction gardée par étiquette de la source.",
+  "xmidi": {
+   "jazz": 1.0,
+   "country": 0.2,
+   "rock": 0.15,
+   "pop": 0.15
+  }
+ }
+}

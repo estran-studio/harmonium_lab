@@ -1,30 +1,30 @@
 """Lakh MIDI Dataset (LMD-matched, CC BY 4.0) : basse, comping, batterie de morceaux étiquetés par genre.
 
-**Étiquetage.** LMD n'a aucune étiquette de style. Les morceaux de LMD-matched portent l'identifiant
-MSD `TR…` dans leur chemin ; on joint (a) le genre tagtraum CD2C (texte, « Research only,
-strictly non-commercial » : statistiques seulement), (b) le sous-style AllMusic MASD (TU Wien) et
-(c) les tags sociaux Last.fm (`lastfm_tags.db`). Un MIDI par `TR…` : celui dont le score d'appariement
-(`match_scores.json`) est le plus haut, à condition d'atteindre `MIN_MATCH_SCORE`.
+**Étiquetage (021/L2).** LMD n'a aucune étiquette de style. Les morceaux de LMD-matched portent
+l'identifiant MSD `TR…` dans leur chemin ; `bank.labels` joint tagtraum CD1/CD2/CD2C, AllMusic
+MAGD/MASD, les tags Last.fm et le titre MSD ; `bank.rules` vote (confiance noisy-OR × contraintes
+physiques, `bank/rules.json`). Jusqu'à `PER_SONG` MIDI par `TR…` (score d'appariement ≥ `MIN_MATCH_SCORE`).
+Chaque candidat analysé laisse une ligne de journal (accepté ou rejeté, avec la cause).
 
 **Rôles.** Batterie : canal 10. Basse : programmes GM 32-39 (ou nom de piste « bass ») ; la piste
 la plus fournie et la plus grave. Comping : pistes de guitare (24-31), de piano et claviers (0-7,
 16-20) **polyphoniques** (au moins `MIN_POLYPHONY` des attaques à ≥ 2 notes) ; la plus polyphonique.
-**Style E1** : règles de `assign_styles`, documentées dans le README des mesures. Fichiers à
-changement de mètre, de tempo > 25 % ou hors 2/4-12/8 écartés.
+Fichiers à changement de mètre, à tempo libre (plus de 10 % de la durée à > 25 % du tempo médian) ou hors
+2/4-12/8 écartés ; le tempo retenu est le tempo médian pondéré par la durée.
 """
 
 from __future__ import annotations
 
-import json
 import re
-import sqlite3
 import tarfile
-import zipfile
 from concurrent.futures import ProcessPoolExecutor
-from dataclasses import dataclass
 from pathlib import Path
-from typing import Iterator
+from typing import Callable, Iterator
 
+from ..bank.labels import MsdLabels
+from ..bank.pool import bounded_map
+from ..bank.rules import Decision, Physical, Signals, decide, label_only, load_rules, meter_label
+from ..harmony import infer_chords
 from ..core import (
     Note,
     Piece,
@@ -36,153 +36,13 @@ from ..core import (
 )
 
 MIN_MATCH_SCORE = 0.70
+PER_SONG = 3
 MIN_POLYPHONY = 0.25
 MIN_BARS = 16
 BASS_PROGRAMS = range(32, 40)
 GUITAR_PROGRAMS = range(24, 32)
 KEYS_PROGRAMS = (*range(0, 8), *range(16, 21))
 MIN_NOTES = {"bass": 48, "comp": 48, "drums": 64}
-
-
-@dataclass
-class Labels:
-    tagtraum: dict[str, set[str]]
-    masd: dict[str, set[str]]
-    lastfm: dict[str, dict[str, int]]
-    best: dict[str, tuple[str, float]]
-
-
-def load_tagtraum(path: Path) -> dict[str, set[str]]:
-    out: dict[str, set[str]] = {}
-    with zipfile.ZipFile(path) as z:
-        name = next(n for n in z.namelist() if n.endswith(".cls"))
-        for line in z.read(name).decode().splitlines():
-            if line.startswith("#") or not line.strip():
-                continue
-            parts = line.split("\t")
-            out[parts[0]] = set(parts[1:])
-    return out
-
-
-def load_masd(path: Path) -> dict[str, set[str]]:
-    out: dict[str, set[str]] = {}
-    for line in path.read_text().splitlines():
-        if line.startswith("#") or not line.strip():
-            continue
-        parts = line.split("\t")
-        out.setdefault(parts[0], set()).update(parts[1:])
-    return out
-
-
-def load_best(path: Path) -> dict[str, tuple[str, float]]:
-    scores = json.loads(path.read_text())
-    best = {}
-    for tid, cands in scores.items():
-        md5, score = max(cands.items(), key=lambda kv: kv[1])
-        if score >= MIN_MATCH_SCORE:
-            best[tid] = (md5, score)
-    return best
-
-
-def load_lastfm(path: Path, wanted: set[str]) -> dict[str, dict[str, int]]:
-    """Tags Last.fm (nom → score 0-100) des morceaux demandés, depuis `lastfm_tags.db`."""
-    out: dict[str, dict[str, int]] = {}
-    con = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
-    try:
-        tids = {row[1]: row[0] for row in con.execute("select rowid, tid from tids")}
-        tags = {row[0]: row[1] for row in con.execute("select rowid, tag from tags")}
-        rev = {v: k for k, v in tids.items() if k in wanted}
-        for tid_id, tag_id, val in con.execute("select tid, tag, val from tid_tag"):
-            tid = rev.get(tid_id)
-            if tid is not None:
-                out.setdefault(tid, {})[tags[tag_id].lower()] = int(val)
-    finally:
-        con.close()
-    return out
-
-
-# --- Style E1 d'après les étiquettes et le fichier --------------------------------------------
-
-TAG_MIN = 40  # score Last.fm minimal d'un tag
-
-
-def _has(tags: dict[str, int], *needles: str) -> bool:
-    return any(
-        v >= TAG_MIN and any(re.search(rf"(^|[^a-z]){n}([^a-z]|$)", t) for n in needles)
-        for t, v in tags.items()
-    )
-
-
-def assign_style(
-    genres: set[str],
-    masd: set[str],
-    tags: dict[str, int],
-    meter: float,
-    compound: bool,
-    bpm: float | None,
-    feel: str,
-) -> str | None:
-    """Style E1 d'un morceau étiqueté, ou `None` s'il n'en vaut aucun. Règles (par priorité) :
-
-    - `bossa` : tag Last.fm « bossa » ; `samba` : « samba » (sans « bossa ») ; `baiao` : « baiao », « baião » ou « forro » ;
-      `afrocuban` : « salsa », « afro-cuban », « mambo », « rumba », « son cubano », « cuban ».
-    - `reggae` : genre Reggae (tagtraum ou MASD) ou tag « reggae » ; `funk` : tag « funk » (hors Rock, Metal, Rap) ;
-      `soul` : genre RnB (tagtraum) ou MASD `RnB_Soul` ou tag « soul ».
-    - Jazz (tagtraum Jazz ou MASD Jazz_*/Big_Band) : `jazz_waltz` si 3/4 ; sinon 4/4 : `ballad` si tempo < 80 BPM,
-      `swing` si feel ternaire et tempo ≥ 80 ; autres : aucun.
-    - `blues_shuffle` : genre Blues (tagtraum ou MASD Blues_*) à feel ternaire, 4/4 ou 12/8 ; Blues droit : aucun.
-    - `rock` : Rock (tagtraum) 4/4 ; `pop` : Pop (tagtraum) 4/4, sans Reggae/RnB/Latin.
-    """
-    names = {g.lower() for g in genres} | {g.lower() for g in masd}
-    four = meter == 4.0 and not compound
-    if _has(tags, "bossa", "bossanova", "bossa nova"):
-        return "bossa"
-    if _has(tags, "samba"):
-        return "samba"
-    if _has(tags, "baiao", "baião", "forro", "forró"):
-        return "baiao"
-    if _has(
-        tags,
-        "salsa",
-        "afro-cuban",
-        "afrocuban",
-        "mambo",
-        "rumba",
-        "son cubano",
-        "cuban",
-    ):
-        return "afrocuban"
-    if "reggae" in names or _has(tags, "reggae"):
-        return "reggae" if four else None
-    if (
-        _has(tags, "funk")
-        and not (names & {"rock", "metal", "rap", "hip_hop_rap"})
-        and four
-    ):
-        return "funk"
-    if "rnb" in names or "rnb_soul" in names or _has(tags, "soul"):
-        return "soul" if four else None
-    jazz = "jazz" in names or any(
-        n.startswith("jazz_") or n == "big_band" for n in names
-    )
-    if jazz:
-        if meter == 3.0 and not compound:
-            return "jazz_waltz"
-        if four and bpm is not None:
-            if bpm < 80:
-                return "ballad"
-            if feel == "ternary":
-                return "swing"
-        return None
-    blues = "blues" in names or any(n.startswith("blues_") for n in names)
-    if blues and feel == "ternary" and (four or (compound and meter == 6.0)):
-        return "blues_shuffle"
-    if "rock" in names and four:
-        return "rock"
-    if "pop" in names and four and not (names & {"reggae", "rnb", "latin"}):
-        return "pop"
-    return None
-
 
 # --- Extraction des rôles ---------------------------------------------------------------------
 
@@ -196,17 +56,45 @@ def _polyphony(notes: list[Note]) -> tuple[float, int]:
     )
 
 
-def extract(data: bytes, tid: str, md5: str, styles_for) -> Piece | None:
-    """Un `Piece` depuis les octets d'un MIDI, ou `None` (hors mètre, sans rôle utile, style sans étiquette)."""
+DecideFn = Callable[[Physical, str], Decision]
+
+
+def _shift(notes: list[Note], cut: float) -> list[Note]:
+    return [Note(n.on - cut, n.dur, n.pitch, n.vel) for n in notes if n.on >= cut]
+
+
+def extract(
+    data: bytes,
+    pid: str,
+    decide_fn: DecideFn,
+    source: str = "lmd",
+    skip_bars: int = 0,
+    performer: str | None = None,
+    bpm: float | None = None,
+    feel: str | None = None,
+    min_bars: int = MIN_BARS,
+) -> tuple[Piece | None, dict]:
+    """(`Piece` ou `None`, ligne de journal) depuis les octets d'un MIDI.
+
+    `decide_fn(physique, texte_embarqué)` rend la `Decision` de style ; la pièce n'est construite que
+    si elle est acceptée. Les causes de rejet avant décision : `unreadable`, `meter_unsupported`,
+    `signature_change`, `free_tempo`, `no_role`, `too_short`. `skip_bars` retire les premières mesures
+    (décompte d'un rendu BiaB) et recale les notes sur la mesure. `bpm` et `feel` remplacent les valeurs
+    du fichier quand la source les déclare (rendus à tempo fixe) ; `min_bars` borne la longueur.
+    """
+    row: dict = {"id": pid, "source": source}
     try:
         mid = read_midi(data)
     except Exception:  # noqa: BLE001 — fichier corrompu : écarté
-        return None
+        return None, {**row, "style": None, "reason": "unreadable"}
     meter = meter_of(mid)
-    if meter is None or mid.signature_changes or mid.bpm is None:
-        return None
-    if mid.tempo_changes() > 3:
-        return None
+    if meter is None or mid.bpm is None:
+        return None, {**row, "style": None, "reason": "meter_unsupported"}
+    steady = mid.steady_tempo()
+    if mid.signature_changes:
+        return None, {**row, "style": None, "reason": "signature_change"}
+    if steady is None:
+        return None, {**row, "style": None, "reason": "free_tempo"}
     drums = [n for t in mid.tracks if t.is_drums for n in t.notes]
     bass_tracks = [
         t
@@ -241,31 +129,52 @@ def extract(data: bytes, tid: str, md5: str, styles_for) -> Piece | None:
     comp, kind = ([], "comp")
     if comps:
         _, kind, comp = max(comps, key=lambda c: c[0])
+    if skip_bars:
+        cut = skip_bars * meter[0]
+        bass = _shift(bass, cut)
+        comp = _shift(comp, cut)
+        drums = _shift(drums, cut)
     if not (
         len(bass) >= MIN_NOTES["bass"]
         or len(comp) >= MIN_NOTES["comp"]
         or len(drums) >= MIN_NOTES["drums"]
     ):
-        return None
+        return None, {**row, "style": None, "reason": "no_role"}
     onsets = (
         [n.on for n in drums if n.pitch in (42, 44, 46, 51, 53, 59)]
         or [n.on for n in bass]
         or [n.on for n in comp]
     )
-    feel, _ = detect_feel(onsets)
-    style = styles_for(meter[0], meter[1], mid.bpm, feel)
-    if style is None:
-        return None
+    detected, _ = detect_feel(onsets)
+    feel = feel or detected
+    tempo = bpm or steady
+    phys = Physical(meter_label(*meter), tempo, feel)
+    decision = decide_fn(phys, " / ".join(mid.titles))
+    row.update(
+        {
+            "style": decision.style,
+            "confidence": decision.confidence,
+            "reason": decision.reason,
+            "groups": decision.groups,
+            "runner_up": decision.runner_up,
+            "label_top": decision.label_top,
+            "meter": phys.meter,
+            "bpm": round(tempo, 1),
+            "feel": feel,
+        }
+    )
+    if decision.style is None:
+        return None, row
     n_bars = int(
         max((n.on + n.dur for n in (bass or comp or drums)), default=0) // meter[0]
     )
-    if n_bars < MIN_BARS:
-        return None
-    return Piece(
-        source="lmd",
-        pid=f"{tid}/{md5}",
-        styles=[style],
-        bpm=mid.bpm,
+    if n_bars < min_bars:
+        return None, {**row, "style": None, "reason": "too_short"}
+    piece = Piece(
+        source=source,
+        pid=pid,
+        styles=[decision.style],
+        bpm=tempo,
         beats_per_bar=meter[0],
         compound=meter[1],
         bass=bass if len(bass) >= MIN_NOTES["bass"] else [],
@@ -273,82 +182,71 @@ def extract(data: bytes, tid: str, md5: str, styles_for) -> Piece | None:
         comp_kind=kind,
         drums=drums if len(drums) >= MIN_NOTES["drums"] else [],
         feel=feel,
-        performer=None,
+        performer=performer,
         quantized=None,
         n_bars=n_bars,
+        notes={"confidence": str(decision.confidence)},
     )
+    if piece.bass and piece.comp:  # accords déduits du comping et de la basse (marqués inférés)
+        piece.chords = infer_chords(piece, piece.comp, bass=piece.bass)
+        piece.chords_inferred = bool(piece.chords)
+    return piece, row
 
 
 def _work(args):
-    name, data, tid, md5, genres, masd, tags = args
-    return extract(
-        data,
-        tid,
-        md5,
-        lambda meter, compound, bpm, feel: assign_style(
-            genres, masd, tags, meter, compound, bpm, feel
-        ),
-    )
+    name, data, tid, md5, sig = args
+    rules = load_rules()
+
+    def decide_fn(phys: Physical, text: str) -> Decision:
+        sig.mx = text
+        return decide(sig, phys, rules)
+
+    piece, row = extract(data, f"{tid}/{md5}", decide_fn)
+    if piece is not None:
+        row_a = decide(sig, Physical(row["meter"], row["bpm"], row["feel"]), rules, only=("tt", "aa"))
+        row_b = decide(sig, Physical(row["meter"], row["bpm"], row["feel"]), rules, only=("lf", "ti", "mx"))
+        row["fam_a"], row["fam_b"] = row_a.style, row_b.style
+    return piece, row
 
 
 def pieces(
-    archive: Path, labels: Labels, workers: int = 3, limit: int | None = None
+    archive: Path,
+    labels: MsdLabels,
+    workers: int = 3,
+    limit: int | None = None,
+    journal: list[dict] | None = None,
+    counts: dict | None = None,
 ) -> Iterator[Piece]:
-    """Parcourt l'archive une fois ; les MIDI candidats (genre ou tag utile) sont analysés en parallèle."""
-    wanted = {tid: md5 for tid, (md5, _) in labels.best.items()}
+    """Parcourt l'archive une fois ; seuls les MIDI à signal d'étiquettes ≥ `prefilter` sont analysés."""
+    rules = load_rules()
+    wanted = {(tid, md5): (tid, score) for tid, lst in labels.matches.items() for md5, score in lst}
+    counts = counts if counts is not None else {}
 
     def candidates() -> Iterator[tuple]:
+        sig_cache: dict[str, Signals] = {}
         with tarfile.open(archive, "r|gz") as tar:
             for member in tar:
                 if not member.isfile() or not member.name.endswith(".mid"):
                     continue
                 parts = member.name.split("/")
                 tid, md5 = parts[-2], parts[-1][:-4]
-                if wanted.get(tid) != md5:
+                if (tid, md5) not in wanted:
                     continue
-                genres = labels.tagtraum.get(tid, set())
-                masd = labels.masd.get(tid, set())
-                tags = labels.lastfm.get(tid, {})
-                names = {v.lower() for v in genres} | {v.lower() for v in masd}
-                relevant = names & {
-                    "jazz",
-                    "blues",
-                    "rock",
-                    "pop",
-                    "reggae",
-                    "rnb",
-                    "rnb_soul",
-                    "big_band",
-                }
-                relevant |= {v for v in names if v.startswith(("jazz_", "blues_"))}
-                style_tags = (
-                    "bossa",
-                    "samba",
-                    "baiao",
-                    "baião",
-                    "forro",
-                    "forró",
-                    "salsa",
-                    "afro-cuban",
-                    "afrocuban",
-                    "mambo",
-                    "rumba",
-                    "cuban",
-                    "reggae",
-                    "funk",
-                    "soul",
-                )
-                if not relevant and not any(
-                    value >= TAG_MIN and any(k in tag for k in style_tags)
-                    for tag, value in tags.items()
-                ):
-                    continue  # éviter l'analyse de MIDI Electronic/Rap/Metal/World sans style E1
+                counts["scanned"] = counts.get("scanned", 0) + 1
+                sig = sig_cache.get(tid) or labels.signals(tid)
+                scored = label_only(sig, rules)
+                if not scored or max(v[0] for v in scored.values()) < rules["prefilter"]:
+                    counts["no_label_signal"] = counts.get("no_label_signal", 0) + 1
+                    continue
                 data = tar.extractfile(member).read()  # type: ignore[union-attr]
-                yield (member.name, data, tid, md5, genres, masd, tags)
+                yield (member.name, data, tid, md5, sig)
 
     count = 0
     with ProcessPoolExecutor(workers) as pool:
-        for piece in pool.map(_work, candidates(), chunksize=8, buffersize=16):
+        for piece, row in bounded_map(pool, _work, candidates()):
+            counts["analysed"] = counts.get("analysed", 0) + 1
+            if journal is not None:
+                journal.append(row)
             if piece is not None:
                 yield piece
                 count += 1

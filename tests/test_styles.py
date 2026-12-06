@@ -10,7 +10,6 @@ from harmonium_lab.backing.chords import from_engine
 from harmonium_lab.styles.core import ChordSpan, Note, Piece, read_midi
 from harmonium_lab.styles.harmony import infer_chords, parse_harte
 from harmonium_lab.styles.measure import BassAcc, CompAcc, SyncAcc
-from harmonium_lab.styles.sources.lmd import assign_style
 
 
 def test_midi_reader_handles_first_signature_and_changes() -> None:
@@ -110,18 +109,7 @@ def test_inferred_chord_is_marked_and_bass_degree_not_empty() -> None:
     assert stat["degrees"]["downbeat"]["root"] == 1.0
 
 
-def test_style_classifier_never_calls_generic_latin_bossa() -> None:
-    assert assign_style({"Latin"}, set(), {}, 4, False, 120.0, "straight") is None
-    assert (
-        assign_style({"Latin"}, set(), {"bossa nova": 90}, 4, False, 120.0, "straight")
-        == "bossa"
-    )
-    assert assign_style({"Jazz"}, set(), {}, 3, False, 170.0, "ternary") == "jazz_waltz"
-    assert assign_style({"Blues"}, set(), {}, 4, False, 120.0, "straight") is None
-    assert (
-        assign_style({"Blues"}, set(), {}, 4, False, 120.0, "ternary")
-        == "blues_shuffle"
-    )
+def test_harte_symbols_parse() -> None:
     assert parse_harte("N") is None
     assert parse_harte("C:7(b9)").relative(1) == 1
 
