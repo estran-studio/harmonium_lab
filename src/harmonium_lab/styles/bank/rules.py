@@ -78,8 +78,13 @@ class Decision:
     label_conf: float = 0.0
 
 
+@lru_cache(maxsize=None)
+def _word_pattern(token: str) -> re.Pattern[str]:
+    return re.compile(rf"(?<![a-z0-9]){re.escape(token)}(?![a-z0-9])")
+
+
 def _word(text: str, token: str) -> bool:
-    return re.search(rf"(?<![a-z0-9]){re.escape(token)}(?![a-z0-9])", text) is not None
+    return _word_pattern(token).search(text) is not None
 
 
 def _norm(text: str) -> str:

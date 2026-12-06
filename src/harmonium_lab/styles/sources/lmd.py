@@ -223,7 +223,7 @@ def pieces(
     counts = counts if counts is not None else {}
 
     def candidates() -> Iterator[tuple]:
-        sig_cache: dict[str, Signals] = {}
+        sig_cache: dict[str, tuple[Signals, bool]] = {}
         with tarfile.open(archive, "r|gz") as tar:
             for member in tar:
                 if not member.isfile() or not member.name.endswith(".mid"):
@@ -233,9 +233,16 @@ def pieces(
                 if (tid, md5) not in wanted:
                     continue
                 counts["scanned"] = counts.get("scanned", 0) + 1
-                sig = sig_cache.get(tid) or labels.signals(tid)
-                scored = label_only(sig, rules)
-                if not scored or max(v[0] for v in scored.values()) < rules["prefilter"]:
+                if counts["scanned"] % 5000 == 0:
+                    print(f"S1: lmd: {counts}", flush=True)
+                if tid not in sig_cache:  # une seule évaluation des étiquettes par morceau MSD (jusqu'à 3 MIDI)
+                    sig = labels.signals(tid)
+                    scored = label_only(sig, rules)
+                    keep = bool(scored) and max(v[0] for v in scored.values()) >= rules["prefilter"]
+                    sig_cache.clear()
+                    sig_cache[tid] = (sig, keep)
+                sig, keep = sig_cache[tid]
+                if not keep:
                     counts["no_label_signal"] = counts.get("no_label_signal", 0) + 1
                     continue
                 data = tar.extractfile(member).read()  # type: ignore[union-attr]
