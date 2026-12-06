@@ -412,3 +412,14 @@ v2-distance-batterie: setup ## V2 : batterie des profils GMD contre le GMD : ENG
 
 styles-measures: setup ## S1 phase 020 : statistiques basse / comping / batterie par style (cache vérifié, bruts gitignorés)
 	$(VENV)/bin/python -m harmonium_lab.styles.build --all
+
+# ════════════════════════════════════════════════════════════════════
+# Phase 021, L1 : références par sous-style afro-cubain (references/styles/afrocuban_<sous_style>.json)
+# ════════════════════════════════════════════════════════════════════
+# make afrocuban-measures [FETCH=1]  classement (règle : src/harmonium_lab/styles/afrocuban.py), mesures et manifestes.
+#   FETCH=1 télécharge les sources absentes (extra `fetch` : pip install -e .[fetch]) ; sans lui, cache vérifié seulement.
+#   Bruts : corpus/{lmd,lmd-clean,msd-genres,msd-metadata,gmd,groove2groove,iemp-css,midi-archives,extballroom,salsa-beats}/raw/
+#   (liens vers ~/orca/harmonium-cache/<source>/) ; seuls manifestes, VERSION et statistiques sont versionnés.
+.PHONY: afrocuban-measures
+afrocuban-measures: setup ## 021/L1 : statistiques par sous-style afro-cubain [FETCH=1]
+	$(VENV)/bin/python -m harmonium_lab.styles.afrocuban_build $(if $(FETCH),--fetch,)
