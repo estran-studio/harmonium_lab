@@ -1,12 +1,13 @@
 # Distance du généré à la banque de référence (021, L3)
 
-Moteur `ca23975` (`TUNING_VERSION` 35), 16 graines × 48 mesures par profil, hors ligne et sans audio ; banque : `references/styles` (S1-020-1). Lecture, constats et recommandations : [`LECTURE.md`](LECTURE.md).
+Moteur `18764f4` (`TUNING_VERSION` 35), 16 graines × 48 mesures par profil, hors ligne et sans audio ; banque : `references/styles` (L1-021-1, S1-020-1). Lecture, constats et recommandations : [`LECTURE.md`](LECTURE.md).
 
 ## Reproduire
 
 ```sh
 make styles-distance ENGINE_DIR=../harmonium ENGINE_BIN=../harmonium/target/release/harmonium-cli
 # banque agrandie : STYLES_REFS=references/styles-plus  (tout JSON avec `profile` et `sources` est repris)
+# sous-styles : un moteur dont le CLI connaît `--force-variant` (ENGINE_DIR=<worktree du moteur>, ENGINE_BIN=<son harmonium-cli>)
 ```
 
 Rien n'est écrit hors de `target/styles_distance/` (MIDI et vérités terrain, gitignorés) et de ce dossier. Le code est dans `src/harmonium_lab/styles/engine_{compare,distance,fields,report}.py` : les graines passent par **les mêmes accumulateurs S1** (`BassAcc`, `CompAcc`, `DrumAcc`, `SyncAcc`, détection de feel et grille par pièce) que les corpus, donc les chiffres sont comparables terme à terme.

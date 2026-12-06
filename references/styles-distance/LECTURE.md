@@ -47,3 +47,7 @@ La grille utilisateur de training change peu les distances (±0,1). Exceptions :
 2. Trancher la cible de voicing du comping par style (constat 1) avec la banque L2 avant de modifier `voicing`/`color`.
 3. Régler la note d'approche de bossa et afrocuban (`passing.none_weight`) et la fondamentale du premier temps pop/rock/blues (constat 5).
 4. Décision produit sur l'imperfection de timing (constat 2) : ne pas aligner mécaniquement sur le GMD.
+
+## Sous-styles (021, ajout)
+
+Les références `references/styles/afrocuban_<sous_style>.json` (L1) ne sont **pas** comparées au profil sans variante : `afrocuban.json` reste la seule référence de `gmd_afrocuban` dans le classement et dans les échelles. Un sous-style est comparé à des graines rendues avec `harmonium-cli --export --force-variant sous_style=<nom>` ; `son`, `cha_cha`, `bolero`, `mambo` et `songo` ont une variante moteur (table `SUB_STYLE_GROUPS` de `engine_report.py`, ou clé `engine_variants` dans le JSON), `guajira`, `guaracha`, `timba`, `mozambique` et `rumba` sont ignorés et listés dans le rapport. La section « Sous-styles » du `README.md` (et `sous_styles.json`) donne la matrice sous-style généré × référence, par couche, et le critère du plan 021 (chaque sous-style généré plus proche de sa référence que de celle du `son`) ; elle n'existe qu'après une passe avec un moteur qui connaît `--force-variant`.
