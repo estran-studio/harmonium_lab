@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Callable, Iterator
 
 from ..bank.labels import MsdLabels
-from ..bank.pool import bounded_map
+from ..bank.pool import cached_map
 from ..bank.rules import Decision, Physical, Signals, decide, label_only, load_rules, meter_label
 from ..harmony import infer_chords
 from ..core import (
@@ -216,6 +216,7 @@ def pieces(
     limit: int | None = None,
     journal: list[dict] | None = None,
     counts: dict | None = None,
+    cache: Path | None = None,
 ) -> Iterator[Piece]:
     """Parcourt l'archive une fois ; seuls les MIDI à signal d'étiquettes ≥ `prefilter` sont analysés."""
     rules = load_rules()
@@ -250,7 +251,7 @@ def pieces(
 
     count = 0
     with ProcessPoolExecutor(workers) as pool:
-        for piece, row in bounded_map(pool, _work, candidates()):
+        for piece, row in cached_map(pool, _work, candidates(), cache):
             counts["analysed"] = counts.get("analysed", 0) + 1
             if journal is not None:
                 journal.append(row)

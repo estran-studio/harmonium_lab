@@ -112,3 +112,32 @@ def test_pdmx_signals_keep_tokens_not_titles_as_genre() -> None:
     sig = pdmx.signals_of(row)
     assert sig.pd == ["jazz", "classical", "jazz", "bossanova"]
     assert decide(sig, Physical("4/4", 120.0, "straight"), RULES).style == "bossa"
+
+
+CALLS: list[int] = []
+
+
+def _square(x: int) -> int:
+    CALLS.append(x)
+    return x * x
+
+
+def test_cached_map_reprend_les_tranches_et_s_invalide_avec_les_regles(tmp_path, monkeypatch):
+    """Une tranche écrite n'est pas recalculée ; changer les règles invalide tout ; un arrêt perd au plus une tranche."""
+    from harmonium_lab.styles.bank import pool as pool_module
+
+    CALLS.clear()
+    with ThreadPoolExecutor(2) as pool:
+        first = list(pool_module.cached_map(pool, _square, range(7), tmp_path, shard=3))
+        assert first == [i * i for i in range(7)]
+        assert len(CALLS) == 7
+        # tranche 1 perdue (arrêt en cours de calcul) : seule elle est recalculée
+        (tmp_path / "shard-00001.pkl").unlink()
+        CALLS.clear()
+        again = list(pool_module.cached_map(pool, _square, range(7), tmp_path, shard=3))
+        assert again == first and sorted(CALLS) == [3, 4, 5]
+        # règles modifiées : tout est recalculé
+        monkeypatch.setattr(pool_module, "_shard_key", lambda shard: f"autre:{shard}")
+        CALLS.clear()
+        assert list(pool_module.cached_map(pool, _square, range(7), tmp_path, shard=3)) == first
+        assert len(CALLS) == 7

@@ -15,7 +15,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import Iterator
 
-from ..bank.pool import bounded_map
+from ..bank.pool import cached_map
 from ..bank.rules import Decision, Physical, Signals, decide, label_only, load_rules
 from ..core import Piece
 from .lmd import extract
@@ -49,6 +49,7 @@ def pieces(
     workers: int = 3,
     journal: list[dict] | None = None,
     counts: dict | None = None,
+    cache: Path | None = None,
 ) -> Iterator[Piece]:
     rules = load_rules()
     counts = counts if counts is not None else {}
@@ -74,7 +75,7 @@ def pieces(
                 yield (tar.extractfile(member).read(), md5, sig)  # type: ignore[union-attr]
 
     with ProcessPoolExecutor(workers) as pool:
-        for piece, row in bounded_map(pool, _work, candidates()):
+        for piece, row in cached_map(pool, _work, candidates(), cache):
             counts["analysed"] = counts.get("analysed", 0) + 1
             if journal is not None:
                 journal.append(row)

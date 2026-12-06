@@ -269,6 +269,11 @@ def path_of(source: str) -> Path:
     return ROOT / "corpus" / source / "raw" / SOURCES[source]["archive"]
 
 
+def shards_of(source: str, args: argparse.Namespace) -> Path | None:
+    """Tranches de résultats reprenables d'une source (dans son cache, hors dépôt) ; aucune en développement (`--limit`)."""
+    return None if args.limit is not None else ROOT / "corpus" / source / "raw" / "shards"
+
+
 def ensure(source: str, offline: bool) -> Path:
     """Télécharge si absent ; refuse avant lecture toute archive dont le SHA256 ne correspond pas."""
     from ..backing.corpus_cache import fetch
@@ -542,7 +547,13 @@ def measure_all(args: argparse.Namespace) -> dict[str, Any]:
             scan = {}
             ingest(
                 source,
-                xmidi.pieces(archive, workers=args.workers, journal=journal, counts=scan),
+                xmidi.pieces(
+                    archive,
+                    workers=args.workers,
+                    journal=journal,
+                    counts=scan,
+                    cache=shards_of(source, args),
+                ),
             )
             journals[source] = journal
             scans[source] = scan
@@ -565,6 +576,7 @@ def measure_all(args: argparse.Namespace) -> dict[str, Any]:
                     limit=args.limit,
                     journal=journal,
                     counts=scan,
+                    cache=shards_of(source, args),
                 )
             elif source == "midicaps":
                 matched = {md5 for lst in msd.matches.values() for md5, _ in lst}
@@ -577,10 +589,15 @@ def measure_all(args: argparse.Namespace) -> dict[str, Any]:
                     workers=args.workers,
                     journal=journal,
                     counts=scan,
+                    cache=shards_of(source, args),
                 )
             elif source == "groove2groove":
                 gen = groove2groove.pieces(
-                    archive, workers=args.workers, journal=journal, counts=scan
+                    archive,
+                    workers=args.workers,
+                    journal=journal,
+                    counts=scan,
+                    cache=shards_of(source, args),
                 )
             else:
                 gen = pdmx.pieces(
@@ -589,6 +606,7 @@ def measure_all(args: argparse.Namespace) -> dict[str, Any]:
                     workers=args.workers,
                     journal=journal,
                     counts=scan,
+                    cache=shards_of(source, args),
                 )
             ingest(source, gen)
             journals[source] = journal
