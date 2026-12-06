@@ -8,7 +8,7 @@ REPORTS_DIR := target/quality_reports
 TRAD_DIR := corpus/trad
 
 .PHONY: setup corpus profiles trad-corpus trad-render trad-profiles trad-ornaments check-cells profile-draft test lab-export suite gate clean help trad-sf2 feet-preview fiddle-samples fiddle-sf2 fiddle-compare engine-tunes engine-reels
-.PHONY: style-distance seed-variety p2-extract p2-enrich
+.PHONY: style-distance seed-variety p2-extract p2-enrich styles-distance
 .PHONY: backing-fetch backing-measures backing-values backing-validate
 
 help: ## Show this help
@@ -215,7 +215,7 @@ P2_PROFILES ?= isaac_basement isaac_cellar isaac_burning isaac_downpour nt_deser
 
 p2-extract: setup ## Propositions P2 : CORPUS_ROOT=<dossier avec isaac/ et nuclear_throne/> [P2_PROFILES="id ..."]
 	$(LAB) p2-extract $(foreach p,$(P2_PROFILES),--profile $(p)) --engine-dir "$(ENGINE_DIR)" \
-		--corpus-root "$(CORPUS_ROOT)" --refs "$(REFS_DIR)"
+		--corpus-root "$(CORPUS_ROOT)" --refs "$(STYLES_REFS)"
 
 p2-enrich: setup ## Copie enrichie : PROFILE=id PROPOSAL=toml OUT=dossier [RAW_WEIGHTS=1]
 	@test -n "$(PROFILE)" -a -n "$(PROPOSAL)" -a -n "$(OUT)" || (echo "Usage: make p2-enrich PROFILE=<id> PROPOSAL=<toml> OUT=<dossier>"; exit 2)
@@ -423,3 +423,20 @@ styles-measures: setup ## S1 phase 020 : statistiques basse / comping / batterie
 .PHONY: afrocuban-measures
 afrocuban-measures: setup ## 021/L1 : statistiques par sous-style afro-cubain [FETCH=1]
 	$(VENV)/bin/python -m harmonium_lab.styles.afrocuban_build $(if $(FETCH),--fetch,)
+
+# ── Distance du généré à la banque de référence S1 (phase 021, L3) ──
+# make styles-distance ENGINE_DIR=../harmonium ENGINE_BIN=../harmonium/target/release/harmonium-cli [STYLES_REFS=references/styles]
+#   16 graines × 48 mesures par profil (grille du profil, puis grille utilisateur de training), hors ligne et sans audio ;
+#   mêmes accumulateurs S1 que les corpus ; un JSON par profil et README.md dans STYLES_DIST_OUT. Rejouable sur une banque
+#   agrandie : tout JSON de STYLES_REFS avec `profile` et `sources` est repris. STYLES_DIST_ONLY="funk swing" pour une partie.
+STYLES_REFS ?= references/styles
+STYLES_DIST_OUT ?= references/styles-distance
+STYLES_DIST_SEEDS ?= 16
+STYLES_DIST_BARS ?= 48
+STYLES_DIST_JOBS ?= 3
+
+styles-distance: setup ## Distance généré ↔ banque S1 : [STYLES_REFS=references/styles] [ENGINE_BIN=harmonium-cli] [STYLES_DIST_OUT=references/styles-distance]
+	$(PYTHON) -m harmonium_lab.styles.engine_report --refs "$(STYLES_REFS)" --engine-dir "$(ENGINE_DIR)" \
+		$(if $(ENGINE_BIN),--engine-bin "$(ENGINE_BIN)",) --seeds $(STYLES_DIST_SEEDS) --bars $(STYLES_DIST_BARS) \
+		--jobs $(STYLES_DIST_JOBS) --work-dir target/styles_distance --out "$(STYLES_DIST_OUT)" \
+		$(foreach s,$(STYLES_DIST_ONLY),--only $(s))

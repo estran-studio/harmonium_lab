@@ -1,0 +1,436 @@
+"""021/L3 : distance du généré à la banque de référence, style par style (`make styles-distance`).
+
+    python -m harmonium_lab.styles.engine_report --refs references/styles --engine-dir ../harmonium \\
+        --engine-bin ../harmonium/target/release/harmonium-cli --out references/styles-distance
+
+Pour chaque `<refs>/*.json` qui porte un champ `profile` (les 13 styles d'E1 aujourd'hui ; tout fichier
+ajouté ensuite à la banque est repris), le script :
+
+1. rend `--seeds` graines × `--bars` mesures du profil par le CLI du moteur, hors ligne et sans audio
+   (`--record-midi`, `--record-truth`), sous la grille par défaut du profil puis sous la grille
+   utilisateur de training (`usergrid.py`, 8 mesures) ;
+2. mesure ces graines avec les accumulateurs S1 (`engine_compare`) ;
+3. compare, couche par couche, à chaque source admise de la référence (`engine_distance`) ;
+4. écrit `<out>/<profil>.json` (un fichier par profil ; `<profil>__<style>.json` si plusieurs références
+   visent le même profil) et `<out>/README.md` (synthèse, tableaux, écarts, champs du profil).
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import subprocess
+import sys
+from collections import defaultdict
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+from typing import Any
+
+from .. import usergrid
+from . import engine_compare as ec
+from . import engine_distance as ed
+from . import engine_fields, measure
+
+GRIDS = ("default", "user")
+GRID_LABELS = {"default": "grille par défaut du profil", "user": "grille utilisateur de training (8 mesures)"}
+TOP_GAPS = 5
+MAX_PER_FAMILY = 2
+LAYER_ORDER = ed.LAYERS
+LAG_NUMBERS = (1, 2, 4, 8)
+
+
+def bin_label(metric_key: str, index: int) -> str:
+    """Nom de la case d'un vecteur : retard (répétition), sinon pas de la grille."""
+    return f"retard {LAG_NUMBERS[index]}" if "repetition" in metric_key else f"pas {index}"
+
+
+# ── Entrées ────────────────────────────────────────────────────────────────────────────────────
+
+def load_refs(refs_dir: Path) -> dict[str, dict[str, Any]]:
+    """Références de la banque : `{style: json}` pour chaque fichier qui nomme un profil et des sources."""
+    refs = {}
+    for path in sorted(refs_dir.glob("*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if isinstance(data, dict) and "profile" in data and "sources" in data:
+            data.setdefault("style", path.stem)
+            refs[data["style"]] = data
+    if not refs:
+        raise SystemExit(f"aucune référence (JSON avec `profile` et `sources`) dans {refs_dir}")
+    return refs
+
+
+def engine_meta(engine_dir: Path, engine_bin: Path) -> dict[str, Any]:
+    def git(*args: str) -> str:
+        proc = subprocess.run(["git", "-C", str(engine_dir), *args], capture_output=True, text=True)
+        return proc.stdout.strip() if proc.returncode == 0 else ""
+    tuning = None
+    path = engine_dir / "harmonium_core" / "src" / "tuning.rs"
+    if path.is_file():
+        m = re.search(r"pub const TUNING_VERSION: u32 = (\d+);", path.read_text(encoding="utf-8"))
+        tuning = int(m.group(1)) if m else None
+    return {"commit": git("rev-parse", "--short", "HEAD"), "working_tree_dirty": bool(git("status", "--porcelain", "--untracked-files=no")),
+            "tuning_version": tuning, "binary": str(engine_bin)}
+
+
+# ── Rendu et mesure d'un (profil, grille) ───────────────────────────────────────────────────────
+
+def cache_key(engine_bin: Path, profile_dir: Path, grid: str, seeds: int, bars: int) -> str:
+    """Empreinte de tout ce qui change la mesure : binaire, fichiers du profil, mesures S1 et leur adaptation."""
+    h = hashlib.sha1()
+    h.update(engine_bin.read_bytes())
+    for path in sorted(p for p in profile_dir.rglob("*") if p.is_file()):
+        h.update(str(path.relative_to(profile_dir)).encode())
+        h.update(path.read_bytes())
+    for module in (ec, usergrid, measure):
+        h.update(Path(module.__file__).read_bytes())
+    h.update(f"{grid}:{seeds}:{bars}".encode())
+    return h.hexdigest()[:16]
+
+
+def measure_job(args: tuple) -> tuple[str, str, dict[str, Any]]:
+    """Processus fils : rend et mesure un profil sous une grille ; renvoie résumé, compteurs, tempos, infos.
+    Résultat en cache (`<travail>/measured/`) tant que binaire, profil et code de mesure sont inchangés."""
+    profile, grid, profile_dir, style, engine_bin, engine_dir, seeds, bars, work = args
+    engine_bin, engine_dir, work, profile_dir = Path(engine_bin), Path(engine_dir), Path(work), Path(profile_dir)
+    tag = f"{profile}_{grid}"
+    if grid == "user":
+        dst = work / "usergrid" / profile
+        usergrid.make_profile(profile_dir, dst)
+        profile_dir = dst
+    cached = work / "measured" / f"{tag}_{cache_key(engine_bin, profile_dir, grid, seeds, bars)}.json"
+    if cached.is_file():
+        return profile, grid, json.loads(cached.read_text(encoding="utf-8"))
+    runs = [ec.run_engine(engine_bin, engine_dir, profile_dir, seed, bars, work / "runs" / grid, tag)
+            for seed in range(1, seeds + 1)]
+    measured = ec.measure_runs(runs, style)
+    extra = measured.extra()
+    extra["counters"] = {k: dict(v) for k, v in extra["counters"].items()}
+    result = {"summary": measured.summary(), "extra": extra, "infos": measured.infos}
+    cached.parent.mkdir(parents=True, exist_ok=True)
+    cached.write_text(json.dumps(result), encoding="utf-8")
+    return profile, grid, result
+
+
+def unmapped_report(infos: list[dict[str, Any]]) -> dict[str, Any]:
+    pitches: dict[int, int] = defaultdict(int)
+    hits = unmapped = 0
+    for i in infos:
+        hits += i["drum_hits"]
+        unmapped += i["unmapped_hits"]
+        for p, n in i["unmapped_pitches"].items():
+            pitches[int(p)] += n
+    return {"drum_hits": hits, "unmapped_hits": unmapped,
+            "unmapped_share": round(unmapped / hits, 4) if hits else None,
+            "unmapped_pitches": {str(p): n for p, n in sorted(pitches.items(), key=lambda kv: -kv[1])}}
+
+
+# ── Écarts ─────────────────────────────────────────────────────────────────────────────────────
+
+def pick_top_gaps(results: dict[str, ed.MetricResult]) -> list[ed.MetricResult]:
+    """Les écarts les plus grands, au plus `MAX_PER_FAMILY` par (couche, famille) pour ne pas répéter un même défaut."""
+    ranked = sorted((r for r in results.values() if r.mean_gap() is not None), key=lambda r: -r.mean_raw_gap())
+    chosen: list[ed.MetricResult] = []
+    taken: dict[tuple[str, str], int] = defaultdict(int)
+    for r in ranked:
+        k = (r.metric.layer, r.metric.family)
+        if taken[k] >= MAX_PER_FAMILY:
+            continue
+        taken[k] += 1
+        chosen.append(r)
+        if len(chosen) == TOP_GAPS:
+            break
+    return chosen
+
+
+def jsonable(x: Any) -> Any:
+    if isinstance(x, tuple):
+        return [jsonable(v) for v in x]
+    if isinstance(x, list):
+        return [jsonable(v) for v in x]
+    if isinstance(x, dict):
+        return {str(k): jsonable(v) for k, v in x.items()}
+    if isinstance(x, float):
+        return round(x, 4)
+    return x
+
+
+def metric_rows(results: dict[str, ed.MetricResult], scales: dict[str, Any]) -> list[dict[str, Any]]:
+    rows = []
+    for key, res in results.items():
+        if not res.per_source:
+            continue
+        m = res.metric
+        rows.append({
+            "key": key, "layer": m.layer, "family": m.family, "label": m.label, "kind": m.kind, "unit": m.unit,
+            "generated": jsonable(res.generated),
+            "scale": scales[key]["scale"], "scale_basis": scales[key]["basis"],
+            "mean_gap": None if res.mean_gap() is None else round(res.mean_gap(), 4),
+            "mean_gap_uncapped": None if res.mean_raw_gap() is None else round(res.mean_raw_gap(), 4),
+            "note": res.note,
+            "sources": {sid: {"value": jsonable(v["value"]), "distance": None if v["distance"] is None else round(v["distance"], 4),
+                              "gap": None if v["gap"] is None else round(v["gap"], 4),
+                              "gap_uncapped": None if v.get("gap_raw") is None else round(v["gap_raw"], 4)}
+                        for sid, v in res.per_source.items()},
+        })
+    return rows
+
+
+def gap_detail(res: ed.MetricResult) -> dict[str, Any]:
+    """Chiffres lisibles d'un écart : valeur générée, cible de la source la plus proche, autres sources."""
+    m = res.metric
+    scored = {sid: v for sid, v in res.per_source.items() if v["gap"] is not None}
+    nearest = min(scored, key=lambda s: scored[s]["gap_raw"])
+    v = scored[nearest]
+    detail: dict[str, Any] = {"metric": m.key, "label": m.label, "layer": m.layer, "family": m.family, "unit": m.unit,
+                              "mean_gap": round(res.mean_raw_gap(), 3), "nearest_source": nearest,
+                              "gap_vs_nearest": round(v["gap_raw"], 3)}
+    if m.kind in ("scalar", "share"):
+        detail["generated"] = round(float(v["generated"]), 4)
+        detail["target"] = round(float(v["value"]), 4)
+        detail["targets_by_source"] = {s: round(float(x["value"]), 4) for s, x in scored.items()}
+    elif m.kind == "vec":
+        (_, gen), (label, ref) = v["generated"], v["value"]
+        order = sorted(range(len(gen)), key=lambda i: -abs(gen[i] - ref[i]))[:3]
+        detail["bins"] = [{"index": bin_label(m.key, i), "generated": round(gen[i], 3), "target": round(ref[i], 3)} for i in order]
+        detail["grid"] = label
+        detail["distance"] = round(v["distance"], 4)
+    else:
+        gen, ref = v["generated"], v["value"]
+        keys = sorted(set(gen) | set(ref), key=lambda k: -abs(gen.get(k, 0) - ref.get(k, 0)))[:3]
+        detail["bins"] = [{"index": f"classe {k}", "generated": round(gen.get(k, 0.0), 3), "target": round(ref.get(k, 0.0), 3)} for k in keys]
+        detail["distance"] = round(v["distance"], 4)
+    return detail
+
+
+def analyse(ref: dict[str, Any], measured: dict[str, Any], scales: dict[str, Any], profile_dir: Path) -> dict[str, Any]:
+    cmp = ed.compare_style(ref, measured["summary"], measured["extra"], scales, ed.pair_value)
+    loaded = engine_fields.load_profile(profile_dir)
+    top = []
+    for res in pick_top_gaps(cmp["results"]):
+        d = gap_detail(res)
+        d["profile_fields"] = engine_fields.fields_for(res.metric.key, loaded)
+        top.append(d)
+    layers = cmp["layers"]
+    values = [layers[l]["distance"] for l in LAYER_ORDER if layers[l]["distance"] is not None]
+    return {
+        "distance": sum(values) / len(values) if values else None,
+        "layers": {l: {"distance": None if layers[l]["distance"] is None else round(layers[l]["distance"], 4),
+                       "proxy_only": layers[l]["proxy_only"], "sources": layers[l]["sources"],
+                       "per_source": {s: {"distance": round(v["distance"], 4), "metrics": v["metrics"],
+                                          "families": {k: round(x, 4) for k, x in v["families"].items()}}
+                                      for s, v in layers[l]["per_source"].items()}}
+                   for l in LAYER_ORDER},
+        "top_gaps": top,
+        "metrics": metric_rows(cmp["results"], scales),
+        "generated_summary": jsonable(measured["summary"]),
+        "seeds": [{"bpm": round(i["bpm"], 2), "feel": i["feel"]} for i in measured["infos"]],
+        "percussion_not_measured": unmapped_report(measured["infos"]),
+    }
+
+
+# ── Rapport ────────────────────────────────────────────────────────────────────────────────────
+
+def fr(x: float | None, digits: int | None = None) -> str:
+    if x is None:
+        return "—"
+    if digits is None:
+        digits = 0 if abs(x) >= 100 else 1 if abs(x) >= 10 else 2
+    return f"{x:.{digits}f}".replace(".", ",")
+
+
+def cell(row: dict[str, Any], sid: str) -> str:
+    v = row["sources"].get(sid)
+    if v is None:
+        return "—"
+    if row["kind"] in ("scalar", "share"):
+        return fr(v["value"])
+    return f"d {fr(v['distance'])}" if v["distance"] is not None else "grille ≠"
+
+
+def gen_cell(row: dict[str, Any]) -> str:
+    g = row["generated"]
+    if row["kind"] in ("scalar", "share"):
+        return fr(g)
+    return "distribution" if row["kind"] == "dist" else "vecteur"
+
+
+def detail_text(d: dict[str, Any]) -> str:
+    unit = f" {d['unit']}" if d["unit"] and d["unit"] != "part" else ""
+    if "target" in d:
+        others = ", ".join(f"{s} {fr(t)}" for s, t in d["targets_by_source"].items())
+        return (f"généré {fr(d['generated'])}{unit}, cible {fr(d['target'])}{unit} ({d['nearest_source']}) ; "
+                f"valeur par source : {others}")
+    bins = "; ".join(f"{b['index']} : généré {fr(b['generated'])} pour cible {fr(b['target'])}" for b in d["bins"])
+    return f"écart moyen {fr(d['distance'])} vs {d['nearest_source']} ; plus grands écarts : {bins}"
+
+
+def render_readme(styles: dict[str, dict[str, Any]], meta: dict[str, Any]) -> str:
+    out: list[str] = []
+    w = out.append
+    w("# Distance du généré à la banque de référence (021, L3)\n")
+    w(f"Moteur `{meta['engine']['commit']}` (`TUNING_VERSION` {meta['engine']['tuning_version']}), "
+      f"{meta['seeds']} graines × {meta['bars']} mesures par profil, hors ligne et sans audio ; banque : `{meta['refs']}` "
+      f"({', '.join(sorted({r['version'] for r in meta['ref_versions'].values()}))}). "
+      "Lecture, constats et recommandations : [`LECTURE.md`](LECTURE.md).\n")
+    w("## Reproduire\n")
+    w("```sh\nmake styles-distance ENGINE_DIR=../harmonium ENGINE_BIN=../harmonium/target/release/harmonium-cli\n"
+      "# banque agrandie : STYLES_REFS=references/styles-plus  (tout JSON avec `profile` et `sources` est repris)\n```\n")
+    w("Rien n'est écrit hors de `target/styles_distance/` (MIDI et vérités terrain, gitignorés) et de ce dossier. "
+      "Le code est dans `src/harmonium_lab/styles/engine_{compare,distance,fields,report}.py` : les graines passent par "
+      "**les mêmes accumulateurs S1** (`BassAcc`, `CompAcc`, `DrumAcc`, `SyncAcc`, détection de feel et grille par pièce) "
+      "que les corpus, donc les chiffres sont comparables terme à terme.\n")
+    w("## Méthode\n")
+    w("- **Écart** d'une métrique à une source = |généré − référence| / échelle, plafonné à 4. L'échelle vient de la banque : "
+      "écart type, entre styles, de la valeur de chaque style (grandeurs scalaires, plancher 10 % de la valeur typique) ; distance médiane entre styles pris deux à "
+      "deux (distributions, vecteurs). **1,0 = aussi loin que deux styles différents de la banque l'un de l'autre.** "
+      "Distribution : variation totale ; vecteur (probabilités par pas, répétition 1/2/4/8) : écart absolu moyen, comparable seulement "
+      "à grille égale (sinon `grille ≠`). Parts de couverture (motifs, empilements) : échelle fixe 0,25.")
+    w("- **Couche** = moyenne de ses familles (rythme, degrés, registre, durée, vélocité, répétition…), chaque famille = moyenne de ses "
+      "métriques. **Distance d'une couche à un style** = moyenne, sur les sources admises, de la distance à chaque source : les sources "
+      "ne sont jamais sommées dans une même statistique, chaque colonne des tableaux est une source.")
+    w("- **Sources admises** pour une couche : directes (pas de proxy) de fiabilité `assez` ou `juste` ; à défaut, les proxys "
+      "(`proxy_only` dans le JSON). Micro-timing d'une source séquencée et mise en place d'une source non informative : écartés.")
+    w("- **Mise en place, tempo, swing** : tempo (médiane, et part des graines dans la plage p10–p90 de la source), position de la "
+      "croche retardée, part de pièces en grille ternaire (même détection que les corpus), écart à la grille par couche et par rôle "
+      "de batterie, basse − grosse caisse, comping − caisse claire.")
+    w("- **Percussion non mesurée** : les hauteurs sans rôle dans le GMD (shaker, triangle, agogô, tambourin, güiro…) ne sont pas "
+      "comparables à une référence ; leur part est donnée par style (`percussion_not_measured` du JSON, colonne « perc. hors rôles »).")
+    w("- Limites de la banque héritées de S1 (`references/styles/README.md`) : LMD, RWC et Dubroom sont des MIDI séquencés ou amateurs "
+      "(mise en place écartée), WJazzD n'a ni attaques ni durées (basse : hauteurs seulement), les degrés de LMD/Dubroom sont calculés "
+      "sur un accord inféré (circulaire).\n")
+
+    # Synthèse
+    w("## Synthèse globale\n")
+    w("Distance moyenne des quatre couches, grille par défaut ; du plus éloigné au plus proche. « 1,0 » = l'écart typique entre deux "
+      "styles de la banque.\n")
+    ranked = sorted(styles.items(), key=lambda kv: -(kv[1]["grids"]["default"]["distance"] or 0))
+    w("| rang | style | profil | basse | comping | batterie | mise en place | **moyenne** (couches mesurées) | grille utilisateur | perc. hors rôles | plus grand écart (grille par défaut) |")
+    w("|---|---|---|---|---|---|---|---|---|---|---|")
+    for rank, (style, data) in enumerate(ranked, 1):
+        g = data["grids"]["default"]
+        u = data["grids"]["user"]
+        top = g["top_gaps"][0] if g["top_gaps"] else None
+        w(f"| {rank} | `{style}` | `{data['profile']}` | " + " | ".join(
+            fr(g["layers"][l]["distance"]) + ("*" if g["layers"][l]["proxy_only"] else "") for l in LAYER_ORDER)
+          + f" | **{fr(g['distance'])}**" + ("" if sum(g['layers'][l]['distance'] is not None for l in LAYER_ORDER) == len(LAYER_ORDER)
+                                              else f" ({sum(g['layers'][l]['distance'] is not None for l in LAYER_ORDER)}/{len(LAYER_ORDER)})")
+          + f" | {fr(u['distance'])} | {fr(100 * (g['percussion_not_measured']['unmapped_share'] or 0), 0)} % | "
+          + (f"{ed.LAYER_LABELS[top['layer']]} : {top['label']}" if top else "—") + " |")
+    w("\n`*` : couche sans source directe admise, mesurée contre un proxy.\n")
+    layer_means = {l: [d["grids"]["default"]["layers"][l]["distance"] for d in styles.values()
+                       if d["grids"]["default"]["layers"][l]["distance"] is not None] for l in LAYER_ORDER}
+    w("Distance moyenne par couche sur les styles : " + " ; ".join(
+        f"{ed.LAYER_LABELS[l]} {fr(sum(v) / len(v))}" for l, v in layer_means.items() if v) + ".\n")
+
+    for style, data in sorted(styles.items(), key=lambda kv: -(kv[1]["grids"]["default"]["distance"] or 0)):
+        render_style(w, style, data)
+    return "\n".join(out) + "\n"
+
+
+def render_style(w: Any, style: str, data: dict[str, Any]) -> None:
+    g = data["grids"]["default"]
+    u = data["grids"]["user"]
+    w(f"\n## `{style}` — profil `{data['profile']}`\n")
+    w(f"Distance moyenne **{fr(g['distance'])}** (grille par défaut), {fr(u['distance'])} (grille utilisateur). "
+      f"Tempos générés {fr(min(s['bpm'] for s in g['seeds']), 0)}–{fr(max(s['bpm'] for s in g['seeds']), 0)} BPM, "
+      f"{sum(1 for s in g['seeds'] if s['feel'] == 'ternary')} graines sur {len(g['seeds'])} détectées ternaires. "
+      f"Percussion hors rôles GMD : {fr(100 * (g['percussion_not_measured']['unmapped_share'] or 0), 0)} % des coups"
+      + (f" (hauteurs {', '.join(g['percussion_not_measured']['unmapped_pitches'])})" if g["percussion_not_measured"]["unmapped_pitches"] else "")
+      + ".\n")
+    w("### Distance par couche et par source\n")
+    sources = sorted({s for l in LAYER_ORDER for s in g["layers"][l]["sources"]})
+    w("| couche | " + " | ".join(f"`{s}`" for s in sources) + " | couche | grille utilisateur |")
+    w("|---|" + "---|" * (len(sources) + 2))
+    for l in LAYER_ORDER:
+        lay = g["layers"][l]
+        w(f"| {ed.LAYER_LABELS[l]} | " + " | ".join(
+            fr(lay["per_source"][s]["distance"]) + f" ({lay['per_source'][s]['metrics']})" if s in lay["per_source"] else "—"
+            for s in sources) + f" | **{fr(lay['distance'])}**{'*' if lay['proxy_only'] else ''} | {fr(u['layers'][l]['distance'])} |")
+    w("\nEntre parenthèses : nombre de métriques comparées à cette source.\n")
+    w("### Les plus grands écarts\n")
+    for i, d in enumerate(g["top_gaps"], 1):
+        w(f"{i}. **{ed.LAYER_LABELS[d['layer']]} — {d['label']}** (écart : {fr(d['mean_gap'])} × l'écart typique entre deux styles) : {detail_text(d)}.")
+        fields = d["profile_fields"]
+        if fields:
+            w("   Réglé par : " + " ; ".join(f"`harmonium/profiles/{data['profile']}/{f['file']}` → `{f['field']}` ({f['value']})" for f in fields) + ".")
+    if u["top_gaps"]:
+        w("\nGrille utilisateur, plus grands écarts : " + " ; ".join(
+            f"{ed.LAYER_LABELS[d['layer']]} — {d['label']} ({fr(d['mean_gap'])})" for d in u["top_gaps"]) + ".")
+    w("\n### Métriques : généré et références (grille par défaut)\n")
+    w("Cellules : valeur de la source ; `d x` = distance de la distribution ou du vecteur au généré ; « écart » = moyenne des écarts normalisés sur les sources.\n")
+    for l in LAYER_ORDER:
+        rows = [r for r in g["metrics"] if r["layer"] == l]
+        if not rows:
+            continue
+        srcs = g["layers"][l]["sources"]
+        w(f"\n**{ed.LAYER_LABELS[l]}**\n")
+        w("| métrique | généré | " + " | ".join(f"`{s}`" for s in srcs) + " | écart |")
+        w("|---|---|" + "---|" * (len(srcs) + 1))
+        for r in rows:
+            unit = f" ({r['unit']})" if r["unit"] and r["unit"] != "part" else ""
+            w(f"| {r['label']}{unit} | {gen_cell(r)} | " + " | ".join(cell(r, s) for s in srcs) + f" | {fr(r['mean_gap'])} |")
+
+
+# ── Programme ──────────────────────────────────────────────────────────────────────────────────
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--refs", type=Path, default=Path("references/styles"), help="dossier des références (JSON par style)")
+    ap.add_argument("--engine-dir", type=Path, default=Path("../harmonium"))
+    ap.add_argument("--engine-bin", type=Path, default=None, help="harmonium-cli compilé (défaut : <moteur>/target/release/harmonium-cli)")
+    ap.add_argument("--profiles-dir", type=Path, default=None, help="défaut : <moteur>/profiles")
+    ap.add_argument("--seeds", type=int, default=16)
+    ap.add_argument("--bars", type=int, default=48)
+    ap.add_argument("--work-dir", type=Path, default=Path("target/styles_distance"))
+    ap.add_argument("--out", type=Path, default=Path("references/styles-distance"))
+    ap.add_argument("--only", action="append", help="style(s) à traiter (défaut : toute la banque)")
+    ap.add_argument("--jobs", type=int, default=3)
+    args = ap.parse_args(argv)
+
+    engine_dir = args.engine_dir.expanduser().resolve()
+    engine_bin = (args.engine_bin or engine_dir / "target" / "release" / "harmonium-cli").expanduser().resolve()
+    if not engine_bin.is_file():
+        raise SystemExit(f"binaire introuvable : {engine_bin} (cargo build --release -p harmonium-cli)")
+    profiles_dir = (args.profiles_dir or engine_dir / "profiles").expanduser().resolve()
+    refs_all = load_refs(args.refs)
+    refs = {s: r for s, r in refs_all.items() if not args.only or s in args.only}
+    for style, ref in refs.items():
+        if not (profiles_dir / ref["profile"] / "profile.toml").is_file():
+            raise SystemExit(f"{style} : profil `{ref['profile']}` introuvable dans {profiles_dir}")
+    scales = ed.compute_scales(list(refs_all.values()))
+    work = args.work_dir.resolve()
+    jobs = [(prof, grid, str(profiles_dir / prof), next(s for s, r in refs.items() if r["profile"] == prof),
+             str(engine_bin), str(engine_dir), args.seeds, args.bars, str(work))
+            for prof in sorted({r["profile"] for r in refs.values()}) for grid in GRIDS]
+    measured: dict[tuple[str, str], Any] = {}
+    with ProcessPoolExecutor(max_workers=args.jobs) as pool:
+        for profile, grid, result in pool.map(measure_job, jobs):
+            measured[(profile, grid)] = result
+            print(f"mesuré : {profile} ({grid})", flush=True)
+
+    meta = {"engine": engine_meta(engine_dir, engine_bin), "seeds": args.seeds, "bars": args.bars,
+            "refs": str(args.refs), "scale_note": "échelles tirées de la banque entière (voir `scales`)",
+            "ref_versions": {s: {"version": r.get("version", "?")} for s, r in refs_all.items()}}
+    styles: dict[str, dict[str, Any]] = {}
+    args.out.mkdir(parents=True, exist_ok=True)
+    per_profile = defaultdict(list)
+    for style, ref in refs.items():
+        per_profile[ref["profile"]].append(style)
+    for style, ref in refs.items():
+        profile = ref["profile"]
+        grids = {grid: analyse(ref, measured[(profile, grid)], scales, profiles_dir / profile) for grid in GRIDS}
+        styles[style] = {"style": style, "profile": profile, "grids": grids}
+        name = profile if len(per_profile[profile]) == 1 else f"{profile}__{style}"
+        doc = {"style": style, "profile": profile, "meta": meta, "version": "L3-021-1",
+               "reference_sources": {sid: {"proxy": s.get("proxy"), "license": s.get("license")} for sid, s in ref["sources"].items()},
+               "grids": grids, "scales": {k: v for k, v in scales.items()}}
+        (args.out / f"{name}.json").write_text(json.dumps(jsonable(doc), ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    (args.out / "README.md").write_text(render_readme(styles, meta), encoding="utf-8")
+    print(f"écrit : {args.out}/README.md et {len(per_profile)} JSON", flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
