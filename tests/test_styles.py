@@ -154,3 +154,91 @@ def test_pop909_annotated_downbeats_override_misleading_one_four_midi(tmp_path) 
     assert piece.beats_per_bar == 4.0
     assert piece.comp[0].on == 0.0
     assert piece.chords[0].chord.root == 0
+
+
+# --- 021, L1 : sous-styles afro-cubains ---------------------------------------------------------
+
+
+def _claves(template: set[int], cycles: int = 10, pitch: int = 75) -> list[Note]:
+    """Coups de clave : les positions (doubles croches sur deux mesures) de `template` répétées `cycles` fois."""
+    return [Note((c * 32 + p) / 4, 0.1, pitch, 90) for c in range(cycles) for p in sorted(template)]
+
+
+def test_afrocuban_classifier_rejects_ambiguity_and_accepts_one_label() -> None:
+    from harmonium_lab.styles.afrocuban import decide
+
+    ok = decide(("Cha-Cha-Chá del Tren", "Orquesta"), None, 4.0, False, 118.0)
+    assert (ok.sub_style, ok.tier, ok.rule) == ("cha_cha", "title", "accepte")
+    # deux sous-styles désignés : rejet, jamais un choix arbitraire
+    assert decide(("Si Te Contara (Bolero Cha Cha Cha)",), None, 4.0, False, 100.0).rule == "conflit"
+    # Boléro de Ravel, rumba seule, salsa seule : aucun sous-style
+    assert decide(("Bolero de Ravel",), None, 4.0, False, 70.0).rule == "mot_exclu"
+    assert decide(("Rumba flamenca",), None, 4.0, False, 110.0).rule == "rumba_ambigu"
+    salsa = decide(("Salsa del Barrio",), None, 4.0, False, 190.0)
+    assert (salsa.sub_style, salsa.proxy) == (None, "salsa")
+    # mètre et tempo contradictoires
+    assert decide(("Mambo Jambo",), None, 3.0, False, 180.0).rule == "metre"
+    assert decide(("Mambo Jambo",), None, 4.0, True, 180.0).rule == "metre"
+    assert decide(("Bolero",), None, 4.0, False, 190.0).rule == "tempo"
+    # un tag Last.fm de score ≥ 50 désigne ; en dessous, non ; titre et tag en désaccord : conflit
+    assert decide(("Titre sans genre",), {"mambo": 80}, 4.0, False, 150.0).tier == "tag"
+    assert decide(("Titre sans genre",), {"mambo": 30}, 4.0, False, 150.0).rule == "aucune_designation"
+    assert decide(("Chacha",), {"mambo": 80}, 4.0, False, 120.0).rule == "conflit"
+    assert decide(("Mambo",), {"mambo": 80}, 4.0, False, 150.0).tier == "title+tag"
+
+
+def test_clave_form_and_direction_from_percussion() -> None:
+    from harmonium_lab.styles.afrocuban import CLAVE_TEMPLATES, detect_clave
+
+    for name, template in CLAVE_TEMPLATES.items():
+        found = detect_clave(_claves(set(template)))
+        assert found is not None, name
+        form, _, direction = name.partition("_")
+        assert (found.form, found.direction) == (form, direction)
+        assert found.f1 == 1.0 and found.cycles == 10
+    # trois coups sur cinq décalés d'une double croche : F1 trop bas, pas de clave
+    assert detect_clave(_claves({1, 7, 13, 20, 24})) is None
+    # des coups de clave trop rares ne suffisent pas
+    assert detect_clave(_claves({0, 6, 12, 20, 24}, cycles=3)) is None
+    # 3/4 : pas de clave
+    assert detect_clave(_claves({0, 6, 12, 20, 24}), beats_per_bar=3.0) is None
+    # la même clave écrite sur une seule mesure (styles d'éditeur de mambo et de guaguancó)
+    from harmonium_lab.styles.afrocuban import CLAVE_TEMPLATES_ONE_BAR
+
+    for name, template in CLAVE_TEMPLATES_ONE_BAR.items():
+        notes = [Note((b * 16 + p) / 4, 0.1, 75, 90) for b in range(24) for p in sorted(template)]
+        found = detect_clave(notes)
+        assert found is not None and found.bars_per_cycle == 1 and found.key == f"{name}_1bar", name
+    assert detect_clave(_claves({0, 6, 12, 20, 24})).key == "son_three_two"
+
+
+def test_tumbao_and_latin_percussion_read_steps_of_a_straight_bar() -> None:
+    from harmonium_lab.styles.afrocuban import LatinPercAcc, TumbaoAcc, bar_figure
+
+    bass = [Note(b * 4 + s / 4, 0.2, 40, 90) for b in range(12) for s in (6, 12, 14)]
+    perc = [Note(b * 4 + k, 0.1, 56, 80) for b in range(12) for k in range(4)]
+    perc += [Note(b * 4 + s / 4, 0.1, 73, 80) for b in range(12) for s in range(0, 16, 2)]
+    piece = Piece("test", "afro", [], 110.0, bass=bass, drums=perc, feel="straight")
+    tumbao = TumbaoAcc()
+    assert tumbao.add(piece)
+    stat = tumbao.summary()
+    assert stat["attack_at_step"]["0_beat_one"] == 0.0
+    assert stat["attack_at_step"]["6_and_of_two"] == 1.0 and stat["core_6_and_12_share"] == 1.0
+    # pas 14 joué et pas 0 absent à la mesure suivante : 11 mesures suivies d'une autre, toutes anticipées
+    assert stat["anticipated_share"]["share_of_step14_bars"] == 1.0 and stat["anticipated_share"]["n"] == 11
+    acc = LatinPercAcc()
+    assert acc.add(piece)
+    roles = acc.summary()["roles"]
+    assert roles["cowbell"]["figure_shares"] == {"quarters": 1.0}
+    assert roles["guiro"]["figure_shares"] == {"eighths": 1.0}
+    assert roles["cowbell"]["step_probability"][0] == 1.0 and roles["cowbell"]["step_probability"][1] == 0.0
+    assert bar_figure({0, 4, 8, 12}) == "quarters" and bar_figure(set(range(16))) == "sixteenths"
+
+
+def test_iemp_cycle_is_rotated_to_three_two() -> None:
+    from harmonium_lab.styles.sources.iemp import CLAVE_EIGHTHS, aligned, key_of
+
+    two_three = {(p + 8) % 16 for p in CLAVE_EIGHTHS["son_three_two"]}
+    assert aligned(two_three, "two_three") == set(CLAVE_EIGHTHS["son_three_two"])
+    assert aligned({3}, "three_two") == {3}
+    assert key_of({0, 3, 6}) == "x..x..x........."
