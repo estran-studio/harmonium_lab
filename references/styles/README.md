@@ -2,6 +2,17 @@
 
 Treize fichiers JSON : `swing`, `ballad`, `jazz_waltz`, `bossa`, `samba`, `baiao`, `afrocuban`, `funk`, `soul`, `reggae`, `rock`, `pop`, `blues_shuffle`. E1 nomme **12 familles** car il regroupe samba/baião ; le labo les sépare puisqu'ils ont des rythmes différents. Champ `profile` : identifiant exact du moteur. Chaque `sources.<id>` est **séparé** : ne pas sommer des types, artistes, batteries ou licences différents. Les sous-groupes `wjazzd:latin_jazz`, `wjazzd:funk_jazz`, `guitarset:singer_songwriter` et `guitarset:jazz` sont des **proxies**, pas des preuves du profil cible. Les statistiques sont fournies **aux tâches de la vague 2** ; William doit écouter chaque style avant de le déclarer fini.
 
+## 021/L2 — banque agrandie et classée
+
+Les JSON de ce dossier ont été **régénérés** par la phase 021/L2 : sources ajoutées (Groove2Groove, PDMX,
+MidiCaps, XMIDI, Doug McKenzie), Lakh ré-étiqueté par un vote de sept signaux avec confiance par pièce, familles
+GMD hors E1, et **douze styles de plus** (hors liste E1 et candidats : `hiphop`, `disco`, `afrobeat`,
+`second_line`, `country_bluegrass`, `gospel`, `manouche`, `trad_jazz`, `afro_12_8`, `bolero`, `tango`,
+`chacarera`). Chaque source reste séparée ; chaque source classée porte un bloc `bank` (morceaux ou styles
+distincts, confiance). Effectifs avant/après, règle de classement, rejets, accord entre étiquettes, contrôle
+manuel et limites : [`banque.md`](banque.md). Règle en données : `src/harmonium_lab/styles/bank/rules.json`.
+Journal par pièce : `corpus/<source>/classification.jsonl` ; synthèse : `bank/summary.json`.
+
 ## Reproduire (dans le worktree du labo)
 
 ```sh
