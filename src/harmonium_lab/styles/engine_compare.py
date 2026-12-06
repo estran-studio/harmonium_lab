@@ -46,17 +46,25 @@ class Run:
 
 
 def run_engine(engine_bin: Path, engine_dir: Path, profile_dir: Path, seed: int, bars: int,
-               out_dir: Path, tag: str, force: bool = False) -> Run:
-    """`harmonium-cli --export` hors ligne, sans audio (ni `--record-wav`, ni banque) : MIDI + vérité terrain."""
+               out_dir: Path, tag: str, force: bool = False, variants: tuple[tuple[str, str], ...] = ()) -> Run:
+    """`harmonium-cli --export` hors ligne, sans audio (ni `--record-wav`, ni banque) : MIDI + vérité terrain.
+
+    `variants` : `(groupe, nom)` imposés par `--force-variant groupe=nom` (sous-styles, plan 021) ; un binaire qui ne
+    connaît pas ce drapeau (ou cette variante) fait échouer l'export avec un message qui le dit."""
     out_dir.mkdir(parents=True, exist_ok=True)
     stem = f"{tag}_b{bars}_s{seed}"
     midi, truth = out_dir / f"{stem}.mid", out_dir / f"{stem}.truth.json"
     if force or not (midi.is_file() and truth.is_file()):
         cmd = [str(engine_bin), "--export", "--bars", str(bars), "--profile", str(profile_dir),
                "--seed", str(seed), "--record-midi", str(midi), "--record-truth", str(truth)]
+        for group, name in variants:
+            cmd += ["--force-variant", f"{group}={name}"]
         proc = subprocess.run(cmd, capture_output=True, text=True, timeout=900, cwd=engine_dir)
         if proc.returncode != 0 or not (midi.is_file() and truth.is_file()):
-            raise RuntimeError(f"export moteur en échec (graine {seed}) :\n{' '.join(cmd)}\n"
+            reason = (proc.stderr.strip().splitlines() or ["code de sortie " + str(proc.returncode)])[0]
+            if variants and "--force-variant" in proc.stderr and "argument" in proc.stderr:
+                reason = f"ce binaire ne connaît pas `--force-variant` (moteur sans les sous-styles) : {engine_bin}"
+            raise RuntimeError(f"export moteur en échec (graine {seed}) : {reason}\n{' '.join(cmd)}\n"
                                f"{proc.stdout[-600:]}{proc.stderr[-1200:]}")
     return Run(tag, seed, bars, midi, truth)
 

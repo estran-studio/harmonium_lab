@@ -12,7 +12,14 @@ ajouté ensuite à la banque est repris), le script :
 2. mesure ces graines avec les accumulateurs S1 (`engine_compare`) ;
 3. compare, couche par couche, à chaque source admise de la référence (`engine_distance`) ;
 4. écrit `<out>/<profil>.json` (un fichier par profil ; `<profil>__<style>.json` si plusieurs références
-   visent le même profil) et `<out>/README.md` (synthèse, tableaux, écarts, champs du profil).
+   de base visent le même profil) et `<out>/README.md` (synthèse, tableaux, écarts, champs du profil).
+
+Sous-styles (plan 021) : une référence qui porte `engine_variants = {"groupe": "nom"}` (ou, à défaut, un `sub_style`
+que `SUB_STYLE_GROUPS` associe à un groupe de session du moteur) n'est comparée qu'à des graines rendues avec
+`harmonium-cli --export --force-variant groupe=nom` et n'entre pas dans la comparaison du profil sans variante.
+Un `sub_style` sans variante moteur est ignoré par la distance et listé dans le rapport. Les sous-styles donnent aussi
+une matrice « sous-style généré × référence de sous-style » (`<out>/sous_styles.json`). Un binaire qui refuse
+`--force-variant` fait échouer ses sous-styles (message dans le rapport, code de sortie 3) sans arrêter les autres.
 """
 
 from __future__ import annotations
@@ -40,6 +47,13 @@ MAX_PER_FAMILY = 2
 LAYER_ORDER = ed.LAYERS
 LAG_NUMBERS = (1, 2, 4, 8)
 
+# Groupe de session du moteur qui expose les sous-styles d'un profil, pour les références qui ne portent pas
+# `engine_variants` (les mesures de la banque ne sont pas modifiées). Nom de la variante = `sub_style` de la référence.
+SUB_STYLE_GROUPS = {"gmd_afrocuban": ("sous_style", ("son", "cha_cha", "bolero", "mambo", "songo"))}
+BASELINE_SUB_STYLE = "son"          # critère 021 : chaque sous-style généré plus proche de sa référence que de celle-ci
+DEFAULT_ROW = "défaut (sans variante)"
+Variants = tuple[tuple[str, str], ...]
+
 
 def bin_label(metric_key: str, index: int) -> str:
     """Nom de la case d'un vecteur : retard (répétition), sinon pas de la grille."""
@@ -49,16 +63,47 @@ def bin_label(metric_key: str, index: int) -> str:
 # ── Entrées ────────────────────────────────────────────────────────────────────────────────────
 
 def load_refs(refs_dir: Path) -> dict[str, dict[str, Any]]:
-    """Références de la banque : `{style: json}` pour chaque fichier qui nomme un profil et des sources."""
+    """Références de la banque : `{nom de fichier sans .json: json}` pour chaque fichier qui nomme un profil et des sources."""
     refs = {}
     for path in sorted(refs_dir.glob("*.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
         if isinstance(data, dict) and "profile" in data and "sources" in data:
             data.setdefault("style", path.stem)
-            refs[data["style"]] = data
+            refs[path.stem] = data
     if not refs:
         raise SystemExit(f"aucune référence (JSON avec `profile` et `sources`) dans {refs_dir}")
     return refs
+
+
+def engine_variants(ref: dict[str, Any]) -> Variants | None:
+    """Variantes à imposer au moteur pour cette référence (`None` : référence du profil sans variante)."""
+    declared = ref.get("engine_variants")
+    if declared:
+        return tuple(sorted((str(g), str(n)) for g, n in declared.items()))
+    group = SUB_STYLE_GROUPS.get(ref["profile"])
+    if group and ref.get("sub_style") in group[1]:
+        return ((group[0], ref["sub_style"]),)
+    return None
+
+
+def variant_name(variants: Variants) -> str:
+    return "+".join(n for _, n in variants)
+
+
+def split_refs(refs: dict[str, dict[str, Any]]) -> tuple[dict[str, dict[str, Any]], dict[str, tuple[dict[str, Any], Variants]], list[dict[str, str]]]:
+    """(références de profil, références de sous-style avec leurs variantes, sous-styles sans variante moteur)."""
+    base: dict[str, dict[str, Any]] = {}
+    subs: dict[str, tuple[dict[str, Any], Variants]] = {}
+    ignored: list[dict[str, str]] = []
+    for stem, ref in refs.items():
+        variants = engine_variants(ref)
+        if variants:
+            subs[stem] = (ref, variants)
+        elif ref.get("sub_style"):
+            ignored.append({"style": stem, "sub_style": ref["sub_style"], "profile": ref["profile"]})
+        else:
+            base[stem] = ref
+    return base, subs, ignored
 
 
 def engine_meta(engine_dir: Path, engine_bin: Path) -> dict[str, Any]:
@@ -76,8 +121,8 @@ def engine_meta(engine_dir: Path, engine_bin: Path) -> dict[str, Any]:
 
 # ── Rendu et mesure d'un (profil, grille) ───────────────────────────────────────────────────────
 
-def cache_key(engine_bin: Path, profile_dir: Path, grid: str, seeds: int, bars: int) -> str:
-    """Empreinte de tout ce qui change la mesure : binaire, fichiers du profil, mesures S1 et leur adaptation."""
+def cache_key(engine_bin: Path, profile_dir: Path, grid: str, seeds: int, bars: int, variants: Variants = ()) -> str:
+    """Empreinte de tout ce qui change la mesure : binaire, fichiers du profil, variantes, mesures S1 et leur adaptation."""
     h = hashlib.sha1()
     h.update(engine_bin.read_bytes())
     for path in sorted(p for p in profile_dir.rglob("*") if p.is_file()):
@@ -85,32 +130,40 @@ def cache_key(engine_bin: Path, profile_dir: Path, grid: str, seeds: int, bars: 
         h.update(path.read_bytes())
     for module in (ec, usergrid, measure):
         h.update(Path(module.__file__).read_bytes())
-    h.update(f"{grid}:{seeds}:{bars}".encode())
+    h.update(f"{grid}:{seeds}:{bars}:{variants!r}".encode())
     return h.hexdigest()[:16]
 
 
-def measure_job(args: tuple) -> tuple[str, str, dict[str, Any]]:
-    """Processus fils : rend et mesure un profil sous une grille ; renvoie résumé, compteurs, tempos, infos.
-    Résultat en cache (`<travail>/measured/`) tant que binaire, profil et code de mesure sont inchangés."""
-    profile, grid, profile_dir, style, engine_bin, engine_dir, seeds, bars, work = args
+def measure_job(args: tuple) -> tuple[str, Variants, str, dict[str, Any]]:
+    """Processus fils : rend et mesure un profil (avec ses variantes imposées) sous une grille ; renvoie résumé,
+    compteurs, tempos, infos. Résultat en cache (`<travail>/measured/`) tant que binaire, profil, variantes et code de
+    mesure sont inchangés ; les MIDI sont rangés par la même empreinte (un binaire recompilé ne réutilise jamais d'ancien MIDI).
+    Un export refusé avec des variantes imposées renvoie `{"error": message}` ; sans variante, l'erreur remonte."""
+    profile, variants, grid, profile_dir, style, engine_bin, engine_dir, seeds, bars, work = args
     engine_bin, engine_dir, work, profile_dir = Path(engine_bin), Path(engine_dir), Path(work), Path(profile_dir)
-    tag = f"{profile}_{grid}"
+    tag = f"{profile}{'__' + variant_name(variants) if variants else ''}_{grid}"
     if grid == "user":
         dst = work / "usergrid" / profile
         usergrid.make_profile(profile_dir, dst)
         profile_dir = dst
-    cached = work / "measured" / f"{tag}_{cache_key(engine_bin, profile_dir, grid, seeds, bars)}.json"
+    key = cache_key(engine_bin, profile_dir, grid, seeds, bars, variants)
+    cached = work / "measured" / f"{tag}_{key}.json"
     if cached.is_file():
-        return profile, grid, json.loads(cached.read_text(encoding="utf-8"))
-    runs = [ec.run_engine(engine_bin, engine_dir, profile_dir, seed, bars, work / "runs" / grid, tag)
-            for seed in range(1, seeds + 1)]
+        return profile, variants, grid, json.loads(cached.read_text(encoding="utf-8"))
+    try:
+        runs = [ec.run_engine(engine_bin, engine_dir, profile_dir, seed, bars, work / "runs" / key, tag, variants=variants)
+                for seed in range(1, seeds + 1)]
+    except RuntimeError as exc:
+        if not variants:
+            raise
+        return profile, variants, grid, {"error": str(exc)}
     measured = ec.measure_runs(runs, style)
     extra = measured.extra()
     extra["counters"] = {k: dict(v) for k, v in extra["counters"].items()}
     result = {"summary": measured.summary(), "extra": extra, "infos": measured.infos}
     cached.parent.mkdir(parents=True, exist_ok=True)
     cached.write_text(json.dumps(result), encoding="utf-8")
-    return profile, grid, result
+    return profile, variants, grid, result
 
 
 def unmapped_report(infos: list[dict[str, Any]]) -> dict[str, Any]:
@@ -266,7 +319,7 @@ def detail_text(d: dict[str, Any]) -> str:
     return f"écart moyen {fr(d['distance'])} vs {d['nearest_source']} ; plus grands écarts : {bins}"
 
 
-def render_readme(styles: dict[str, dict[str, Any]], meta: dict[str, Any]) -> str:
+def render_readme(styles: dict[str, dict[str, Any]], meta: dict[str, Any], sub: dict[str, Any] | None = None) -> str:
     out: list[str] = []
     w = out.append
     w("# Distance du généré à la banque de référence (021, L3)\n")
@@ -276,7 +329,8 @@ def render_readme(styles: dict[str, dict[str, Any]], meta: dict[str, Any]) -> st
       "Lecture, constats et recommandations : [`LECTURE.md`](LECTURE.md).\n")
     w("## Reproduire\n")
     w("```sh\nmake styles-distance ENGINE_DIR=../harmonium ENGINE_BIN=../harmonium/target/release/harmonium-cli\n"
-      "# banque agrandie : STYLES_REFS=references/styles-plus  (tout JSON avec `profile` et `sources` est repris)\n```\n")
+      "# banque agrandie : STYLES_REFS=references/styles-plus  (tout JSON avec `profile` et `sources` est repris)\n"
+      "# sous-styles : un moteur dont le CLI connaît `--force-variant` (ENGINE_DIR=<worktree du moteur>, ENGINE_BIN=<son harmonium-cli>)\n```\n")
     w("Rien n'est écrit hors de `target/styles_distance/` (MIDI et vérités terrain, gitignorés) et de ce dossier. "
       "Le code est dans `src/harmonium_lab/styles/engine_{compare,distance,fields,report}.py` : les graines passent par "
       "**les mêmes accumulateurs S1** (`BassAcc`, `CompAcc`, `DrumAcc`, `SyncAcc`, détection de feel et grille par pièce) "
@@ -323,8 +377,12 @@ def render_readme(styles: dict[str, dict[str, Any]], meta: dict[str, Any]) -> st
                        if d["grids"]["default"]["layers"][l]["distance"] is not None] for l in LAYER_ORDER}
     w("Distance moyenne par couche sur les styles : " + " ; ".join(
         f"{ed.LAYER_LABELS[l]} {fr(sum(v) / len(v))}" for l, v in layer_means.items() if v) + ".\n")
+    if sub is not None and (sub["profiles"] or sub["ignored"] or sub["failures"]):
+        render_sub_styles(w, sub)
 
     for style, data in sorted(styles.items(), key=lambda kv: -(kv[1]["grids"]["default"]["distance"] or 0)):
+        render_style(w, style, data)
+    for style, data in sub["styles"].items() if sub is not None else ():
         render_style(w, style, data)
     return "\n".join(out) + "\n"
 
@@ -332,7 +390,8 @@ def render_readme(styles: dict[str, dict[str, Any]], meta: dict[str, Any]) -> st
 def render_style(w: Any, style: str, data: dict[str, Any]) -> None:
     g = data["grids"]["default"]
     u = data["grids"]["user"]
-    w(f"\n## `{style}` — profil `{data['profile']}`\n")
+    forced = data.get("engine_variants")
+    w(f"\n## `{style}` — profil `{data['profile']}`" + (f", variante imposée {', '.join(f'`{g}={n}`' for g, n in forced.items())}" if forced else "") + "\n")
     w(f"Distance moyenne **{fr(g['distance'])}** (grille par défaut), {fr(u['distance'])} (grille utilisateur). "
       f"Tempos générés {fr(min(s['bpm'] for s in g['seeds']), 0)}–{fr(max(s['bpm'] for s in g['seeds']), 0)} BPM, "
       f"{sum(1 for s in g['seeds'] if s['feel'] == 'ternary')} graines sur {len(g['seeds'])} détectées ternaires. "
@@ -373,6 +432,84 @@ def render_style(w: Any, style: str, data: dict[str, Any]) -> None:
             w(f"| {r['label']}{unit} | {gen_cell(r)} | " + " | ".join(cell(r, s) for s in srcs) + f" | {fr(r['mean_gap'])} |")
 
 
+# ── Sous-styles : matrice généré × référence ────────────────────────────────────────────────────
+
+def sub_matrix(profile: str, subs: dict[str, tuple[dict[str, Any], Variants]], measured: dict[tuple[str, Variants, str], Any],
+               scales: dict[str, Any]) -> dict[str, Any]:
+    """Lignes : graines rendues avec chaque variante imposée (+ le profil sans variante) ; colonnes : références de
+    sous-style. Cellule : distance par couche (grille par défaut) et moyenne des couches mesurées."""
+    columns = {variant_name(v): stem for stem, (ref, v) in subs.items() if ref["profile"] == profile}
+    generated: dict[str, Any] = {variant_name(v): measured[(profile, v, "default")] for _, (ref, v) in subs.items()
+                                 if ref["profile"] == profile and (profile, v, "default") in measured}
+    if (profile, (), "default") in measured:
+        generated[DEFAULT_ROW] = measured[(profile, (), "default")]
+    rows: dict[str, dict[str, Any]] = {}
+    for gname, m in generated.items():
+        row = {}
+        for cname, stem in columns.items():
+            cmp = ed.compare_style(subs[stem][0], m["summary"], m["extra"], scales, ed.pair_value)
+            layers = {l: cmp["layers"][l]["distance"] for l in LAYER_ORDER}
+            vals = [v for v in layers.values() if v is not None]
+            row[cname] = {"layers": {l: None if v is None else round(v, 4) for l, v in layers.items()},
+                          "mean": round(sum(vals) / len(vals), 4) if vals else None}
+        rows[gname] = row
+    criterion: dict[str, Any] = {}
+    for gname, row in rows.items():
+        if gname in (DEFAULT_ROW, BASELINE_SUB_STYLE) or gname not in row or BASELINE_SUB_STYLE not in row:
+            continue
+        per = {}
+        for part in (*LAYER_ORDER, "mean"):
+            get = (lambda c: c["mean"]) if part == "mean" else (lambda c, p=part: c["layers"][p])
+            own, base = get(row[gname]), get(row[BASELINE_SUB_STYLE])
+            per[part] = None if own is None or base is None else {"own": own, BASELINE_SUB_STYLE: base, "closer": own < base}
+        criterion[gname] = per
+    return {"columns": columns, "rows": rows, "criterion": criterion}
+
+
+def render_sub_styles(w: Any, sub: dict[str, Any]) -> None:
+    w("## Sous-styles (variantes imposées au moteur)\n")
+    w("Les références de sous-style (`engine_variants` ou `sub_style` associé à un groupe de session du moteur) ne sont comparées qu'à "
+      "des graines rendues avec `--force-variant <groupe>=<nom>` ; elles n'entrent ni dans le classement ci-dessus ni dans les échelles "
+      "(tirées des références de profil). Les distances sont celles de la grille par défaut, même échelle que le reste du rapport ; "
+      "les sources de sous-style sont de fiabilité « juste » ou « peu » (voir `references/styles/afrocuban-sous-styles.md`).\n")
+    for profile, m in sub["profiles"].items():
+        cols = list(m["columns"])
+        w(f"### Matrice sous-style généré × référence — `{profile}`\n")
+        w("Lignes : graines rendues avec la variante imposée (et, en dernière ligne, le profil sans variante). Colonnes : références de sous-style. "
+          "En gras : la référence la plus proche de la ligne.\n")
+        for part in (*LAYER_ORDER, "mean"):
+            title = "moyenne des couches mesurées" if part == "mean" else ed.LAYER_LABELS[part]
+            w(f"**{title}**\n")
+            w("| généré \\ référence | " + " | ".join(f"`{c}`" for c in cols) + " |")
+            w("|---|" + "---|" * len(cols))
+            for gname, row in m["rows"].items():
+                vals = {c: (row[c]["mean"] if part == "mean" else row[c]["layers"][part]) for c in cols}
+                present = [v for v in vals.values() if v is not None]
+                best = min(present) if present else None
+                w(f"| `{gname}` | " + " | ".join(
+                    "—" if v is None else (f"**{fr(v)}**" if v == best else fr(v)) for v in vals.values()) + " |")
+            w("")
+        w(f"**Critère 021 : chaque sous-style généré est plus proche de sa référence que de celle du `{BASELINE_SUB_STYLE}`** "
+          "(distance à sa référence < distance à la référence du `" + BASELINE_SUB_STYLE + "`)\n")
+        w("| sous-style généré | " + " | ".join(ed.LAYER_LABELS[l] for l in LAYER_ORDER) + " | **moyenne** |")
+        w("|---|" + "---|" * (len(LAYER_ORDER) + 1))
+        for gname, per in m["criterion"].items():
+            def mark(c: dict[str, Any] | None) -> str:
+                return "—" if c is None else f"{'✓' if c['closer'] else '✗'} {fr(c['own'])} / {fr(c[BASELINE_SUB_STYLE])}"
+            w(f"| `{gname}` | " + " | ".join(mark(per[l]) for l in (*LAYER_ORDER, "mean")) + " |")
+        w("\nCellule : propre référence / référence du son. ✓ = plus proche de sa référence.\n")
+    if sub["failures"]:
+        w("### Sous-styles non mesurés (export refusé par le moteur)\n")
+        for f in sub["failures"]:
+            w(f"- `{f['style']}` (`{', '.join(f'{g}={n}' for g, n in f['engine_variants'])}`) : {f['error'].splitlines()[0]}")
+        w("")
+    if sub["ignored"]:
+        w("### Sous-styles sans variante moteur (ignorés par la distance)\n")
+        w("Références de la banque dont le `sub_style` n'est pas un choix du groupe de session du moteur : leurs mesures restent dans "
+          "`references/styles/`, aucune distance n'est calculée. " + ", ".join(
+              f"`{i['style']}`" for i in sub["ignored"]) + ".\n")
+
+
 # ── Programme ──────────────────────────────────────────────────────────────────────────────────
 
 def main(argv: list[str] | None = None) -> int:
@@ -385,7 +522,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--bars", type=int, default=48)
     ap.add_argument("--work-dir", type=Path, default=Path("target/styles_distance"))
     ap.add_argument("--out", type=Path, default=Path("references/styles-distance"))
-    ap.add_argument("--only", action="append", help="style(s) à traiter (défaut : toute la banque)")
+    ap.add_argument("--only", action="append", help="référence(s) à traiter, par nom de fichier sans .json (défaut : toute la banque)")
     ap.add_argument("--jobs", type=int, default=3)
     args = ap.parse_args(argv)
 
@@ -395,40 +532,82 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit(f"binaire introuvable : {engine_bin} (cargo build --release -p harmonium-cli)")
     profiles_dir = (args.profiles_dir or engine_dir / "profiles").expanduser().resolve()
     refs_all = load_refs(args.refs)
-    refs = {s: r for s, r in refs_all.items() if not args.only or s in args.only}
-    for style, ref in refs.items():
+    base_all, subs_all, ignored_all = split_refs(refs_all)
+
+    def chosen(stem: str) -> bool:
+        return not args.only or stem in args.only
+    base = {s: r for s, r in base_all.items() if chosen(s)}
+    subs = {s: rv for s, rv in subs_all.items() if chosen(s)}
+    ignored = [i for i in ignored_all if chosen(i["style"])]
+    for style, ref in [*base.items(), *((s, rv[0]) for s, rv in subs.items())]:
         if not (profiles_dir / ref["profile"] / "profile.toml").is_file():
             raise SystemExit(f"{style} : profil `{ref['profile']}` introuvable dans {profiles_dir}")
-    scales = ed.compute_scales(list(refs_all.values()))
+    # Les échelles viennent des seules références de profil : ajouter des sous-styles ne déplace aucun chiffre existant.
+    scales = ed.compute_scales(list(base_all.values()))
     work = args.work_dir.resolve()
-    jobs = [(prof, grid, str(profiles_dir / prof), next(s for s, r in refs.items() if r["profile"] == prof),
-             str(engine_bin), str(engine_dir), args.seeds, args.bars, str(work))
-            for prof in sorted({r["profile"] for r in refs.values()}) for grid in GRIDS]
-    measured: dict[tuple[str, str], Any] = {}
+
+    wanted: dict[tuple[str, Variants], str] = {}   # (profil, variantes) → nom de style passé aux accumulateurs
+    for style, ref in base.items():
+        wanted.setdefault((ref["profile"], ()), style)
+    for stem, (ref, variants) in subs.items():
+        wanted.setdefault((ref["profile"], variants), stem)
+        wanted.setdefault((ref["profile"], ()), next((s for s, r in base_all.items() if r["profile"] == ref["profile"]), stem))
+    jobs = [(prof, variants, grid, str(profiles_dir / prof), style, str(engine_bin), str(engine_dir), args.seeds, args.bars, str(work))
+            for (prof, variants), style in wanted.items() for grid in GRIDS]
+    measured: dict[tuple[str, Variants, str], Any] = {}
+    errors: dict[tuple[str, Variants], str] = {}
     with ProcessPoolExecutor(max_workers=args.jobs) as pool:
-        for profile, grid, result in pool.map(measure_job, jobs):
-            measured[(profile, grid)] = result
-            print(f"mesuré : {profile} ({grid})", flush=True)
+        for profile, variants, grid, result in pool.map(measure_job, jobs):
+            label = f"{profile}{' [' + ', '.join(f'{g}={n}' for g, n in variants) + ']' if variants else ''} ({grid})"
+            if "error" in result:
+                errors.setdefault((profile, variants), result["error"])
+                print(f"ÉCHEC : {label} : {result['error'].splitlines()[0]}", file=sys.stderr, flush=True)
+                continue
+            measured[(profile, variants, grid)] = result
+            print(f"mesuré : {label}", flush=True)
 
     meta = {"engine": engine_meta(engine_dir, engine_bin), "seeds": args.seeds, "bars": args.bars,
-            "refs": str(args.refs), "scale_note": "échelles tirées de la banque entière (voir `scales`)",
+            "refs": str(args.refs), "scale_note": "échelles tirées des références de profil de la banque (voir `scales`)",
             "ref_versions": {s: {"version": r.get("version", "?")} for s, r in refs_all.items()}}
-    styles: dict[str, dict[str, Any]] = {}
     args.out.mkdir(parents=True, exist_ok=True)
     per_profile = defaultdict(list)
-    for style, ref in refs.items():
+    for style, ref in base.items():
         per_profile[ref["profile"]].append(style)
-    for style, ref in refs.items():
+
+    def write_style(style: str, ref: dict[str, Any], variants: Variants) -> dict[str, Any]:
         profile = ref["profile"]
-        grids = {grid: analyse(ref, measured[(profile, grid)], scales, profiles_dir / profile) for grid in GRIDS}
-        styles[style] = {"style": style, "profile": profile, "grids": grids}
-        name = profile if len(per_profile[profile]) == 1 else f"{profile}__{style}"
-        doc = {"style": style, "profile": profile, "meta": meta, "version": "L3-021-1",
+        grids = {grid: analyse(ref, measured[(profile, variants, grid)], scales, profiles_dir / profile) for grid in GRIDS}
+        data = {"style": style, "profile": profile, "grids": grids}
+        if variants:
+            data["engine_variants"] = dict(variants)
+            name = f"{profile}__{variant_name(variants)}"
+        else:
+            name = profile if len(per_profile[profile]) == 1 else f"{profile}__{style}"
+        doc = {"style": style, "profile": profile, "meta": meta, "version": "L3-021-2", "engine_variants": dict(variants) or None,
                "reference_sources": {sid: {"proxy": s.get("proxy"), "license": s.get("license")} for sid, s in ref["sources"].items()},
                "grids": grids, "scales": {k: v for k, v in scales.items()}}
         (args.out / f"{name}.json").write_text(json.dumps(jsonable(doc), ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-    (args.out / "README.md").write_text(render_readme(styles, meta), encoding="utf-8")
-    print(f"écrit : {args.out}/README.md et {len(per_profile)} JSON", flush=True)
+        return data
+
+    styles = {style: write_style(style, ref, ()) for style, ref in base.items()}
+    sub_styles: dict[str, dict[str, Any]] = {}
+    failures: list[dict[str, Any]] = []
+    for stem, (ref, variants) in subs.items():
+        if (ref["profile"], variants) in errors:
+            failures.append({"style": stem, "engine_variants": [list(v) for v in variants], "error": errors[(ref["profile"], variants)]})
+            continue
+        sub_styles[stem] = write_style(stem, ref, variants)
+    sub = {"profiles": {p: sub_matrix(p, subs, measured, scales) for p in sorted({r["profile"] for r, _ in subs.values()})},
+           "ignored": ignored, "failures": failures, "styles": sub_styles}
+    if sub["profiles"] or ignored or failures:
+        doc = {"meta": meta, "baseline": BASELINE_SUB_STYLE, "profiles": sub["profiles"], "ignored": ignored, "failures": failures}
+        (args.out / "sous_styles.json").write_text(json.dumps(jsonable(doc), ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    (args.out / "README.md").write_text(render_readme(styles, meta, sub), encoding="utf-8")
+    print(f"écrit : {args.out}/README.md, {len(styles)} JSON de profil, {len(sub_styles)} de sous-style"
+          + (f" ; {len(ignored)} sous-styles sans variante moteur ignorés : {', '.join(i['style'] for i in ignored)}" if ignored else ""), flush=True)
+    if failures:
+        print(f"{len(failures)} sous-style(s) non mesuré(s) : {', '.join(f['style'] for f in failures)}", file=sys.stderr, flush=True)
+        return 3
     return 0
 
 

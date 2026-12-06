@@ -113,3 +113,61 @@ def test_measured_summary_has_s1_schema(tmp_path: Path) -> None:
     assert "step_probability" in summary["bass"] and "degrees" in summary["bass"]
     assert summary["drums"]["hits_per_bar_by_role"]["hat_closed"] == 8.0
     assert measured.extra()["tempos"] == [100.0]
+
+
+# ── Sous-styles (plan 021) ─────────────────────────────────────────────────────────────────────
+
+from harmonium_lab.styles import engine_report as er
+
+
+def test_split_refs_routes_sub_styles_by_variants() -> None:
+    afro = {"profile": "gmd_afrocuban", "sources": {}}
+    refs = {
+        "afrocuban": dict(afro),
+        "afrocuban_son": {**afro, "sub_style": "son"},
+        "afrocuban_timba": {**afro, "sub_style": "timba"},                                    # pas de variante moteur
+        "afrocuban_x": {**afro, "sub_style": "x", "engine_variants": {"sous_style": "mambo"}},  # déclarée dans le JSON
+        "funk": {"profile": "gmd_funk", "sources": {}},
+    }
+    base, subs, ignored = er.split_refs(refs)
+    assert set(base) == {"afrocuban", "funk"}
+    assert subs["afrocuban_son"][1] == (("sous_style", "son"),)
+    assert subs["afrocuban_x"][1] == (("sous_style", "mambo"),)
+    assert [i["style"] for i in ignored] == ["afrocuban_timba"]
+
+
+def test_load_refs_is_keyed_by_file_name(tmp_path: Path) -> None:
+    for name, sub in (("afrocuban", None), ("afrocuban_son", "son")):
+        data = {"profile": "gmd_afrocuban", "style": "afrocuban", "sources": {}}
+        if sub:
+            data["sub_style"] = sub
+        (tmp_path / f"{name}.json").write_text(json.dumps(data), encoding="utf-8")
+    assert set(er.load_refs(tmp_path)) == {"afrocuban", "afrocuban_son"}
+
+
+def _fake_engine(tmp_path: Path, body: str) -> Path:
+    script = tmp_path / "fake-cli"
+    script.write_text("#!/bin/bash\n" + body, encoding="utf-8")
+    script.chmod(0o755)
+    return script
+
+
+def test_run_engine_forces_variants_and_reports_an_old_binary(tmp_path: Path) -> None:
+    ok = _fake_engine(tmp_path, 'echo "$@" > "$0.args"\nwhile [ $# -gt 0 ]; do case "$1" in --record-midi) m="$2";; --record-truth) t="$2";; esac; shift; done\n: > "$m"; : > "$t"\n')
+    run = ec.run_engine(ok, tmp_path, tmp_path, 1, 4, tmp_path / "out", "t", variants=(("sous_style", "son"), ("clave", "3-2")))
+    args = (tmp_path / "fake-cli.args").read_text(encoding="utf-8")
+    assert "--force-variant sous_style=son --force-variant clave=3-2" in args and run.midi.is_file()
+    old = _fake_engine(tmp_path, 'echo "error: unexpected argument \'--force-variant\' found" >&2\nexit 2\n')
+    try:
+        ec.run_engine(old, tmp_path, tmp_path, 1, 4, tmp_path / "out2", "t", variants=(("sous_style", "son"),))
+    except RuntimeError as exc:
+        assert "ne connaît pas `--force-variant`" in str(exc).splitlines()[0]
+    else:
+        raise AssertionError("un binaire sans --force-variant doit échouer")
+
+
+def test_sub_matrix_without_measures_is_empty() -> None:
+    ref = {"profile": "p", "sources": {}}
+    subs = {"p_son": (ref, (("sous_style", "son"),)), "p_mambo": (ref, (("sous_style", "mambo"),))}
+    out = er.sub_matrix("p", subs, {}, {})
+    assert out["columns"] == {"son": "p_son", "mambo": "p_mambo"} and out["rows"] == {} and out["criterion"] == {}
