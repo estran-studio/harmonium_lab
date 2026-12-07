@@ -1,8 +1,8 @@
 # Distance du généré à la banque de référence (021, L3)
 
-Moteur `18764f4` (`TUNING_VERSION` 35), 16 graines × 48 mesures par profil, hors ligne et sans audio ; banque : références restreintes, voir ci-dessous (L2-021-1). Lecture, constats et recommandations : [`LECTURE.md`](LECTURE.md).
+Moteur `18764f4` (`TUNING_VERSION` 35), 16 graines × 48 mesures par profil, hors ligne et sans audio ; banque : références restreintes, voir ci-dessous (L2-021-1). Lecture, constats et recommandations : [`LECTURE.md`](../LECTURE.md).
 
-**Variante restreinte aux étiquettes fines** : références remesurées par  (pièces classées par vote à confiance ≥ 0,90 ; les sources à étiquette native — GMD, WJazzD, JTD, FiloBass, GuitarSet, POP909, Dubroom, RWC — sont conservées ; XMIDI, PDMX et MidiCaps, plafonnés à 0,60 par le vote, disparaissent). Ces références (≈ 20 min de calcul) et les JSON de distance de cette variante ne sont pas versionnés ; la comparaison des classements est dans [](LECTURE.md).
+**Variante restreinte aux étiquettes fines** : références remesurées par `python -m harmonium_lab.styles.build --all --offline --min-confidence 0.90 --out <dossier>` (pièces classées par vote à confiance ≥ 0,90 ; les sources à étiquette native — GMD, WJazzD, JTD, FiloBass, GuitarSet, POP909, Dubroom, RWC — sont conservées ; XMIDI, PDMX et MidiCaps, plafonnés à 0,60 par le vote, disparaissent). Ces références (≈ 20 min de calcul) et les JSON de distance de cette variante ne sont pas versionnés ; la comparaison des classements est dans [`LECTURE.md`](../LECTURE.md).
 
 ## Reproduire
 

@@ -526,7 +526,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", type=Path, default=Path("references/styles-distance"))
     ap.add_argument("--only", action="append", help="référence(s) à traiter, par nom de fichier sans .json (défaut : toute la banque)")
     ap.add_argument("--jobs", type=int, default=3)
-    ap.add_argument("--note", default=None, help="paragraphe ajouté en tête du rapport (ex. nature d'une variante de références)")
+    ap.add_argument("--note-file", type=Path, default=None, help="texte Markdown ajouté en tête du rapport (ex. nature d'une variante de références)")
     args = ap.parse_args(argv)
 
     engine_dir = args.engine_dir.expanduser().resolve()
@@ -570,7 +570,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"mesuré : {label}", flush=True)
 
     meta = {"engine": engine_meta(engine_dir, engine_bin), "seeds": args.seeds, "bars": args.bars,
-            "refs": str(args.refs), "note": args.note, "scale_note": "échelles tirées des références de profil de la banque (voir `scales`)",
+            "refs": str(args.refs), "note": args.note_file.read_text(encoding="utf-8").strip() if args.note_file else None, "scale_note": "échelles tirées des références de profil de la banque (voir `scales`)",
             "ref_versions": {s: {"version": r.get("version", "?")} for s, r in refs_all.items()}}
     args.out.mkdir(parents=True, exist_ok=True)
     per_profile = defaultdict(list)
