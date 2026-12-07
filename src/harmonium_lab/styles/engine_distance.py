@@ -388,7 +388,10 @@ def distance(kind: str, a: Any, b: Any) -> float | None:
 
 
 def compute_scales(refs: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
-    """Échelle par métrique, depuis la banque (une valeur par style : médiane de ses sources admises)."""
+    """Échelle par métrique, depuis la banque : scalaires, écart type des valeurs de style (médiane de ses sources admises) ;
+    distributions et vecteurs, médiane des distances entre styles, chaque paire de styles valant la médiane des distances
+    entre leurs sources (ne dépend ni de l'ordre ni du nombre des sources : avec la banque agrandie, la première source de
+    chaque style était Groove2Groove, aux motifs presque identiques d'un style à l'autre, et l'échelle s'effondrait)."""
     scales: dict[str, dict[str, Any]] = {}
     for m in METRICS:
         per_style: list[Any] = []
@@ -401,7 +404,7 @@ def compute_scales(refs: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
             if m.kind in ("scalar", "share"):
                 per_style.append(statistics.median(vals))
             else:
-                per_style.append(vals[0])
+                per_style.append(vals)
         if m.key == "timing.tempo_in_range":
             scales[m.key] = {"scale": FIXED_SCALE["share"], "basis": "fixe", "n_styles": len(per_style)}
             continue
@@ -413,7 +416,12 @@ def compute_scales(refs: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
             floor = SCALE_FLOOR * sum(abs(v) for v in per_style) / len(per_style)
             scale, basis = max(statistics.pstdev(per_style), floor), "écart type entre styles (plancher : 10 % de la valeur typique)"
         elif m.kind in ("dist", "vec") and len(per_style) >= 3:
-            ds = [d for i, a in enumerate(per_style) for b in per_style[i + 1:] if (d := distance(m.kind, a, b)) is not None]
+            ds = []
+            for i, a in enumerate(per_style):
+                for b in per_style[i + 1:]:
+                    pair = [d for x in a for y in b if (d := distance(m.kind, x, y)) is not None]
+                    if pair:
+                        ds.append(statistics.median(pair))
             if len(ds) >= 3:
                 scale, basis = statistics.median(ds), "distance médiane entre styles"
         scales[m.key] = {"scale": scale if scale and scale > 1e-9 else None, "basis": basis, "n_styles": len(per_style)}

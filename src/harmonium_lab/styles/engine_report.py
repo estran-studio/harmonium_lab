@@ -327,6 +327,8 @@ def render_readme(styles: dict[str, dict[str, Any]], meta: dict[str, Any], sub: 
       f"{meta['seeds']} graines × {meta['bars']} mesures par profil, hors ligne et sans audio ; banque : `{meta['refs']}` "
       f"({', '.join(sorted({r['version'] for r in meta['ref_versions'].values()}))}). "
       "Lecture, constats et recommandations : [`LECTURE.md`](LECTURE.md).\n")
+    if meta.get("note"):
+        w(meta["note"] + "\n")
     w("## Reproduire\n")
     w("```sh\nmake styles-distance ENGINE_DIR=../harmonium ENGINE_BIN=../harmonium/target/release/harmonium-cli\n"
       "# banque agrandie : STYLES_REFS=references/styles-plus  (tout JSON avec `profile` et `sources` est repris)\n"
@@ -524,6 +526,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", type=Path, default=Path("references/styles-distance"))
     ap.add_argument("--only", action="append", help="référence(s) à traiter, par nom de fichier sans .json (défaut : toute la banque)")
     ap.add_argument("--jobs", type=int, default=3)
+    ap.add_argument("--note", default=None, help="paragraphe ajouté en tête du rapport (ex. nature d'une variante de références)")
     args = ap.parse_args(argv)
 
     engine_dir = args.engine_dir.expanduser().resolve()
@@ -567,7 +570,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"mesuré : {label}", flush=True)
 
     meta = {"engine": engine_meta(engine_dir, engine_bin), "seeds": args.seeds, "bars": args.bars,
-            "refs": str(args.refs), "scale_note": "échelles tirées des références de profil de la banque (voir `scales`)",
+            "refs": str(args.refs), "note": args.note, "scale_note": "échelles tirées des références de profil de la banque (voir `scales`)",
             "ref_versions": {s: {"version": r.get("version", "?")} for s, r in refs_all.items()}}
     args.out.mkdir(parents=True, exist_ok=True)
     per_profile = defaultdict(list)
