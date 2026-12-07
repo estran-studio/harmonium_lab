@@ -26,6 +26,7 @@ from typing import Iterator
 
 from ...backing import drums as gmd_drums
 from ..afrocuban import normalize, tag_labels, title_labels
+from ..bank.rules import Decision
 from ..core import Piece, meter_of, read_midi
 from . import lmd
 
@@ -43,7 +44,15 @@ class Candidate:
 
 def _extract(data: bytes, source: str, public_id: str) -> Piece | None:
     """Même extraction que S1 (`lmd.extract`) : mètre 2/4-12/8 constant, ≤ 3 changements de tempo, ≥ 16 mesures."""
-    piece = lmd.extract(data, public_id.split("/")[0], public_id.split("/")[-1], lambda *args: "pool")
+    # Sélection de L1 conservée : l'extraction de L2 (`steady_tempo`) est plus souple que le critère d'origine (≤ 3 changements de
+    # tempo, tempo du fichier) ; on rétablit ce critère pour que les décomptes de `afrocuban-l1-selection.json` ne dérivent pas.
+    try:
+        mid = read_midi(data)
+    except Exception:  # noqa: BLE001 — fichier corrompu : écarté
+        return None
+    if mid.bpm is None or mid.tempo_changes() > 3:
+        return None
+    piece, _ = lmd.extract(data, public_id, lambda *_: Decision("pool", 1.0, "accepted"), bpm=mid.bpm)
     if piece is None:
         return None
     piece.source = source
