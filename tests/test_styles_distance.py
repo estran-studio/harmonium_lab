@@ -171,3 +171,59 @@ def test_sub_matrix_without_measures_is_empty() -> None:
     subs = {"p_son": (ref, (("sous_style", "son"),)), "p_mambo": (ref, (("sous_style", "mambo"),))}
     out = er.sub_matrix("p", subs, {}, {})
     assert out["columns"] == {"son": "p_son", "mambo": "p_mambo"} and out["rows"] == {} and out["criterion"] == {}
+
+
+# ── Accords du moteur : aucune qualité ne doit être sautée ─────────────────────────────────────
+
+from harmonium_lab.backing.chords import ChordParseError, from_engine
+
+# Vocabulaire de `harmonium_core::theory::quality` (VOCABULARY du test Rust) + suffixes de `ChordType` (dont "5") + formes
+# canoniques d'affichage des altérations multiples.
+ENGINE_QUALITIES = [
+    "", "maj", "maj7", "maj9", "maj13", "6", "6/9", "add2", "add9", "m", "m7", "m9", "m11", "m6", "m6/9", "mMaj7", "mMaj9",
+    "m(b5)", "m(add9)", "7", "9", "11", "13", "7b5", "7#5", "7b9", "7#9", "7#11", "7b13", "7b9b5", "7b9#5", "7#9b5", "7#9#5",
+    "7alt", "m7b5", "dim", "dim7", "aug", "+", "sus", "sus4", "sus2", "7sus4", "7sus2", "9sus4", "13sus4", "9#11", "7#9#11",
+    "5", "7b5b9", "7b9#11", "7b9b13", "7#9b13", "7#11b13", "7b9#9",
+]
+
+
+def test_every_engine_quality_is_parsed() -> None:
+    failed = []
+    for q in ENGINE_QUALITIES:
+        try:
+            chord = from_engine(7, 7, q)
+        except ChordParseError:
+            failed.append(q)
+            continue
+        assert 7 in chord.tones
+    assert not failed, f"qualités du moteur non analysées : {failed}"
+
+
+def test_power_chord_is_root_and_fifth() -> None:
+    chord = from_engine(9, 9, "5")
+    assert chord.quality == "power" and chord.tones == frozenset({9, 4})
+    assert from_engine(9, 4, "5").bass == 4
+
+
+def _truth(quality: str | None) -> dict:
+    return {"measures": [{"bar": b, "measure": {"steps": 16, "chord_root_pc": 0 if b % 2 else 7, "chord_bass_pc": 0 if b % 2 else 7,
+                                               "chord_quality": quality if b % 2 == 0 else "m", "chord_is_minor": False}} for b in (1, 2)]}
+
+
+def test_chord_spans_keep_power_chords_and_count_unknown_qualities() -> None:
+    spans, skipped = ec._chord_spans(_truth("5"), 2, 4.0)
+    assert [s.chord.quality for s in spans] == ["min", "power"] and not skipped
+    spans, skipped = ec._chord_spans(_truth("zz9"), 2, 4.0)
+    assert len(spans) == 1 and dict(skipped) == {"zz9": 1}
+
+
+def test_unparsed_chords_fail_the_report(tmp_path: Path) -> None:
+    ok = {"summary": {}, "extra": {}, "infos": [{"chords_unparsed": 0, "chords_unparsed_qualities": {}}]}
+    bad = {"summary": {}, "extra": {}, "infos": [{"chords_unparsed": 3, "chords_unparsed_qualities": {"zz9": 3}}]}
+    er.check_chords_parsed({("p", (), "default"): ok})
+    try:
+        er.check_chords_parsed({("p", (), "default"): ok, ("q", (), "user"): bad})
+    except SystemExit as exc:
+        assert "zz9" in str(exc) and "q (user)" in str(exc)
+    else:
+        raise AssertionError("des accords non analysés doivent faire échouer le rapport")
