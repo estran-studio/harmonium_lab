@@ -2,7 +2,7 @@
  "engine_variants": null,
  "grids": {
   "default": {
-   "distance": 0.9201,
+   "distance": 1.5537,
    "generated_summary": {
     "bass": {
      "approach_to_next_chord": {
@@ -1318,56 +1318,1402 @@
    },
    "layers": {
     "bass": {
-     "distance": null,
-     "per_source": {},
-     "proxy_only": false,
-     "sources": []
-    },
-    "comp": {
-     "distance": null,
-     "per_source": {},
-     "proxy_only": false,
-     "sources": []
-    },
-    "drums": {
-     "distance": 1.3615,
+     "distance": 1.6777,
      "per_source": {
-      "gmd": {
-       "distance": 1.3615,
+      "groove2groove": {
+       "distance": 1.6777,
        "families": {
-        "densité": 1.0897,
-        "figures": 0.7444,
-        "répétition": 1.9219,
-        "vélocité": 1.6898
+        "degrés": 1.5507,
+        "durée": 1.5885,
+        "registre": 0.6666,
+        "rythme": 2.4374,
+        "répétition": 1.4682,
+        "vélocité": 2.3548
        },
-       "metrics": 28
+       "metrics": 19
       }
      },
      "proxy_only": false,
      "sources": [
-      "gmd"
+      "groove2groove"
+     ]
+    },
+    "comp": {
+     "distance": 1.9753,
+     "per_source": {
+      "groove2groove": {
+       "distance": 1.9753,
+       "families": {
+        "durée": 1.4386,
+        "registre": 0.6452,
+        "rythme": 3.4555,
+        "répétition": 1.7803,
+        "voicing": 2.563,
+        "vélocité": 1.9691
+       },
+       "metrics": 25
+      }
+     },
+     "proxy_only": false,
+     "sources": [
+      "groove2groove"
+     ]
+    },
+    "drums": {
+     "distance": 1.6968,
+     "per_source": {
+      "gmd": {
+       "distance": 1.5457,
+       "families": {
+        "densité": 1.8032,
+        "figures": 0.9648,
+        "répétition": 1.2317,
+        "vélocité": 2.1832
+       },
+       "metrics": 28
+      },
+      "groove2groove": {
+       "distance": 1.8479,
+       "families": {
+        "densité": 1.9558,
+        "figures": 2.3995,
+        "répétition": 2.1251,
+        "vélocité": 0.9111
+       },
+       "metrics": 25
+      }
+     },
+     "proxy_only": false,
+     "sources": [
+      "gmd",
+      "groove2groove"
      ]
     },
     "timing": {
-     "distance": 0.4787,
+     "distance": 0.8651,
      "per_source": {
       "gmd": {
-       "distance": 0.4787,
+       "distance": 0.28,
        "families": {
-        "swing": 0.077,
-        "tempo": 0.2494,
-        "écart à la grille": 1.1096
+        "swing": 0.0736,
+        "tempo": 0.2753,
+        "écart à la grille": 0.491
        },
        "metrics": 9
+      },
+      "groove2groove": {
+       "distance": 1.4502,
+       "families": {
+        "swing": 0.2207,
+        "synchro": 1.6974,
+        "tempo": 1.7753,
+        "écart à la grille": 2.1073
+       },
+       "metrics": 8
       }
      },
      "proxy_only": false,
      "sources": [
-      "gmd"
+      "gmd",
+      "groove2groove"
      ]
     }
    },
    "metrics": [
+    {
+     "family": "rythme",
+     "generated": 5.0574,
+     "key": "bass.notes_per_bar",
+     "kind": "scalar",
+     "label": "notes par mesure (moyenne)",
+     "layer": "bass",
+     "mean_gap": 2.0197,
+     "mean_gap_uncapped": 2.0197,
+     "note": null,
+     "scale": 1.2254,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 2.4749,
+       "gap": 2.0197,
+       "gap_uncapped": 2.0197,
+       "value": 7.5323
+      }
+     },
+     "unit": "notes"
+    },
+    {
+     "family": "rythme",
+     "generated": [
+      "4/4 droit (16 pas)",
+      [
+       1.0,
+       0.0,
+       0.2411,
+       0.398,
+       0.0,
+       0.0,
+       0.9796,
+       0.0,
+       0.9796,
+       0.0,
+       0.1492,
+       0.398,
+       0.0089,
+       0.0,
+       0.9031,
+       0.0
+      ]
+     ],
+     "key": "bass.step_probability",
+     "kind": "vec",
+     "label": "probabilité d'attaque par pas",
+     "layer": "bass",
+     "mean_gap": 1.5277,
+     "mean_gap_uncapped": 1.5277,
+     "note": null,
+     "scale": 0.1415,
+     "scale_basis": "distance médiane entre styles",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.2162,
+       "gap": 1.5277,
+       "gap_uncapped": 1.5277,
+       "value": [
+        "4/4 droit (16 pas)",
+        [
+         0.9737,
+         0.0,
+         0.001,
+         0.9121,
+         0.0535,
+         0.8879,
+         0.9192,
+         0.0081,
+         0.9556,
+         0.0081,
+         0.0081,
+         0.9263,
+         0.0404,
+         0.896,
+         0.9424,
+         0.0
+        ]
+       ]
+      }
+     },
+     "unit": ""
+    },
+    {
+     "family": "rythme",
+     "generated": 0.0204,
+     "key": "bass.pattern_coverage",
+     "kind": "share",
+     "label": "mesures couvertes par les motifs x/. de la banque",
+     "layer": "bass",
+     "mean_gap": 3.7648,
+     "mean_gap_uncapped": 3.7648,
+     "note": null,
+     "scale": 0.25,
+     "scale_basis": "fixe",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.9412,
+       "gap": 3.7648,
+       "gap_uncapped": 3.7648,
+       "value": 0.9616
+      }
+     },
+     "unit": "part"
+    },
+    {
+     "family": "répétition",
+     "generated": [
+      "lags 1/2/4/8",
+      [
+       0.2266,
+       0.2354,
+       0.225,
+       0.218
+      ]
+     ],
+     "key": "bass.repetition_rhythm",
+     "kind": "vec",
+     "label": "répétition du rythme (retards 1, 2, 4, 8)",
+     "layer": "bass",
+     "mean_gap": 2.3941,
+     "mean_gap_uncapped": 2.3941,
+     "note": null,
+     "scale": 0.2126,
+     "scale_basis": "distance médiane entre styles",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.5091,
+       "gap": 2.3941,
+       "gap_uncapped": 2.3941,
+       "value": [
+        "lags 1/2/4/8",
+        [
+         0.7665,
+         0.7443,
+         0.7182,
+         0.7123
+        ]
+       ]
+      }
+     },
+     "unit": ""
+    },
+    {
+     "family": "répétition",
+     "generated": [
+      "lags 1/2/4/8",
+      [
+       0.1758,
+       0.1835,
+       0.1806,
+       0.189
+      ]
+     ],
+     "key": "bass.repetition_contour",
+     "kind": "vec",
+     "label": "répétition rythme + contour (retards 1, 2, 4, 8)",
+     "layer": "bass",
+     "mean_gap": 0.5424,
+     "mean_gap_uncapped": 0.5424,
+     "note": null,
+     "scale": 0.1911,
+     "scale_basis": "distance médiane entre styles",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.1037,
+       "gap": 0.5424,
+       "gap_uncapped": 0.5424,
+       "value": [
+        "lags 1/2/4/8",
+        [
+         0.1029,
+         0.0797,
+         0.0658,
+         0.0658
+        ]
+       ]
+      }
+     },
+     "unit": ""
+    },
+    {
+     "family": "degrés",
+     "generated": {
+      "chromatic": 0.0,
+      "fifth": 0.0,
+      "other_chord_tone": 0.0,
+      "root": 1.0,
+      "scale_step": 0.0,
+      "seventh": 0.0,
+      "third": 0.0
+     },
+     "key": "bass.degrees_downbeat",
+     "kind": "dist",
+     "label": "degrés au premier temps",
+     "layer": "bass",
+     "mean_gap": 1.2616,
+     "mean_gap_uncapped": 1.2616,
+     "note": null,
+     "scale": 0.2022,
+     "scale_basis": "distance médiane entre styles",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.2551,
+       "gap": 1.2616,
+       "gap_uncapped": 1.2616,
+       "value": {
+        "chromatic": 0.0373,
+        "fifth": 0.029,
+        "other_chord_tone": 0.001,
+        "root": 0.7448,
+        "scale_step": 0.1006,
+        "seventh": 0.0104,
+        "third": 0.0768
+       }
+      }
+     },
+     "unit": ""
+    },
+    {
+     "family": "degrés",
+     "generated": {
+      "chromatic": 0.0065,
+      "fifth": 0.0,
+      "other_chord_tone": 0.0,
+      "root": 0.991,
+      "scale_step": 0.0,
+      "seventh": 0.0,
+      "third": 0.0026
+     },
+     "key": "bass.degrees_beat",
+     "kind": "dist",
+     "label": "degrés aux autres temps",
+     "layer": "bass",
+     "mean_gap": 1.1974,
+     "mean_gap_uncapped": 1.1974,
+     "note": null,
+     "scale": 0.2303,
+     "scale_basis": "distance médiane entre styles",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.2757,
+       "gap": 1.1974,
+       "gap_uncapped": 1.1974,
+       "value": {
+        "chromatic": 0.0375,
+        "fifth": 0.0346,
+        "other_chord_tone": 0.0019,
+        "root": 0.7151,
+        "scale_step": 0.103,
+        "seventh": 0.0115,
+        "third": 0.0962
+       }
+      }
+     },
+     "unit": ""
+    },
+    {
+     "family": "degrés",
+     "generated": {
+      "chromatic": 0.0744,
+      "fifth": 0.5636,
+      "other_chord_tone": 0.0,
+      "root": 0.3092,
+      "scale_step": 0.0528,
+      "seventh": 0.0,
+      "third": 0.0
+     },
+     "key": "bass.degrees_offbeat",
+     "kind": "dist",
+     "label": "degrés hors temps",
+     "layer": "bass",
+     "mean_gap": 1.6287,
+     "mean_gap_uncapped": 1.6287,
+     "note": null,
+     "scale": 0.1891,
+     "scale_basis": "distance médiane entre styles",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.308,
+       "gap": 1.6287,
+       "gap_uncapped": 1.6287,
+       "value": {
+        "chromatic": 0.0387,
+        "fifth": 0.2913,
+        "other_chord_tone": 0.0022,
+        "root": 0.4721,
+        "scale_step": 0.0759,
+        "seventh": 0.0304,
+        "third": 0.0893
+       }
+      }
+     },
+     "unit": ""
+    },
+    {
+     "family": "degrés",
+     "generated": {
+      "0": 0.5774,
+      "1": 0.0,
+      "10": 0.0,
+      "11": 0.0,
+      "2": 0.0,
+      "3": 0.0,
+      "4": 0.0005,
+      "5": 0.0322,
+      "6": 0.0461,
+      "7": 0.3434,
+      "8": 0.0005,
+      "9": 0.0
+     },
+     "key": "bass.interval_to_root",
+     "kind": "dist",
+     "label": "intervalle à la fondamentale",
+     "layer": "bass",
+     "mean_gap": 1.1616,
+     "mean_gap_uncapped": 1.1616,
+     "note": null,
+     "scale": 0.1877,
+     "scale_basis": "distance médiane entre styles",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.218,
+       "gap": 1.1616,
+       "gap_uncapped": 1.1616,
+       "value": {
+        "0": 0.5412,
+        "1": 0.0079,
+        "10": 0.0288,
+        "11": 0.0025,
+        "2": 0.0355,
+        "3": 0.0817,
+        "4": 0.0105,
+        "5": 0.0095,
+        "6": 0.0103,
+        "7": 0.2199,
+        "8": 0.013,
+        "9": 0.039
+       }
+      }
+     },
+     "unit": ""
+    },
+    {
+     "family": "degrés",
+     "generated": {
+      "fifth": 0.1867,
+      "other": 0.1084,
+      "same_root": 0.2771,
+      "semitone_above": 0.0241,
+      "semitone_below": 0.012,
+      "tone_above": 0.3795,
+      "tone_below": 0.012
+     },
+     "key": "bass.approach",
+     "kind": "dist",
+     "label": "approche de l'accord suivant",
+     "layer": "bass",
+     "mean_gap": 3.0036,
+     "mean_gap_uncapped": 3.0036,
+     "note": null,
+     "scale": 0.1644,
+     "scale_basis": "distance médiane entre styles",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.4939,
+       "gap": 3.0036,
+       "gap_uncapped": 3.0036,
+       "value": {
+        "fifth": 0.3397,
+        "other": 0.2268,
+        "same_root": 0.0618,
+        "semitone_above": 0.0748,
+        "semitone_below": 0.0629,
+        "tone_above": 0.101,
+        "tone_below": 0.133
+       }
+      }
+     },
+     "unit": ""
+    },
+    {
+     "family": "degrés",
+     "generated": {
+      "chromatic": 0.0,
+      "fifth": 0.0,
+      "late": 0.0,
+      "other_chord_tone": 0.0,
+      "root": 1.0,
+      "scale_step": 0.0,
+      "seventh": 0.0,
+      "third": 0.0
+     },
+     "key": "bass.arrival",
+     "kind": "dist",
+     "label": "arrivée sur un changement d'accord",
+     "layer": "bass",
+     "mean_gap": 1.1471,
+     "mean_gap_uncapped": 1.1471,
+     "note": null,
+     "scale": 0.2369,
+     "scale_basis": "distance médiane entre styles",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.2717,
+       "gap": 1.1471,
+       "gap_uncapped": 1.1471,
+       "value": {
+        "chromatic": 0.0367,
+        "fifth": 0.0343,
+        "late": 0.0196,
+        "other_chord_tone": 0.0012,
+        "root": 0.7283,
+        "scale_step": 0.1016,
+        "seventh": 0.011,
+        "third": 0.0673
+       }
+      }
+     },
+     "unit": ""
+    },
+    {
+     "family": "degrés",
+     "generated": {
+      "0": 0.2302,
+      "1": 0.0471,
+      "10": 0.0008,
+      "11": 0.0,
+      "12": 0.0099,
+      "13+": 0.0076,
+      "2": 0.0428,
+      "3": 0.003,
+      "4": 0.001,
+      "5": 0.0365,
+      "6": 0.0461,
+      "7": 0.5736,
+      "8": 0.0,
+      "9": 0.0015
+     },
+     "key": "bass.melodic_intervals",
+     "kind": "dist",
+     "label": "intervalles mélodiques",
+     "layer": "bass",
+     "mean_gap": 1.4551,
+     "mean_gap_uncapped": 1.4551,
+     "note": null,
+     "scale": 0.318,
+     "scale_basis": "distance médiane entre styles",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.4628,
+       "gap": 1.4551,
+       "gap_uncapped": 1.4551,
+       "value": {
+        "0": 0.2319,
+        "1": 0.0276,
+        "10": 0.0075,
+        "11": 0.0021,
+        "12": 0.2569,
+        "13+": 0.007,
+        "2": 0.0292,
+        "3": 0.011,
+        "4": 0.0138,
+        "5": 0.2031,
+        "6": 0.026,
+        "7": 0.1645,
+        "8": 0.0121,
+        "9": 0.0071
+       }
+      }
+     },
+     "unit": ""
+    },
+    {
+     "family": "registre",
+     "generated": 41.0,
+     "key": "bass.register_p50",
+     "kind": "scalar",
+     "label": "registre, médiane",
+     "layer": "bass",
+     "mean_gap": 0.2645,
+     "mean_gap_uncapped": 0.2645,
+     "note": null,
+     "scale": 3.7808,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 1.0,
+       "gap": 0.2645,
+       "gap_uncapped": 0.2645,
+       "value": 40.0
+      }
+     },
+     "unit": "MIDI"
+    },
+    {
+     "family": "registre",
+     "generated": 16.0,
+     "key": "bass.register_spread",
+     "kind": "scalar",
+     "label": "registre, étendue p5–p95",
+     "layer": "bass",
+     "mean_gap": 1.0687,
+     "mean_gap_uncapped": 1.0687,
+     "note": null,
+     "scale": 4.6787,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 5.0,
+       "gap": 1.0687,
+       "gap_uncapped": 1.0687,
+       "value": 21.0
+      }
+     },
+     "unit": "demi-tons"
+    },
+    {
+     "family": "durée",
+     "generated": 0.5,
+     "key": "bass.duration_p50",
+     "kind": "scalar",
+     "label": "durée médiane",
+     "layer": "bass",
+     "mean_gap": 0.9061,
+     "mean_gap_uncapped": 0.9061,
+     "note": null,
+     "scale": 0.2207,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.2,
+       "gap": 0.9061,
+       "gap_uncapped": 0.9061,
+       "value": 0.3
+      }
+     },
+     "unit": "temps"
+    },
+    {
+     "family": "durée",
+     "generated": 0.97,
+     "key": "bass.legato_p50",
+     "kind": "scalar",
+     "label": "durée / temps jusqu'à l'attaque suivante, médiane",
+     "layer": "bass",
+     "mean_gap": 3.5245,
+     "mean_gap_uncapped": 3.5245,
+     "note": null,
+     "scale": 0.105,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.37,
+       "gap": 3.5245,
+       "gap_uncapped": 3.5245,
+       "value": 0.6
+      }
+     },
+     "unit": ""
+    },
+    {
+     "family": "durée",
+     "generated": 0.1538,
+     "key": "bass.staccato_share",
+     "kind": "scalar",
+     "label": "part de notes détachées (< 0,5)",
+     "layer": "bass",
+     "mean_gap": 0.3349,
+     "mean_gap_uncapped": 0.3349,
+     "note": null,
+     "scale": 0.0582,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.0195,
+       "gap": 0.3349,
+       "gap_uncapped": 0.3349,
+       "value": 0.1733
+      }
+     },
+     "unit": "part"
+    },
+    {
+     "family": "vélocité",
+     "generated": 83.16,
+     "key": "bass.velocity_mean",
+     "kind": "scalar",
+     "label": "vélocité moyenne",
+     "layer": "bass",
+     "mean_gap": 2.4526,
+     "mean_gap_uncapped": 2.4526,
+     "note": null,
+     "scale": 9.7938,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 24.02,
+       "gap": 2.4526,
+       "gap_uncapped": 2.4526,
+       "value": 59.14
+      }
+     },
+     "unit": "MIDI"
+    },
+    {
+     "family": "vélocité",
+     "generated": 15.04,
+     "key": "bass.velocity_sd",
+     "kind": "scalar",
+     "label": "vélocité, écart type",
+     "layer": "bass",
+     "mean_gap": 2.257,
+     "mean_gap_uncapped": 2.257,
+     "note": null,
+     "scale": 4.1913,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 9.46,
+       "gap": 2.257,
+       "gap_uncapped": 2.257,
+       "value": 5.58
+      }
+     },
+     "unit": "MIDI"
+    },
+    {
+     "family": "rythme",
+     "generated": 3.8428,
+     "key": "comp.attacks_per_bar",
+     "kind": "scalar",
+     "label": "attaques par mesure (moyenne)",
+     "layer": "comp",
+     "mean_gap": 4.0,
+     "mean_gap_uncapped": 4.2922,
+     "note": null,
+     "scale": 3.5074,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 15.0542,
+       "gap": 4.0,
+       "gap_uncapped": 4.2922,
+       "value": 18.897
+      }
+     },
+     "unit": "attaques"
+    },
+    {
+     "family": "rythme",
+     "generated": [
+      "4/4 droit (16 pas)",
+      [
+       1.0,
+       0.0,
+       0.0103,
+       0.2822,
+       0.0116,
+       0.0,
+       0.701,
+       0.0,
+       0.7758,
+       0.0,
+       0.1173,
+       0.2822,
+       0.0129,
+       0.0,
+       0.6495,
+       0.0
+      ]
+     ],
+     "key": "comp.step_probability",
+     "kind": "vec",
+     "label": "probabilité d'attaque par pas",
+     "layer": "comp",
+     "mean_gap": 4.0,
+     "mean_gap_uncapped": 4.2939,
+     "note": null,
+     "scale": 0.2191,
+     "scale_basis": "distance médiane entre styles",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.9409,
+       "gap": 4.0,
+       "gap_uncapped": 4.2939,
+       "value": [
+        "4/4 droit (16 pas)",
+        [
+         1.9384,
+         1.8333,
+         1.8343,
+         0.9444,
+         0.0667,
+         1.8273,
+         0.9879,
+         0.0283,
+         1.9111,
+         1.8404,
+         1.8424,
+         0.9374,
+         0.0505,
+         1.8172,
+         1.0071,
+         0.0303
+        ]
+       ]
+      }
+     },
+     "unit": ""
+    },
+    {
+     "family": "rythme",
+     "generated": 0.299,
+     "key": "comp.pattern_coverage",
+     "kind": "share",
+     "label": "mesures couvertes par les motifs x/. de la banque",
+     "layer": "comp",
+     "mean_gap": 2.594,
+     "mean_gap_uncapped": 2.594,
+     "note": null,
+     "scale": 0.25,
+     "scale_basis": "fixe",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.6485,
+       "gap": 2.594,
+       "gap_uncapped": 2.594,
+       "value": 0.9475
+      }
+     },
+     "unit": "part"
+    },
+    {
+     "family": "rythme",
+     "generated": 0.5315,
+     "key": "comp.offbeat_share",
+     "kind": "scalar",
+     "label": "part d'attaques hors temps",
+     "layer": "comp",
+     "mean_gap": 2.6836,
+     "mean_gap_uncapped": 2.6836,
+     "note": null,
+     "scale": 0.0964,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.2586,
+       "gap": 2.6836,
+       "gap_uncapped": 2.6836,
+       "value": 0.7901
+      }
+     },
+     "unit": "part"
+    },
+    {
+     "family": "rythme",
+     "generated": 0.169,
+     "key": "comp.anticipation_share",
+     "kind": "scalar",
+     "label": "part d'anticipations (dernière croche)",
+     "layer": "comp",
+     "mean_gap": 4.0,
+     "mean_gap_uncapped": 5.3623,
+     "note": null,
+     "scale": 0.0213,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.1141,
+       "gap": 4.0,
+       "gap_uncapped": 5.3623,
+       "value": 0.0549
+      }
+     },
+     "unit": "part"
+    },
+    {
+     "family": "répétition",
+     "generated": [
+      "lags 1/2/4/8",
+      [
+       0.2128,
+       0.3832,
+       0.3565,
+       0.2672
+      ]
+     ],
+     "key": "comp.repetition_rhythm",
+     "kind": "vec",
+     "label": "répétition du rythme (retards 1, 2, 4, 8)",
+     "layer": "comp",
+     "mean_gap": 2.2916,
+     "mean_gap_uncapped": 2.2916,
+     "note": null,
+     "scale": 0.2115,
+     "scale_basis": "distance médiane entre styles",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.4845,
+       "gap": 2.2916,
+       "gap_uncapped": 2.2916,
+       "value": [
+        "lags 1/2/4/8",
+        [
+         0.821,
+         0.7981,
+         0.7745,
+         0.7643
+        ]
+       ]
+      }
+     },
+     "unit": ""
+    },
+    {
+     "family": "répétition",
+     "generated": [
+      "lags 1/2/4/8",
+      [
+       0.125,
+       0.1793,
+       0.0483,
+       0.2359
+      ]
+     ],
+     "key": "comp.repetition_pitch",
+     "kind": "vec",
+     "label": "répétition rythme + classes de hauteur (retards 1, 2, 4, 8)",
+     "layer": "comp",
+     "mean_gap": 1.269,
+     "mean_gap_uncapped": 1.269,
+     "note": null,
+     "scale": 0.0913,
+     "scale_basis": "distance médiane entre styles",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.1159,
+       "gap": 1.269,
+       "gap_uncapped": 1.269,
+       "value": [
+        "lags 1/2/4/8",
+        [
+         0.0823,
+         0.029,
+         0.0073,
+         0.0064
+        ]
+       ]
+      }
+     },
+     "unit": ""
+    },
+    {
+     "family": "voicing",
+     "generated": {
+      "1": 0.0,
+      "2": 0.1247,
+      "3": 0.1673,
+      "4": 0.7079,
+      "5": 0.0,
+      "6": 0.0,
+      "7": 0.0,
+      "8+": 0.0
+     },
+     "key": "comp.notes_per_attack",
+     "kind": "dist",
+     "label": "notes par attaque",
+     "layer": "comp",
+     "mean_gap": 2.3964,
+     "mean_gap_uncapped": 2.3964,
+     "note": null,
+     "scale": 0.2376,
+     "scale_basis": "distance médiane entre styles",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.5694,
+       "gap": 2.3964,
+       "gap_uncapped": 2.3964,
+       "value": {
+        "1": 0.3924,
+        "2": 0.288,
+        "3": 0.1237,
+        "4": 0.1822,
+        "5": 0.0131,
+        "6": 0.0006,
+        "7": 0.0,
+        "8+": 0.0
+       }
+      }
+     },
+     "unit": ""
+    },
+    {
+     "family": "voicing",
+     "generated": 15.0,
+     "key": "comp.span",
+     "kind": "scalar",
+     "label": "étendue d'un voicing, médiane",
+     "layer": "comp",
+     "mean_gap": 2.9914,
+     "mean_gap_uncapped": 2.9914,
+     "note": null,
+     "scale": 4.0114,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 12.0,
+       "gap": 2.9914,
+       "gap_uncapped": 2.9914,
+       "value": 3.0
+      }
+     },
+     "unit": "demi-tons"
+    },
+    {
+     "family": "voicing",
+     "generated": 0.1147,
+     "key": "comp.stack_coverage",
+     "kind": "share",
+     "label": "attaques multi-notes dans les empilements les plus vus de la banque",
+     "layer": "comp",
+     "mean_gap": 2.2996,
+     "mean_gap_uncapped": 2.2996,
+     "note": null,
+     "scale": 0.25,
+     "scale_basis": "fixe",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.5749,
+       "gap": 2.2996,
+       "gap_uncapped": 2.2996,
+       "value": 0.6896
+      }
+     },
+     "unit": "part"
+    },
+    {
+     "family": "voicing",
+     "generated": 0.9595,
+     "key": "comp.third",
+     "kind": "scalar",
+     "label": "tierce présente",
+     "layer": "comp",
+     "mean_gap": 4.0,
+     "mean_gap_uncapped": 5.2746,
+     "note": null,
+     "scale": 0.0748,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.3947,
+       "gap": 4.0,
+       "gap_uncapped": 5.2746,
+       "value": 0.5648
+      }
+     },
+     "unit": "part"
+    },
+    {
+     "family": "voicing",
+     "generated": 0.5459,
+     "key": "comp.seventh",
+     "kind": "scalar",
+     "label": "septième présente",
+     "layer": "comp",
+     "mean_gap": 0.9484,
+     "mean_gap_uncapped": 0.9484,
+     "note": null,
+     "scale": 0.0977,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.0927,
+       "gap": 0.9484,
+       "gap_uncapped": 0.9484,
+       "value": 0.4532
+      }
+     },
+     "unit": "part"
+    },
+    {
+     "family": "voicing",
+     "generated": 0.8604,
+     "key": "comp.root",
+     "kind": "scalar",
+     "label": "fondamentale présente",
+     "layer": "comp",
+     "mean_gap": 4.0,
+     "mean_gap_uncapped": 4.8192,
+     "note": null,
+     "scale": 0.0858,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.4134,
+       "gap": 4.0,
+       "gap_uncapped": 4.8192,
+       "value": 0.447
+      }
+     },
+     "unit": "part"
+    },
+    {
+     "family": "voicing",
+     "generated": 0.5418,
+     "key": "comp.third_and_seventh",
+     "kind": "scalar",
+     "label": "tierce et septième ensemble",
+     "layer": "comp",
+     "mean_gap": 3.4338,
+     "mean_gap_uncapped": 3.4338,
+     "note": null,
+     "scale": 0.0724,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.2485,
+       "gap": 3.4338,
+       "gap_uncapped": 3.4338,
+       "value": 0.2933
+      }
+     },
+     "unit": "part"
+    },
+    {
+     "family": "voicing",
+     "generated": 0.0391,
+     "key": "comp.tension",
+     "kind": "scalar",
+     "label": "tension diatonique présente",
+     "layer": "comp",
+     "mean_gap": 0.3849,
+     "mean_gap_uncapped": 0.3849,
+     "note": null,
+     "scale": 0.0504,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.0194,
+       "gap": 0.3849,
+       "gap_uncapped": 0.3849,
+       "value": 0.0585
+      }
+     },
+     "unit": "part"
+    },
+    {
+     "family": "voicing",
+     "generated": {
+      "0": 0.8604,
+      "1": 0.0,
+      "10": 0.5459,
+      "11": 0.0148,
+      "2": 0.0229,
+      "3": 0.0,
+      "4": 0.9595,
+      "5": 0.0337,
+      "6": 0.0054,
+      "7": 0.9107,
+      "8": 0.0,
+      "9": 0.0189
+     },
+     "key": "comp.interval_to_root",
+     "kind": "dist",
+     "label": "intervalles à la fondamentale présents",
+     "layer": "comp",
+     "mean_gap": 2.6121,
+     "mean_gap_uncapped": 2.6121,
+     "note": null,
+     "scale": 0.4097,
+     "scale_basis": "distance médiane entre styles",
+     "sources": {
+      "groove2groove": {
+       "distance": 1.0703,
+       "gap": 2.6121,
+       "gap_uncapped": 2.6121,
+       "value": {
+        "0": 0.447,
+        "1": 0.0135,
+        "10": 0.3766,
+        "11": 0.0953,
+        "2": 0.0233,
+        "3": 0.2519,
+        "4": 0.321,
+        "5": 0.0196,
+        "6": 0.0562,
+        "7": 0.424,
+        "8": 0.0171,
+        "9": 0.0232
+       }
+      }
+     },
+     "unit": ""
+    },
+    {
+     "family": "registre",
+     "generated": 54.25,
+     "key": "comp.register_mean",
+     "kind": "scalar",
+     "label": "registre moyen d'un voicing, médiane",
+     "layer": "comp",
+     "mean_gap": 0.7052,
+     "mean_gap_uncapped": 0.7052,
+     "note": null,
+     "scale": 6.0266,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 4.25,
+       "gap": 0.7052,
+       "gap_uncapped": 0.7052,
+       "value": 58.5
+      }
+     },
+     "unit": "MIDI"
+    },
+    {
+     "family": "registre",
+     "generated": 50.0,
+     "key": "comp.register_low",
+     "kind": "scalar",
+     "label": "note la plus grave, médiane",
+     "layer": "comp",
+     "mean_gap": 1.0796,
+     "mean_gap_uncapped": 1.0796,
+     "note": null,
+     "scale": 5.5577,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 6.0,
+       "gap": 1.0796,
+       "gap_uncapped": 1.0796,
+       "value": 56.0
+      }
+     },
+     "unit": "MIDI"
+    },
+    {
+     "family": "registre",
+     "generated": 64.0,
+     "key": "comp.register_high",
+     "kind": "scalar",
+     "label": "note la plus aiguë, médiane",
+     "layer": "comp",
+     "mean_gap": 0.1507,
+     "mean_gap_uncapped": 0.1507,
+     "note": null,
+     "scale": 6.6346,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 1.0,
+       "gap": 0.1507,
+       "gap_uncapped": 0.1507,
+       "value": 63.0
+      }
+     },
+     "unit": "MIDI"
+    },
+    {
+     "family": "durée",
+     "generated": 0.5,
+     "key": "comp.duration_p50",
+     "kind": "scalar",
+     "label": "durée médiane",
+     "layer": "comp",
+     "mean_gap": 1.8879,
+     "mean_gap_uncapped": 1.8879,
+     "note": null,
+     "scale": 0.1377,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.26,
+       "gap": 1.8879,
+       "gap_uncapped": 1.8879,
+       "value": 0.24
+      }
+     },
+     "unit": "temps"
+    },
+    {
+     "family": "durée",
+     "generated": 0.75,
+     "key": "comp.duration_over_gap",
+     "kind": "scalar",
+     "label": "durée / écart à l'attaque suivante, médiane",
+     "layer": "comp",
+     "mean_gap": 2.3528,
+     "mean_gap_uncapped": 2.3528,
+     "note": null,
+     "scale": 0.1488,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.35,
+       "gap": 2.3528,
+       "gap_uncapped": 2.3528,
+       "value": 1.1
+      }
+     },
+     "unit": ""
+    },
+    {
+     "family": "durée",
+     "generated": 0.1898,
+     "key": "comp.staccato_share",
+     "kind": "scalar",
+     "label": "part d'attaques détachées (< 0,5)",
+     "layer": "comp",
+     "mean_gap": 0.0751,
+     "mean_gap_uncapped": 0.0751,
+     "note": null,
+     "scale": 0.0972,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.0073,
+       "gap": 0.0751,
+       "gap_uncapped": 0.0751,
+       "value": 0.1971
+      }
+     },
+     "unit": "part"
+    },
+    {
+     "family": "vélocité",
+     "generated": 68.78,
+     "key": "comp.velocity_mean",
+     "kind": "scalar",
+     "label": "vélocité moyenne",
+     "layer": "comp",
+     "mean_gap": 1.5406,
+     "mean_gap_uncapped": 1.5406,
+     "note": null,
+     "scale": 8.2368,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 12.69,
+       "gap": 1.5406,
+       "gap_uncapped": 1.5406,
+       "value": 56.09
+      }
+     },
+     "unit": "MIDI"
+    },
+    {
+     "family": "vélocité",
+     "generated": 15.28,
+     "key": "comp.velocity_sd",
+     "kind": "scalar",
+     "label": "vélocité, écart type",
+     "layer": "comp",
+     "mean_gap": 0.3666,
+     "mean_gap_uncapped": 0.3666,
+     "note": null,
+     "scale": 2.6183,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.96,
+       "gap": 0.3666,
+       "gap_uncapped": 0.3666,
+       "value": 14.32
+      }
+     },
+     "unit": "MIDI"
+    },
+    {
+     "family": "vélocité",
+     "generated": 0.1235,
+     "key": "comp.ghost_share",
+     "kind": "scalar",
+     "label": "notes fantômes (< 60 % de la médiane)",
+     "layer": "comp",
+     "mean_gap": 4.0,
+     "mean_gap_uncapped": 5.6736,
+     "note": null,
+     "scale": 0.0172,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.0978,
+       "gap": 4.0,
+       "gap_uncapped": 5.6736,
+       "value": 0.0257
+      }
+     },
+     "unit": "part"
+    },
     {
      "family": "densité",
      "generated": 4.34,
@@ -1375,17 +2721,23 @@
      "kind": "scalar",
      "label": "coups par mesure : kick",
      "layer": "drums",
-     "mean_gap": 0.7359,
-     "mean_gap_uncapped": 0.7359,
+     "mean_gap": 2.7621,
+     "mean_gap_uncapped": 3.7689,
      "note": null,
-     "scale": 1.4947,
+     "scale": 0.7217,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 1.1,
-       "gap": 0.7359,
-       "gap_uncapped": 0.7359,
+       "gap": 1.5242,
+       "gap_uncapped": 1.5242,
        "value": 5.44
+      },
+      "groove2groove": {
+       "distance": 4.34,
+       "gap": 4.0,
+       "gap_uncapped": 6.0136,
+       "value": 0.0
       }
      },
      "unit": "coups"
@@ -1397,17 +2749,23 @@
      "kind": "scalar",
      "label": "coups par mesure : snare",
      "layer": "drums",
-     "mean_gap": 2.2134,
-     "mean_gap_uncapped": 2.2134,
+     "mean_gap": 2.6681,
+     "mean_gap_uncapped": 2.881,
      "note": null,
-     "scale": 2.6339,
+     "scale": 1.3172,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 5.83,
-       "gap": 2.2134,
-       "gap_uncapped": 2.2134,
+       "gap": 4.0,
+       "gap_uncapped": 4.4259,
        "value": 10.05
+      },
+      "groove2groove": {
+       "distance": 1.76,
+       "gap": 1.3361,
+       "gap_uncapped": 1.3361,
+       "value": 2.46
       }
      },
      "unit": "coups"
@@ -1419,17 +2777,23 @@
      "kind": "scalar",
      "label": "coups par mesure : sidestick",
      "layer": "drums",
-     "mean_gap": 0.8139,
-     "mean_gap_uncapped": 0.8139,
+     "mean_gap": 1.5806,
+     "mean_gap_uncapped": 1.5806,
      "note": null,
-     "scale": 0.5897,
+     "scale": 0.4397,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 0.48,
-       "gap": 0.8139,
-       "gap_uncapped": 0.8139,
+       "gap": 1.0916,
+       "gap_uncapped": 1.0916,
        "value": 1.39
+      },
+      "groove2groove": {
+       "distance": 0.91,
+       "gap": 2.0695,
+       "gap_uncapped": 2.0695,
+       "value": 0.0
       }
      },
      "unit": "coups"
@@ -1441,17 +2805,23 @@
      "kind": "scalar",
      "label": "coups par mesure : hat_closed",
      "layer": "drums",
-     "mean_gap": 1.4731,
-     "mean_gap_uncapped": 1.4731,
+     "mean_gap": 1.563,
+     "mean_gap_uncapped": 1.563,
      "note": null,
-     "scale": 1.9279,
+     "scale": 1.961,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 2.84,
-       "gap": 1.4731,
-       "gap_uncapped": 1.4731,
+       "gap": 1.4483,
+       "gap_uncapped": 1.4483,
        "value": 1.43
+      },
+      "groove2groove": {
+       "distance": 3.29,
+       "gap": 1.6778,
+       "gap_uncapped": 1.6778,
+       "value": 7.56
       }
      },
      "unit": "coups"
@@ -1463,17 +2833,23 @@
      "kind": "scalar",
      "label": "coups par mesure : hat_pedal",
      "layer": "drums",
-     "mean_gap": 2.0619,
-     "mean_gap_uncapped": 2.0619,
+     "mean_gap": 3.8822,
+     "mean_gap_uncapped": 4.0109,
      "note": null,
-     "scale": 0.9215,
+     "scale": 0.4463,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 1.9,
-       "gap": 2.0619,
-       "gap_uncapped": 2.0619,
+       "gap": 4.0,
+       "gap_uncapped": 4.2574,
        "value": 3.58
+      },
+      "groove2groove": {
+       "distance": 1.68,
+       "gap": 3.7644,
+       "gap_uncapped": 3.7644,
+       "value": 0.0
       }
      },
      "unit": "coups"
@@ -1485,17 +2861,23 @@
      "kind": "scalar",
      "label": "coups par mesure : hat_open",
      "layer": "drums",
-     "mean_gap": 0.388,
-     "mean_gap_uncapped": 0.388,
+     "mean_gap": 0.2473,
+     "mean_gap_uncapped": 0.2473,
      "note": null,
-     "scale": 0.335,
+     "scale": 0.2628,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 0.13,
-       "gap": 0.388,
-       "gap_uncapped": 0.388,
+       "gap": 0.4946,
+       "gap_uncapped": 0.4946,
        "value": 0.13
+      },
+      "groove2groove": {
+       "distance": 0.0,
+       "gap": 0.0,
+       "gap_uncapped": 0.0,
+       "value": 0.0
       }
      },
      "unit": "coups"
@@ -1507,17 +2889,23 @@
      "kind": "scalar",
      "label": "coups par mesure : ride",
      "layer": "drums",
-     "mean_gap": 0.8468,
-     "mean_gap_uncapped": 0.8468,
+     "mean_gap": 2.509,
+     "mean_gap_uncapped": 2.509,
      "note": null,
-     "scale": 1.1573,
+     "scale": 0.8987,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 0.98,
-       "gap": 0.8468,
-       "gap_uncapped": 0.8468,
+       "gap": 1.0904,
+       "gap_uncapped": 1.0904,
        "value": 4.51
+      },
+      "groove2groove": {
+       "distance": 3.53,
+       "gap": 3.9277,
+       "gap_uncapped": 3.9277,
+       "value": 0.0
       }
      },
      "unit": "coups"
@@ -1529,17 +2917,23 @@
      "kind": "scalar",
      "label": "coups par mesure : ride_bell",
      "layer": "drums",
-     "mean_gap": 1.9321,
-     "mean_gap_uncapped": 1.9321,
+     "mean_gap": 1.9577,
+     "mean_gap_uncapped": 1.9577,
      "note": null,
-     "scale": 0.2484,
+     "scale": 0.1226,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 0.48,
-       "gap": 1.9321,
-       "gap_uncapped": 1.9321,
+       "gap": 3.9154,
+       "gap_uncapped": 3.9154,
        "value": 0.48
+      },
+      "groove2groove": {
+       "distance": 0.0,
+       "gap": 0.0,
+       "gap_uncapped": 0.0,
+       "value": 0.0
       }
      },
      "unit": "coups"
@@ -1551,17 +2945,23 @@
      "kind": "scalar",
      "label": "coups par mesure : crash",
      "layer": "drums",
-     "mean_gap": 0.3225,
-     "mean_gap_uncapped": 0.3225,
+     "mean_gap": 0.187,
+     "mean_gap_uncapped": 0.187,
      "note": null,
-     "scale": 0.1551,
+     "scale": 0.1337,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 0.05,
-       "gap": 0.3225,
-       "gap_uncapped": 0.3225,
+       "gap": 0.374,
+       "gap_uncapped": 0.374,
        "value": 0.05
+      },
+      "groove2groove": {
+       "distance": 0.0,
+       "gap": 0.0,
+       "gap_uncapped": 0.0,
+       "value": 0.0
       }
      },
      "unit": "coups"
@@ -1573,17 +2973,23 @@
      "kind": "scalar",
      "label": "coups par mesure : tom",
      "layer": "drums",
-     "mean_gap": 0.1096,
-     "mean_gap_uncapped": 0.1096,
+     "mean_gap": 1.4381,
+     "mean_gap_uncapped": 1.4381,
      "note": null,
-     "scale": 0.3651,
+     "scale": 0.4276,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 0.04,
-       "gap": 0.1096,
-       "gap_uncapped": 0.1096,
+       "gap": 0.0935,
+       "gap_uncapped": 0.0935,
        "value": 0.77
+      },
+      "groove2groove": {
+       "distance": 1.19,
+       "gap": 2.7827,
+       "gap_uncapped": 2.7827,
+       "value": 2.0
       }
      },
      "unit": "coups"
@@ -1615,16 +3021,16 @@
      "kind": "vec",
      "label": "probabilité par pas : kick",
      "layer": "drums",
-     "mean_gap": 0.3688,
-     "mean_gap_uncapped": 0.3688,
+     "mean_gap": 1.6015,
+     "mean_gap_uncapped": 1.6015,
      "note": null,
-     "scale": 0.185,
+     "scale": 0.1061,
      "scale_basis": "distance médiane entre styles",
      "sources": {
       "gmd": {
        "distance": 0.0682,
-       "gap": 0.3688,
-       "gap_uncapped": 0.3688,
+       "gap": 0.6431,
+       "gap_uncapped": 0.6431,
        "value": [
         "4/4 droit (16 pas)",
         [
@@ -1644,6 +3050,32 @@
          0.0099,
          0.3119,
          0.0099
+        ]
+       ]
+      },
+      "groove2groove": {
+       "distance": 0.2715,
+       "gap": 2.5599,
+       "gap_uncapped": 2.5599,
+       "value": [
+        "4/4 droit (16 pas)",
+        [
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0
         ]
        ]
       }
@@ -1677,16 +3109,16 @@
      "kind": "vec",
      "label": "probabilité par pas : snare",
      "layer": "drums",
-     "mean_gap": 1.6631,
-     "mean_gap_uncapped": 1.6631,
+     "mean_gap": 2.4703,
+     "mean_gap_uncapped": 2.4703,
      "note": null,
-     "scale": 0.2194,
+     "scale": 0.1356,
      "scale_basis": "distance médiane entre styles",
      "sources": {
       "gmd": {
        "distance": 0.3648,
-       "gap": 1.6631,
-       "gap_uncapped": 1.6631,
+       "gap": 2.6907,
+       "gap_uncapped": 2.6907,
        "value": [
         "4/4 droit (16 pas)",
         [
@@ -1706,6 +3138,32 @@
          0.7574,
          0.4802,
          0.6436
+        ]
+       ]
+      },
+      "groove2groove": {
+       "distance": 0.3051,
+       "gap": 2.2498,
+       "gap_uncapped": 2.2498,
+       "value": [
+        "4/4 droit (16 pas)",
+        [
+         0.0581,
+         0.0,
+         0.0,
+         0.9379,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.024,
+         0.0761,
+         0.0,
+         0.9419,
+         0.1171,
+         0.1141,
+         0.0761,
+         0.1141
         ]
        ]
       }
@@ -1739,16 +3197,16 @@
      "kind": "vec",
      "label": "probabilité par pas : hat_closed",
      "layer": "drums",
-     "mean_gap": 0.9759,
-     "mean_gap_uncapped": 0.9759,
+     "mean_gap": 1.5399,
+     "mean_gap_uncapped": 1.5399,
      "note": null,
-     "scale": 0.1854,
+     "scale": 0.1832,
      "scale_basis": "distance médiane entre styles",
      "sources": {
       "gmd": {
        "distance": 0.1809,
-       "gap": 0.9759,
-       "gap_uncapped": 0.9759,
+       "gap": 0.9873,
+       "gap_uncapped": 0.9873,
        "value": [
         "4/4 droit (16 pas)",
         [
@@ -1767,6 +3225,32 @@
          0.1238,
          0.1238,
          0.0891,
+         0.0
+        ]
+       ]
+      },
+      "groove2groove": {
+       "distance": 0.3834,
+       "gap": 2.0925,
+       "gap_uncapped": 2.0925,
+       "value": [
+        "4/4 droit (16 pas)",
+        [
+         0.9339,
+         0.0,
+         0.9389,
+         0.0,
+         0.9379,
+         0.0,
+         0.9489,
+         0.0,
+         0.9419,
+         0.0,
+         0.9419,
+         0.0,
+         0.9419,
+         0.0,
+         0.973,
          0.0
         ]
        ]
@@ -1801,16 +3285,16 @@
      "kind": "vec",
      "label": "probabilité par pas : hat_pedal",
      "layer": "drums",
-     "mean_gap": 0.888,
-     "mean_gap_uncapped": 0.888,
+     "mean_gap": 1.4357,
+     "mean_gap_uncapped": 1.4357,
      "note": null,
-     "scale": 0.1338,
+     "scale": 0.078,
      "scale_basis": "distance médiane entre styles",
      "sources": {
       "gmd": {
        "distance": 0.1188,
-       "gap": 0.888,
-       "gap_uncapped": 0.888,
+       "gap": 1.5227,
+       "gap_uncapped": 1.5227,
        "value": [
         "4/4 droit (16 pas)",
         [
@@ -1829,6 +3313,32 @@
          0.0347,
          0.0198,
          0.8317,
+         0.0
+        ]
+       ]
+      },
+      "groove2groove": {
+       "distance": 0.1052,
+       "gap": 1.3487,
+       "gap_uncapped": 1.3487,
+       "value": [
+        "4/4 droit (16 pas)",
+        [
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
          0.0
         ]
        ]
@@ -1863,16 +3373,16 @@
      "kind": "vec",
      "label": "probabilité par pas : hat_open",
      "layer": "drums",
-     "mean_gap": 0.31,
-     "mean_gap_uncapped": 0.31,
+     "mean_gap": 0.1405,
+     "mean_gap_uncapped": 0.1405,
      "note": null,
-     "scale": 0.027,
+     "scale": 0.0298,
      "scale_basis": "distance médiane entre styles",
      "sources": {
       "gmd": {
        "distance": 0.0084,
-       "gap": 0.31,
-       "gap_uncapped": 0.31,
+       "gap": 0.281,
+       "gap_uncapped": 0.281,
        "value": [
         "4/4 droit (16 pas)",
         [
@@ -1891,6 +3401,32 @@
          0.0,
          0.0,
          0.0297,
+         0.0
+        ]
+       ]
+      },
+      "groove2groove": {
+       "distance": 0.0,
+       "gap": 0.0,
+       "gap_uncapped": 0.0,
+       "value": [
+        "4/4 droit (16 pas)",
+        [
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
          0.0
         ]
        ]
@@ -1925,16 +3461,16 @@
      "kind": "vec",
      "label": "probabilité par pas : ride",
      "layer": "drums",
-     "mean_gap": 0.6988,
-     "mean_gap_uncapped": 0.6988,
+     "mean_gap": 2.4913,
+     "mean_gap_uncapped": 2.4913,
      "note": null,
-     "scale": 0.092,
+     "scale": 0.0572,
      "scale_basis": "distance médiane entre styles",
      "sources": {
       "gmd": {
        "distance": 0.0643,
-       "gap": 0.6988,
-       "gap_uncapped": 0.6988,
+       "gap": 1.1246,
+       "gap_uncapped": 1.1246,
        "value": [
         "4/4 droit (16 pas)",
         [
@@ -1956,6 +3492,32 @@
          0.0545
         ]
        ]
+      },
+      "groove2groove": {
+       "distance": 0.2205,
+       "gap": 3.8579,
+       "gap_uncapped": 3.8579,
+       "value": [
+        "4/4 droit (16 pas)",
+        [
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0
+        ]
+       ]
       }
      },
      "unit": ""
@@ -1970,19 +3532,27 @@
      "kind": "dist",
      "label": "rôle qui porte la pulsation",
      "layer": "drums",
-     "mean_gap": 0.8465,
-     "mean_gap_uncapped": 0.8465,
+     "mean_gap": 1.01,
+     "mean_gap_uncapped": 1.01,
      "note": null,
-     "scale": 0.3786,
+     "scale": 0.3824,
      "scale_basis": "distance médiane entre styles",
      "sources": {
       "gmd": {
        "distance": 0.3205,
-       "gap": 0.8465,
-       "gap_uncapped": 0.8465,
+       "gap": 0.8382,
+       "gap_uncapped": 0.8382,
        "value": {
         "hat_closed": 0.2276,
         "ride": 0.7724
+       }
+      },
+      "groove2groove": {
+       "distance": 0.4519,
+       "gap": 1.1819,
+       "gap_uncapped": 1.1819,
+       "value": {
+        "hat_closed": 1.0
        }
       }
      },
@@ -1997,20 +3567,28 @@
      "kind": "dist",
      "label": "figure de la pulsation",
      "layer": "drums",
-     "mean_gap": 0.837,
-     "mean_gap_uncapped": 0.837,
+     "mean_gap": 1.8853,
+     "mean_gap_uncapped": 1.8853,
      "note": null,
-     "scale": 0.3886,
+     "scale": 0.3515,
      "scale_basis": "distance médiane entre styles",
      "sources": {
       "gmd": {
        "distance": 0.3252,
-       "gap": 0.837,
-       "gap_uncapped": 0.837,
+       "gap": 0.9253,
+       "gap_uncapped": 0.9253,
        "value": {
         "eighths": 0.0081,
         "other": 0.3171,
         "sixteenths_or_triplets": 0.6748
+       }
+      },
+      "groove2groove": {
+       "distance": 1.0,
+       "gap": 2.8454,
+       "gap_uncapped": 2.8454,
+       "value": {
+        "eighths": 1.0
        }
       }
      },
@@ -2023,8 +3601,8 @@
      "kind": "share",
      "label": "mesures couvertes par les motifs de grosse caisse de la banque",
      "layer": "drums",
-     "mean_gap": 0.8491,
-     "mean_gap_uncapped": 0.8491,
+     "mean_gap": 2.4245,
+     "mean_gap_uncapped": 2.4245,
      "note": null,
      "scale": 0.25,
      "scale_basis": "fixe",
@@ -2034,6 +3612,12 @@
        "gap": 0.8491,
        "gap_uncapped": 0.8491,
        "value": 0.7673
+      },
+      "groove2groove": {
+       "distance": 1.0,
+       "gap": 4.0,
+       "gap_uncapped": 4.0,
+       "value": 1.0
       }
      },
      "unit": "part"
@@ -2045,8 +3629,8 @@
      "kind": "share",
      "label": "mesures couvertes par les motifs de caisse claire de la banque",
      "layer": "drums",
-     "mean_gap": 0.2765,
-     "mean_gap_uncapped": 0.2765,
+     "mean_gap": 1.2793,
+     "mean_gap_uncapped": 1.2793,
      "note": null,
      "scale": 0.25,
      "scale_basis": "fixe",
@@ -2056,6 +3640,12 @@
        "gap": 0.2765,
        "gap_uncapped": 0.2765,
        "value": 0.3416
+      },
+      "groove2groove": {
+       "distance": 0.5705,
+       "gap": 2.2821,
+       "gap_uncapped": 2.2821,
+       "value": 0.994
       }
      },
      "unit": "part"
@@ -2067,8 +3657,8 @@
      "kind": "share",
      "label": "mesures couvertes par les couples grosse caisse / caisse claire de la banque",
      "layer": "drums",
-     "mean_gap": 0.4746,
-     "mean_gap_uncapped": 0.4746,
+     "mean_gap": 2.2253,
+     "mean_gap_uncapped": 2.2253,
      "note": null,
      "scale": 0.25,
      "scale_basis": "fixe",
@@ -2078,6 +3668,12 @@
        "gap": 0.4746,
        "gap_uncapped": 0.4746,
        "value": 0.1238
+      },
+      "groove2groove": {
+       "distance": 0.994,
+       "gap": 3.976,
+       "gap_uncapped": 3.976,
+       "value": 0.994
       }
      },
      "unit": "part"
@@ -2097,16 +3693,16 @@
      "kind": "vec",
      "label": "répétition du couple grosse caisse / caisse claire (retards 1, 2, 4, 8)",
      "layer": "drums",
-     "mean_gap": 1.9219,
-     "mean_gap_uncapped": 1.9219,
+     "mean_gap": 1.6784,
+     "mean_gap_uncapped": 1.6784,
      "note": null,
-     "scale": 0.114,
+     "scale": 0.1779,
      "scale_basis": "distance médiane entre styles",
      "sources": {
       "gmd": {
        "distance": 0.2191,
-       "gap": 1.9219,
-       "gap_uncapped": 1.9219,
+       "gap": 1.2317,
+       "gap_uncapped": 1.2317,
        "value": [
         "lags 1/2/4/8",
         [
@@ -2114,6 +3710,20 @@
          0.0918,
          0.1211,
          0.118
+        ]
+       ]
+      },
+      "groove2groove": {
+       "distance": 0.378,
+       "gap": 2.1251,
+       "gap_uncapped": 2.1251,
+       "value": [
+        "lags 1/2/4/8",
+        [
+         0.6946,
+         0.6775,
+         0.7395,
+         0.738
         ]
        ]
       }
@@ -2127,16 +3737,16 @@
      "kind": "scalar",
      "label": "vélocité moyenne : kick",
      "layer": "drums",
-     "mean_gap": 2.3334,
-     "mean_gap_uncapped": 2.3334,
+     "mean_gap": 3.3227,
+     "mean_gap_uncapped": 3.3227,
      "note": null,
-     "scale": 21.1281,
+     "scale": 14.8372,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 49.3,
-       "gap": 2.3334,
-       "gap_uncapped": 2.3334,
+       "gap": 3.3227,
+       "gap_uncapped": 3.3227,
        "value": 37.4
       }
      },
@@ -2149,17 +3759,23 @@
      "kind": "scalar",
      "label": "vélocité moyenne : snare",
      "layer": "drums",
-     "mean_gap": 0.7187,
-     "mean_gap_uncapped": 0.7187,
+     "mean_gap": 1.0666,
+     "mean_gap_uncapped": 1.0666,
      "note": null,
-     "scale": 18.506,
+     "scale": 11.4847,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 13.3,
-       "gap": 0.7187,
-       "gap_uncapped": 0.7187,
+       "gap": 1.1581,
+       "gap_uncapped": 1.1581,
        "value": 43.3
+      },
+      "groove2groove": {
+       "distance": 11.2,
+       "gap": 0.9752,
+       "gap_uncapped": 0.9752,
+       "value": 67.8
       }
      },
      "unit": "MIDI"
@@ -2171,17 +3787,23 @@
      "kind": "scalar",
      "label": "vélocité moyenne : hat_closed",
      "layer": "drums",
-     "mean_gap": 2.0604,
-     "mean_gap_uncapped": 2.0604,
+     "mean_gap": 1.6954,
+     "mean_gap_uncapped": 1.6954,
      "note": null,
-     "scale": 10.3863,
+     "scale": 7.3731,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 21.4,
-       "gap": 2.0604,
-       "gap_uncapped": 2.0604,
+       "gap": 2.9025,
+       "gap_uncapped": 2.9025,
        "value": 51.0
+      },
+      "groove2groove": {
+       "distance": 3.6,
+       "gap": 0.4883,
+       "gap_uncapped": 0.4883,
+       "value": 68.8
       }
      },
      "unit": "MIDI"
@@ -2193,16 +3815,16 @@
      "kind": "scalar",
      "label": "vélocité moyenne : hat_pedal",
      "layer": "drums",
-     "mean_gap": 1.5539,
-     "mean_gap_uncapped": 1.5539,
+     "mean_gap": 1.9895,
+     "mean_gap_uncapped": 1.9895,
      "note": null,
-     "scale": 11.0046,
+     "scale": 8.5951,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 17.1,
-       "gap": 1.5539,
-       "gap_uncapped": 1.5539,
+       "gap": 1.9895,
+       "gap_uncapped": 1.9895,
        "value": 66.3
       }
      },
@@ -2215,16 +3837,16 @@
      "kind": "scalar",
      "label": "vélocité moyenne : ride",
      "layer": "drums",
-     "mean_gap": 0.4576,
-     "mean_gap_uncapped": 0.4576,
+     "mean_gap": 0.4672,
+     "mean_gap_uncapped": 0.4672,
      "note": null,
-     "scale": 7.4296,
+     "scale": 7.2777,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 3.4,
-       "gap": 0.4576,
-       "gap_uncapped": 0.4576,
+       "gap": 0.4672,
+       "gap_uncapped": 0.4672,
        "value": 65.4
       }
      },
@@ -2237,17 +3859,23 @@
      "kind": "scalar",
      "label": "vélocité moyenne : tom",
      "layer": "drums",
-     "mean_gap": 3.0147,
-     "mean_gap_uncapped": 3.0147,
+     "mean_gap": 2.2647,
+     "mean_gap_uncapped": 2.2647,
      "note": null,
-     "scale": 10.2166,
+     "scale": 9.4493,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 30.8,
-       "gap": 3.0147,
-       "gap_uncapped": 3.0147,
+       "gap": 3.2595,
+       "gap_uncapped": 3.2595,
        "value": 86.2
+      },
+      "groove2groove": {
+       "distance": 12.0,
+       "gap": 1.2699,
+       "gap_uncapped": 1.2699,
+       "value": 43.4
       }
      },
      "unit": "MIDI"
@@ -2259,16 +3887,22 @@
      "kind": "scalar",
      "label": "tempo, médiane",
      "layer": "timing",
-     "mean_gap": 0.2987,
-     "mean_gap_uncapped": 0.2987,
+     "mean_gap": 0.3506,
+     "mean_gap_uncapped": 0.3506,
      "note": null,
-     "scale": 26.7783,
+     "scale": 22.8212,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 8.0,
-       "gap": 0.2987,
-       "gap_uncapped": 0.2987,
+       "gap": 0.3506,
+       "gap_uncapped": 0.3506,
+       "value": 95.0
+      },
+      "groove2groove": {
+       "distance": 8.0,
+       "gap": 0.3506,
+       "gap_uncapped": 0.3506,
        "value": 95.0
       }
      },
@@ -2281,8 +3915,8 @@
      "kind": "share",
      "label": "graines dans la plage p10–p90 de la référence",
      "layer": "timing",
-     "mean_gap": 0.2,
-     "mean_gap_uncapped": 0.2,
+     "mean_gap": 1.7,
+     "mean_gap_uncapped": 1.7,
      "note": null,
      "scale": 0.25,
      "scale_basis": "fixe",
@@ -2291,6 +3925,12 @@
        "distance": 0.05,
        "gap": 0.2,
        "gap_uncapped": 0.2,
+       "value": 0.8
+      },
+      "groove2groove": {
+       "distance": 0.8,
+       "gap": 3.2,
+       "gap_uncapped": 3.2,
        "value": 0.8
       }
      },
@@ -2303,17 +3943,23 @@
      "kind": "scalar",
      "label": "position de la croche retardée, médiane",
      "layer": "timing",
-     "mean_gap": 0.154,
-     "mean_gap_uncapped": 0.154,
+     "mean_gap": 0.2942,
+     "mean_gap_uncapped": 0.2942,
      "note": null,
-     "scale": 0.0649,
+     "scale": 0.068,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 0.01,
-       "gap": 0.154,
-       "gap_uncapped": 0.154,
+       "gap": 0.1471,
+       "gap_uncapped": 0.1471,
        "value": 0.48
+      },
+      "groove2groove": {
+       "distance": 0.03,
+       "gap": 0.4413,
+       "gap_uncapped": 0.4413,
+       "value": 0.5
       }
      },
      "unit": ""
@@ -2328,10 +3974,16 @@
      "mean_gap": 0.0,
      "mean_gap_uncapped": 0.0,
      "note": null,
-     "scale": 0.3284,
+     "scale": 0.3488,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
+       "distance": 0.0,
+       "gap": 0.0,
+       "gap_uncapped": 0.0,
+       "value": 0.0
+      },
+      "groove2groove": {
        "distance": 0.0,
        "gap": 0.0,
        "gap_uncapped": 0.0,
@@ -2342,21 +3994,65 @@
     },
     {
      "family": "écart à la grille",
+     "generated": 2.4333,
+     "key": "timing.comp_sd",
+     "kind": "scalar",
+     "label": "comping : écart à la grille, écart type",
+     "layer": "timing",
+     "mean_gap": 1.6434,
+     "mean_gap_uncapped": 1.6434,
+     "note": null,
+     "scale": 12.2346,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 20.1069,
+       "gap": 1.6434,
+       "gap_uncapped": 1.6434,
+       "value": 22.5402
+      }
+     },
+     "unit": "ms"
+    },
+    {
+     "family": "écart à la grille",
+     "generated": -14.77,
+     "key": "timing.comp_median",
+     "kind": "scalar",
+     "label": "comping : écart à la grille, médiane",
+     "layer": "timing",
+     "mean_gap": 2.5712,
+     "mean_gap_uncapped": 2.5712,
+     "note": null,
+     "scale": 3.6987,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 9.51,
+       "gap": 2.5712,
+       "gap_uncapped": 2.5712,
+       "value": -5.26
+      }
+     },
+     "unit": "ms"
+    },
+    {
+     "family": "écart à la grille",
      "generated": 5.0572,
      "key": "timing.drums_sd",
      "kind": "scalar",
      "label": "batterie : écart à la grille, écart type",
      "layer": "timing",
-     "mean_gap": 4.0,
-     "mean_gap_uncapped": 4.696,
+     "mean_gap": 1.8988,
+     "mean_gap_uncapped": 1.8988,
      "note": null,
-     "scale": 4.5352,
+     "scale": 11.2163,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 21.2973,
-       "gap": 4.0,
-       "gap_uncapped": 4.696,
+       "gap": 1.8988,
+       "gap_uncapped": 1.8988,
        "value": 26.3545
       }
      },
@@ -2369,16 +4065,16 @@
      "kind": "scalar",
      "label": "batterie : écart à la grille, médiane",
      "layer": "timing",
-     "mean_gap": 0.0344,
-     "mean_gap_uncapped": 0.0344,
+     "mean_gap": 0.0231,
+     "mean_gap_uncapped": 0.0231,
      "note": null,
-     "scale": 5.2261,
+     "scale": 7.7948,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 0.18,
-       "gap": 0.0344,
-       "gap_uncapped": 0.0344,
+       "gap": 0.0231,
+       "gap_uncapped": 0.0231,
        "value": -15.91
       }
      },
@@ -2391,16 +4087,16 @@
      "kind": "scalar",
      "label": "kick : écart médian à la grille",
      "layer": "timing",
-     "mean_gap": 1.3433,
-     "mean_gap_uncapped": 1.3433,
+     "mean_gap": 0.4181,
+     "mean_gap_uncapped": 0.4181,
      "note": null,
-     "scale": 4.02,
+     "scale": 12.9157,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 5.4,
-       "gap": 1.3433,
-       "gap_uncapped": 1.3433,
+       "gap": 0.4181,
+       "gap_uncapped": 0.4181,
        "value": -11.8
       }
      },
@@ -2413,16 +4109,16 @@
      "kind": "scalar",
      "label": "snare : écart médian à la grille",
      "layer": "timing",
-     "mean_gap": 0.1558,
-     "mean_gap_uncapped": 0.1558,
+     "mean_gap": 0.0999,
+     "mean_gap_uncapped": 0.0999,
      "note": null,
-     "scale": 6.4181,
+     "scale": 10.0054,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 1.0,
-       "gap": 0.1558,
-       "gap_uncapped": 0.1558,
+       "gap": 0.0999,
+       "gap_uncapped": 0.0999,
        "value": -15.8
       }
      },
@@ -2435,17 +4131,61 @@
      "kind": "scalar",
      "label": "hat_closed : écart médian à la grille",
      "layer": "timing",
-     "mean_gap": 0.0146,
-     "mean_gap_uncapped": 0.0146,
+     "mean_gap": 0.0152,
+     "mean_gap_uncapped": 0.0152,
      "note": null,
-     "scale": 6.8578,
+     "scale": 6.5577,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 0.1,
-       "gap": 0.0146,
-       "gap_uncapped": 0.0146,
+       "gap": 0.0152,
+       "gap_uncapped": 0.0152,
        "value": -14.5
+      }
+     },
+     "unit": "ms"
+    },
+    {
+     "family": "synchro",
+     "generated": 2.34,
+     "key": "timing.comp_snare_p50",
+     "kind": "scalar",
+     "label": "comping − caisse claire, médiane",
+     "layer": "timing",
+     "mean_gap": 2.4283,
+     "mean_gap_uncapped": 2.4283,
+     "note": null,
+     "scale": 3.1298,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 7.6,
+       "gap": 2.4283,
+       "gap_uncapped": 2.4283,
+       "value": -5.26
+      }
+     },
+     "unit": "ms"
+    },
+    {
+     "family": "synchro",
+     "generated": 2.0134,
+     "key": "timing.comp_snare_sd",
+     "kind": "scalar",
+     "label": "comping − caisse claire, écart type",
+     "layer": "timing",
+     "mean_gap": 0.9665,
+     "mean_gap_uncapped": 0.9665,
+     "note": null,
+     "scale": 9.1627,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 8.8556,
+       "gap": 0.9665,
+       "gap_uncapped": 0.9665,
+       "value": 10.869
       }
      },
      "unit": "ms"
@@ -2529,184 +4269,163 @@
    ],
    "top_gaps": [
     {
-     "family": "écart à la grille",
-     "gap_vs_nearest": 4.696,
-     "generated": 5.0572,
-     "label": "batterie : écart à la grille, écart type",
-     "layer": "timing",
-     "mean_gap": 4.696,
-     "metric": "timing.drums_sd",
-     "nearest_source": "gmd",
+     "family": "vélocité",
+     "gap_vs_nearest": 5.674,
+     "generated": 0.1235,
+     "label": "notes fantômes (< 60 % de la médiane)",
+     "layer": "comp",
+     "mean_gap": 5.674,
+     "metric": "comp.ghost_share",
+     "nearest_source": "groove2groove",
      "profile_fields": [
       {
-       "field": "performance.tracks.PercussionHigh.voices",
+       "field": "accompaniment.chords.comping",
        "file": "profile.toml",
-       "value": "7 entrées"
+       "value": "9 entrées"
+      }
+     ],
+     "target": 0.0257,
+     "targets_by_source": {
+      "groove2groove": 0.0257
+     },
+     "unit": "part"
+    },
+    {
+     "family": "rythme",
+     "gap_vs_nearest": 5.362,
+     "generated": 0.169,
+     "label": "part d'anticipations (dernière croche)",
+     "layer": "comp",
+     "mean_gap": 5.362,
+     "metric": "comp.anticipation_share",
+     "nearest_source": "groove2groove",
+     "profile_fields": [
+      {
+       "field": "accompaniment.chords.comping",
+       "file": "profile.toml",
+       "value": "9 entrées"
       },
       {
-       "field": "performance.tracks.PercussionLow.voices",
+       "field": "accompaniment.chords.patterns",
        "file": "profile.toml",
        "value": "1 entrées"
-      }
-     ],
-     "target": 26.3545,
-     "targets_by_source": {
-      "gmd": 26.3545
-     },
-     "unit": "ms"
-    },
-    {
-     "family": "vélocité",
-     "gap_vs_nearest": 3.015,
-     "generated": 55.4,
-     "label": "vélocité moyenne : tom",
-     "layer": "drums",
-     "mean_gap": 3.015,
-     "metric": "drums.velocity_tom",
-     "nearest_source": "gmd",
-     "profile_fields": [
-      {
-       "field": "voices",
-       "file": "percussion.toml",
-       "value": "12 entrées (kick, hat, pedal, ride, sidestick, snare…)"
       },
       {
-       "field": "percussion_velocity",
-       "file": "dynamics.toml",
-       "value": "[[0.0, 0.7], [0.5, 1.0], [1.0, 1.3]]"
-      }
-     ],
-     "target": 86.2,
-     "targets_by_source": {
-      "gmd": 86.2
-     },
-     "unit": "MIDI"
-    },
-    {
-     "family": "vélocité",
-     "gap_vs_nearest": 2.333,
-     "generated": 86.7,
-     "label": "vélocité moyenne : kick",
-     "layer": "drums",
-     "mean_gap": 2.333,
-     "metric": "drums.velocity_kick",
-     "nearest_source": "gmd",
-     "profile_fields": [
-      {
-       "field": "voices",
-       "file": "percussion.toml",
-       "value": "12 entrées (kick, hat, pedal, ride, sidestick, snare…)"
-      },
-      {
-       "field": "percussion_velocity",
-       "file": "dynamics.toml",
-       "value": "[[0.0, 0.7], [0.5, 1.0], [1.0, 1.3]]"
-      }
-     ],
-     "target": 37.4,
-     "targets_by_source": {
-      "gmd": 37.4
-     },
-     "unit": "MIDI"
-    },
-    {
-     "family": "densité",
-     "gap_vs_nearest": 2.213,
-     "generated": 4.22,
-     "label": "coups par mesure : snare",
-     "layer": "drums",
-     "mean_gap": 2.213,
-     "metric": "drums.hits_snare",
-     "nearest_source": "gmd",
-     "profile_fields": [
-      {
-       "field": "patterns",
-       "file": "percussion.toml",
+       "field": "accompaniment.chords.phrases",
+       "file": "profile.toml",
        "value": "9 entrées"
       },
       {
-       "field": "phrases",
-       "file": "percussion.toml",
-       "value": "18 entrées"
-      },
-      {
-       "field": "voices",
-       "file": "percussion.toml",
-       "value": "12 entrées (kick, hat, pedal, ride, sidestick, snare…)"
-      },
-      {
-       "field": "percussion_intensity",
-       "file": "dynamics.toml",
-       "value": "[[0.0, -1.0], [0.5, 0.0], [1.0, 1.0]]"
-      },
-      {
-       "field": "density_percussion",
-       "file": "dynamics.toml",
-       "value": "[[0.0, -1.0], [0.5, 0.0], [1.0, 1.0]]"
-      },
-      {
-       "field": "variants[group=kit]",
-       "file": "session.toml",
-       "value": "4 entrées (standard, salle, jazz, balais)"
+       "field": "accompaniment.chords.default_pattern",
+       "file": "profile.toml",
+       "value": "0"
       }
      ],
-     "target": 10.05,
+     "target": 0.0549,
      "targets_by_source": {
-      "gmd": 10.05
+      "groove2groove": 0.0549
      },
-     "unit": "coups"
+     "unit": "part"
     },
     {
-     "family": "densité",
-     "gap_vs_nearest": 2.062,
-     "generated": 1.68,
-     "label": "coups par mesure : hat_pedal",
-     "layer": "drums",
-     "mean_gap": 2.062,
-     "metric": "drums.hits_hat_pedal",
-     "nearest_source": "gmd",
+     "family": "voicing",
+     "gap_vs_nearest": 5.275,
+     "generated": 0.9595,
+     "label": "tierce présente",
+     "layer": "comp",
+     "mean_gap": 5.275,
+     "metric": "comp.third",
+     "nearest_source": "groove2groove",
      "profile_fields": [
       {
-       "field": "patterns",
-       "file": "percussion.toml",
+       "field": "accompaniment.chords.voicing",
+       "file": "profile.toml",
+       "value": "'drop2'"
+      }
+     ],
+     "target": 0.5648,
+     "targets_by_source": {
+      "groove2groove": 0.5648
+     },
+     "unit": "part"
+    },
+    {
+     "family": "voicing",
+     "gap_vs_nearest": 4.819,
+     "generated": 0.8604,
+     "label": "fondamentale présente",
+     "layer": "comp",
+     "mean_gap": 4.819,
+     "metric": "comp.root",
+     "nearest_source": "groove2groove",
+     "profile_fields": [
+      {
+       "field": "accompaniment.chords.voicing",
+       "file": "profile.toml",
+       "value": "'drop2'"
+      }
+     ],
+     "target": 0.447,
+     "targets_by_source": {
+      "groove2groove": 0.447
+     },
+     "unit": "part"
+    },
+    {
+     "bins": [
+      {
+       "generated": 0.0,
+       "index": "pas 9",
+       "target": 1.84
+      },
+      {
+       "generated": 0.0,
+       "index": "pas 1",
+       "target": 1.833
+      },
+      {
+       "generated": 0.0,
+       "index": "pas 5",
+       "target": 1.827
+      }
+     ],
+     "distance": 0.9409,
+     "family": "rythme",
+     "gap_vs_nearest": 4.294,
+     "grid": "4/4 droit (16 pas)",
+     "label": "probabilité d'attaque par pas",
+     "layer": "comp",
+     "mean_gap": 4.294,
+     "metric": "comp.step_probability",
+     "nearest_source": "groove2groove",
+     "profile_fields": [
+      {
+       "field": "accompaniment.chords.comping",
+       "file": "profile.toml",
        "value": "9 entrées"
       },
       {
-       "field": "phrases",
-       "file": "percussion.toml",
-       "value": "18 entrées"
+       "field": "accompaniment.chords.patterns",
+       "file": "profile.toml",
+       "value": "1 entrées"
       },
       {
-       "field": "voices",
-       "file": "percussion.toml",
-       "value": "12 entrées (kick, hat, pedal, ride, sidestick, snare…)"
+       "field": "accompaniment.chords.phrases",
+       "file": "profile.toml",
+       "value": "9 entrées"
       },
       {
-       "field": "percussion_intensity",
-       "file": "dynamics.toml",
-       "value": "[[0.0, -1.0], [0.5, 0.0], [1.0, 1.0]]"
-      },
-      {
-       "field": "density_percussion",
-       "file": "dynamics.toml",
-       "value": "[[0.0, -1.0], [0.5, 0.0], [1.0, 1.0]]"
-      },
-      {
-       "field": "variants[group=kit]",
-       "file": "session.toml",
-       "value": "4 entrées (standard, salle, jazz, balais)"
+       "field": "accompaniment.chords.default_pattern",
+       "file": "profile.toml",
+       "value": "0"
       }
      ],
-     "target": 3.58,
-     "targets_by_source": {
-      "gmd": 3.58
-     },
-     "unit": "coups"
+     "unit": ""
     }
    ]
   },
   "user": {
-   "distance": 0.8869,
+   "distance": 1.5759,
    "generated_summary": {
     "bass": {
      "approach_to_next_chord": {
@@ -4036,56 +5755,1402 @@
    },
    "layers": {
     "bass": {
-     "distance": null,
-     "per_source": {},
-     "proxy_only": false,
-     "sources": []
-    },
-    "comp": {
-     "distance": null,
-     "per_source": {},
-     "proxy_only": false,
-     "sources": []
-    },
-    "drums": {
-     "distance": 1.2903,
+     "distance": 1.6752,
      "per_source": {
-      "gmd": {
-       "distance": 1.2903,
+      "groove2groove": {
+       "distance": 1.6752,
        "families": {
-        "densité": 1.1978,
-        "figures": 0.7931,
-        "répétition": 1.3863,
-        "vélocité": 1.7839
+        "degrés": 1.5711,
+        "durée": 1.5464,
+        "registre": 0.5597,
+        "rythme": 2.4576,
+        "répétition": 1.4071,
+        "vélocité": 2.5093
        },
-       "metrics": 28
+       "metrics": 19
       }
      },
      "proxy_only": false,
      "sources": [
-      "gmd"
+      "groove2groove"
+     ]
+    },
+    "comp": {
+     "distance": 2.0672,
+     "per_source": {
+      "groove2groove": {
+       "distance": 2.0672,
+       "families": {
+        "durée": 1.5075,
+        "registre": 0.8757,
+        "rythme": 3.3985,
+        "répétition": 1.5904,
+        "voicing": 2.8359,
+        "vélocité": 2.195
+       },
+       "metrics": 25
+      }
+     },
+     "proxy_only": false,
+     "sources": [
+      "groove2groove"
+     ]
+    },
+    "drums": {
+     "distance": 1.699,
+     "per_source": {
+      "gmd": {
+       "distance": 1.5326,
+       "families": {
+        "densité": 1.911,
+        "figures": 1.028,
+        "répétition": 0.8884,
+        "vélocité": 2.303
+       },
+       "metrics": 28
+      },
+      "groove2groove": {
+       "distance": 1.8654,
+       "families": {
+        "densité": 1.9179,
+        "figures": 2.3197,
+        "répétition": 2.4684,
+        "vélocité": 0.7557
+       },
+       "metrics": 25
+      }
+     },
+     "proxy_only": false,
+     "sources": [
+      "gmd",
+      "groove2groove"
      ]
     },
     "timing": {
-     "distance": 0.4835,
+     "distance": 0.8621,
      "per_source": {
       "gmd": {
-       "distance": 0.4835,
+       "distance": 0.2832,
        "families": {
-        "swing": 0.077,
-        "tempo": 0.2494,
-        "écart à la grille": 1.1241
+        "swing": 0.0736,
+        "tempo": 0.2753,
+        "écart à la grille": 0.5009
        },
        "metrics": 9
+      },
+      "groove2groove": {
+       "distance": 1.441,
+       "families": {
+        "swing": 0.2207,
+        "synchro": 1.6937,
+        "tempo": 1.7753,
+        "écart à la grille": 2.0743
+       },
+       "metrics": 8
       }
      },
      "proxy_only": false,
      "sources": [
-      "gmd"
+      "gmd",
+      "groove2groove"
      ]
     }
    },
    "metrics": [
+    {
+     "family": "rythme",
+     "generated": 4.725,
+     "key": "bass.notes_per_bar",
+     "kind": "scalar",
+     "label": "notes par mesure (moyenne)",
+     "layer": "bass",
+     "mean_gap": 2.2909,
+     "mean_gap_uncapped": 2.2909,
+     "note": null,
+     "scale": 1.2254,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 2.8073,
+       "gap": 2.2909,
+       "gap_uncapped": 2.2909,
+       "value": 7.5323
+      }
+     },
+     "unit": "notes"
+    },
+    {
+     "family": "rythme",
+     "generated": [
+      "4/4 droit (16 pas)",
+      [
+       1.0,
+       0.0,
+       0.2172,
+       0.35,
+       0.0,
+       0.0,
+       0.9156,
+       0.0,
+       0.9156,
+       0.0,
+       0.1359,
+       0.35,
+       0.0469,
+       0.0,
+       0.7937,
+       0.0
+      ]
+     ],
+     "key": "bass.step_probability",
+     "kind": "vec",
+     "label": "probabilité d'attaque par pas",
+     "layer": "bass",
+     "mean_gap": 1.573,
+     "mean_gap_uncapped": 1.573,
+     "note": null,
+     "scale": 0.1415,
+     "scale_basis": "distance médiane entre styles",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.2226,
+       "gap": 1.573,
+       "gap_uncapped": 1.573,
+       "value": [
+        "4/4 droit (16 pas)",
+        [
+         0.9737,
+         0.0,
+         0.001,
+         0.9121,
+         0.0535,
+         0.8879,
+         0.9192,
+         0.0081,
+         0.9556,
+         0.0081,
+         0.0081,
+         0.9263,
+         0.0404,
+         0.896,
+         0.9424,
+         0.0
+        ]
+       ]
+      }
+     },
+     "unit": ""
+    },
+    {
+     "family": "rythme",
+     "generated": 0.0844,
+     "key": "bass.pattern_coverage",
+     "kind": "share",
+     "label": "mesures couvertes par les motifs x/. de la banque",
+     "layer": "bass",
+     "mean_gap": 3.509,
+     "mean_gap_uncapped": 3.509,
+     "note": null,
+     "scale": 0.25,
+     "scale_basis": "fixe",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.8772,
+       "gap": 3.509,
+       "gap_uncapped": 3.509,
+       "value": 0.9616
+      }
+     },
+     "unit": "part"
+    },
+    {
+     "family": "répétition",
+     "generated": [
+      "lags 1/2/4/8",
+      [
+       0.2901,
+       0.1711,
+       0.2361,
+       0.5684
+      ]
+     ],
+     "key": "bass.repetition_rhythm",
+     "kind": "vec",
+     "label": "répétition du rythme (retards 1, 2, 4, 8)",
+     "layer": "bass",
+     "mean_gap": 1.97,
+     "mean_gap_uncapped": 1.97,
+     "note": null,
+     "scale": 0.2126,
+     "scale_basis": "distance médiane entre styles",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.4189,
+       "gap": 1.97,
+       "gap_uncapped": 1.97,
+       "value": [
+        "lags 1/2/4/8",
+        [
+         0.7665,
+         0.7443,
+         0.7182,
+         0.7123
+        ]
+       ]
+      }
+     },
+     "unit": ""
+    },
+    {
+     "family": "répétition",
+     "generated": [
+      "lags 1/2/4/8",
+      [
+       0.1779,
+       0.1135,
+       0.1545,
+       0.5137
+      ]
+     ],
+     "key": "bass.repetition_contour",
+     "kind": "vec",
+     "label": "répétition rythme + contour (retards 1, 2, 4, 8)",
+     "layer": "bass",
+     "mean_gap": 0.8441,
+     "mean_gap_uncapped": 0.8441,
+     "note": null,
+     "scale": 0.1911,
+     "scale_basis": "distance médiane entre styles",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.1614,
+       "gap": 0.8441,
+       "gap_uncapped": 0.8441,
+       "value": [
+        "lags 1/2/4/8",
+        [
+         0.1029,
+         0.0797,
+         0.0658,
+         0.0658
+        ]
+       ]
+      }
+     },
+     "unit": ""
+    },
+    {
+     "family": "degrés",
+     "generated": {
+      "chromatic": 0.0,
+      "fifth": 0.0,
+      "other_chord_tone": 0.0,
+      "root": 1.0,
+      "scale_step": 0.0,
+      "seventh": 0.0,
+      "third": 0.0
+     },
+     "key": "bass.degrees_downbeat",
+     "kind": "dist",
+     "label": "degrés au premier temps",
+     "layer": "bass",
+     "mean_gap": 1.2616,
+     "mean_gap_uncapped": 1.2616,
+     "note": null,
+     "scale": 0.2022,
+     "scale_basis": "distance médiane entre styles",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.2551,
+       "gap": 1.2616,
+       "gap_uncapped": 1.2616,
+       "value": {
+        "chromatic": 0.0373,
+        "fifth": 0.029,
+        "other_chord_tone": 0.001,
+        "root": 0.7448,
+        "scale_step": 0.1006,
+        "seventh": 0.0104,
+        "third": 0.0768
+       }
+      }
+     },
+     "unit": ""
+    },
+    {
+     "family": "degrés",
+     "generated": {
+      "chromatic": 0.0244,
+      "fifth": 0.0049,
+      "other_chord_tone": 0.0,
+      "root": 0.9513,
+      "scale_step": 0.0049,
+      "seventh": 0.0032,
+      "third": 0.0114
+     },
+     "key": "bass.degrees_beat",
+     "kind": "dist",
+     "label": "degrés aux autres temps",
+     "layer": "bass",
+     "mean_gap": 1.025,
+     "mean_gap_uncapped": 1.025,
+     "note": null,
+     "scale": 0.2303,
+     "scale_basis": "distance médiane entre styles",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.2361,
+       "gap": 1.025,
+       "gap_uncapped": 1.025,
+       "value": {
+        "chromatic": 0.0375,
+        "fifth": 0.0346,
+        "other_chord_tone": 0.0019,
+        "root": 0.7151,
+        "scale_step": 0.103,
+        "seventh": 0.0115,
+        "third": 0.0962
+       }
+      }
+     },
+     "unit": ""
+    },
+    {
+     "family": "degrés",
+     "generated": {
+      "chromatic": 0.065,
+      "fifth": 0.5786,
+      "other_chord_tone": 0.0,
+      "root": 0.2936,
+      "scale_step": 0.0628,
+      "seventh": 0.0,
+      "third": 0.0
+     },
+     "key": "bass.degrees_offbeat",
+     "kind": "dist",
+     "label": "degrés hors temps",
+     "layer": "bass",
+     "mean_gap": 1.6583,
+     "mean_gap_uncapped": 1.6583,
+     "note": null,
+     "scale": 0.1891,
+     "scale_basis": "distance médiane entre styles",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.3135,
+       "gap": 1.6583,
+       "gap_uncapped": 1.6583,
+       "value": {
+        "chromatic": 0.0387,
+        "fifth": 0.2913,
+        "other_chord_tone": 0.0022,
+        "root": 0.4721,
+        "scale_step": 0.0759,
+        "seventh": 0.0304,
+        "third": 0.0893
+       }
+      }
+     },
+     "unit": ""
+    },
+    {
+     "family": "degrés",
+     "generated": {
+      "0": 0.5771,
+      "1": 0.0,
+      "10": 0.0026,
+      "11": 0.001,
+      "2": 0.0,
+      "3": 0.002,
+      "4": 0.0023,
+      "5": 0.0367,
+      "6": 0.039,
+      "7": 0.3393,
+      "8": 0.0,
+      "9": 0.0
+     },
+     "key": "bass.interval_to_root",
+     "kind": "dist",
+     "label": "intervalle à la fondamentale",
+     "layer": "bass",
+     "mean_gap": 1.1246,
+     "mean_gap_uncapped": 1.1246,
+     "note": null,
+     "scale": 0.1877,
+     "scale_basis": "distance médiane entre styles",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.2111,
+       "gap": 1.1246,
+       "gap_uncapped": 1.1246,
+       "value": {
+        "0": 0.5412,
+        "1": 0.0079,
+        "10": 0.0288,
+        "11": 0.0025,
+        "2": 0.0355,
+        "3": 0.0817,
+        "4": 0.0105,
+        "5": 0.0095,
+        "6": 0.0103,
+        "7": 0.2199,
+        "8": 0.013,
+        "9": 0.039
+       }
+      }
+     },
+     "unit": ""
+    },
+    {
+     "family": "degrés",
+     "generated": {
+      "fifth": 0.1319,
+      "other": 0.0677,
+      "same_root": 0.0,
+      "semitone_above": 0.0191,
+      "semitone_below": 0.0122,
+      "tone_above": 0.5677,
+      "tone_below": 0.2014
+     },
+     "key": "bass.approach",
+     "kind": "dist",
+     "label": "approche de l'accord suivant",
+     "layer": "bass",
+     "mean_gap": 3.2541,
+     "mean_gap_uncapped": 3.2541,
+     "note": null,
+     "scale": 0.1644,
+     "scale_basis": "distance médiane entre styles",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.5351,
+       "gap": 3.2541,
+       "gap_uncapped": 3.2541,
+       "value": {
+        "fifth": 0.3397,
+        "other": 0.2268,
+        "same_root": 0.0618,
+        "semitone_above": 0.0748,
+        "semitone_below": 0.0629,
+        "tone_above": 0.101,
+        "tone_below": 0.133
+       }
+      }
+     },
+     "unit": ""
+    },
+    {
+     "family": "degrés",
+     "generated": {
+      "chromatic": 0.0,
+      "fifth": 0.0,
+      "late": 0.0,
+      "other_chord_tone": 0.0,
+      "root": 1.0,
+      "scale_step": 0.0,
+      "seventh": 0.0,
+      "third": 0.0
+     },
+     "key": "bass.arrival",
+     "kind": "dist",
+     "label": "arrivée sur un changement d'accord",
+     "layer": "bass",
+     "mean_gap": 1.1471,
+     "mean_gap_uncapped": 1.1471,
+     "note": null,
+     "scale": 0.2369,
+     "scale_basis": "distance médiane entre styles",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.2717,
+       "gap": 1.1471,
+       "gap_uncapped": 1.1471,
+       "value": {
+        "chromatic": 0.0367,
+        "fifth": 0.0343,
+        "late": 0.0196,
+        "other_chord_tone": 0.0012,
+        "root": 0.7283,
+        "scale_step": 0.1016,
+        "seventh": 0.011,
+        "third": 0.0673
+       }
+      }
+     },
+     "unit": ""
+    },
+    {
+     "family": "degrés",
+     "generated": {
+      "0": 0.1828,
+      "1": 0.0452,
+      "10": 0.0366,
+      "11": 0.0,
+      "12": 0.0,
+      "13+": 0.0409,
+      "2": 0.127,
+      "3": 0.015,
+      "4": 0.0023,
+      "5": 0.0565,
+      "6": 0.0392,
+      "7": 0.4545,
+      "8": 0.0,
+      "9": 0.0
+     },
+     "key": "bass.melodic_intervals",
+     "kind": "dist",
+     "label": "intervalles mélodiques",
+     "layer": "bass",
+     "mean_gap": 1.5266,
+     "mean_gap_uncapped": 1.5266,
+     "note": null,
+     "scale": 0.318,
+     "scale_basis": "distance médiane entre styles",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.4855,
+       "gap": 1.5266,
+       "gap_uncapped": 1.5266,
+       "value": {
+        "0": 0.2319,
+        "1": 0.0276,
+        "10": 0.0075,
+        "11": 0.0021,
+        "12": 0.2569,
+        "13+": 0.007,
+        "2": 0.0292,
+        "3": 0.011,
+        "4": 0.0138,
+        "5": 0.2031,
+        "6": 0.026,
+        "7": 0.1645,
+        "8": 0.0121,
+        "9": 0.0071
+       }
+      }
+     },
+     "unit": ""
+    },
+    {
+     "family": "registre",
+     "generated": 41.0,
+     "key": "bass.register_p50",
+     "kind": "scalar",
+     "label": "registre, médiane",
+     "layer": "bass",
+     "mean_gap": 0.2645,
+     "mean_gap_uncapped": 0.2645,
+     "note": null,
+     "scale": 3.7808,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 1.0,
+       "gap": 0.2645,
+       "gap_uncapped": 0.2645,
+       "value": 40.0
+      }
+     },
+     "unit": "MIDI"
+    },
+    {
+     "family": "registre",
+     "generated": 17.0,
+     "key": "bass.register_spread",
+     "kind": "scalar",
+     "label": "registre, étendue p5–p95",
+     "layer": "bass",
+     "mean_gap": 0.8549,
+     "mean_gap_uncapped": 0.8549,
+     "note": null,
+     "scale": 4.6787,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 4.0,
+       "gap": 0.8549,
+       "gap_uncapped": 0.8549,
+       "value": 21.0
+      }
+     },
+     "unit": "demi-tons"
+    },
+    {
+     "family": "durée",
+     "generated": 0.5,
+     "key": "bass.duration_p50",
+     "kind": "scalar",
+     "label": "durée médiane",
+     "layer": "bass",
+     "mean_gap": 0.9061,
+     "mean_gap_uncapped": 0.9061,
+     "note": null,
+     "scale": 0.2207,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.2,
+       "gap": 0.9061,
+       "gap_uncapped": 0.9061,
+       "value": 0.3
+      }
+     },
+     "unit": "temps"
+    },
+    {
+     "family": "durée",
+     "generated": 0.98,
+     "key": "bass.legato_p50",
+     "kind": "scalar",
+     "label": "durée / temps jusqu'à l'attaque suivante, médiane",
+     "layer": "bass",
+     "mean_gap": 3.6198,
+     "mean_gap_uncapped": 3.6198,
+     "note": null,
+     "scale": 0.105,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.38,
+       "gap": 3.6198,
+       "gap_uncapped": 3.6198,
+       "value": 0.6
+      }
+     },
+     "unit": ""
+    },
+    {
+     "family": "durée",
+     "generated": 0.1667,
+     "key": "bass.staccato_share",
+     "kind": "scalar",
+     "label": "part de notes détachées (< 0,5)",
+     "layer": "bass",
+     "mean_gap": 0.1134,
+     "mean_gap_uncapped": 0.1134,
+     "note": null,
+     "scale": 0.0582,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.0066,
+       "gap": 0.1134,
+       "gap_uncapped": 0.1134,
+       "value": 0.1733
+      }
+     },
+     "unit": "part"
+    },
+    {
+     "family": "vélocité",
+     "generated": 84.41,
+     "key": "bass.velocity_mean",
+     "kind": "scalar",
+     "label": "vélocité moyenne",
+     "layer": "bass",
+     "mean_gap": 2.5802,
+     "mean_gap_uncapped": 2.5802,
+     "note": null,
+     "scale": 9.7938,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 25.27,
+       "gap": 2.5802,
+       "gap_uncapped": 2.5802,
+       "value": 59.14
+      }
+     },
+     "unit": "MIDI"
+    },
+    {
+     "family": "vélocité",
+     "generated": 15.8,
+     "key": "bass.velocity_sd",
+     "kind": "scalar",
+     "label": "vélocité, écart type",
+     "layer": "bass",
+     "mean_gap": 2.4384,
+     "mean_gap_uncapped": 2.4384,
+     "note": null,
+     "scale": 4.1913,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 10.22,
+       "gap": 2.4384,
+       "gap_uncapped": 2.4384,
+       "value": 5.58
+      }
+     },
+     "unit": "MIDI"
+    },
+    {
+     "family": "rythme",
+     "generated": 3.7766,
+     "key": "comp.attacks_per_bar",
+     "kind": "scalar",
+     "label": "attaques par mesure (moyenne)",
+     "layer": "comp",
+     "mean_gap": 4.0,
+     "mean_gap_uncapped": 4.311,
+     "note": null,
+     "scale": 3.5074,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 15.1204,
+       "gap": 4.0,
+       "gap_uncapped": 4.311,
+       "value": 18.897
+      }
+     },
+     "unit": "attaques"
+    },
+    {
+     "family": "rythme",
+     "generated": [
+      "4/4 droit (16 pas)",
+      [
+       1.0,
+       0.0,
+       0.0312,
+       0.3422,
+       0.0156,
+       0.0,
+       0.6344,
+       0.0,
+       0.7234,
+       0.0,
+       0.0984,
+       0.3422,
+       0.0234,
+       0.0,
+       0.5656,
+       0.0
+      ]
+     ],
+     "key": "comp.step_probability",
+     "kind": "vec",
+     "label": "probabilité d'attaque par pas",
+     "layer": "comp",
+     "mean_gap": 4.0,
+     "mean_gap_uncapped": 4.3129,
+     "note": null,
+     "scale": 0.2191,
+     "scale_basis": "distance médiane entre styles",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.945,
+       "gap": 4.0,
+       "gap_uncapped": 4.3129,
+       "value": [
+        "4/4 droit (16 pas)",
+        [
+         1.9384,
+         1.8333,
+         1.8343,
+         0.9444,
+         0.0667,
+         1.8273,
+         0.9879,
+         0.0283,
+         1.9111,
+         1.8404,
+         1.8424,
+         0.9374,
+         0.0505,
+         1.8172,
+         1.0071,
+         0.0303
+        ]
+       ]
+      }
+     },
+     "unit": ""
+    },
+    {
+     "family": "rythme",
+     "generated": 0.3656,
+     "key": "comp.pattern_coverage",
+     "kind": "share",
+     "label": "mesures couvertes par les motifs x/. de la banque",
+     "layer": "comp",
+     "mean_gap": 2.3274,
+     "mean_gap_uncapped": 2.3274,
+     "note": null,
+     "scale": 0.25,
+     "scale_basis": "fixe",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.5818,
+       "gap": 2.3274,
+       "gap_uncapped": 2.3274,
+       "value": 0.9475
+      }
+     },
+     "unit": "part"
+    },
+    {
+     "family": "rythme",
+     "generated": 0.5333,
+     "key": "comp.offbeat_share",
+     "kind": "scalar",
+     "label": "part d'attaques hors temps",
+     "layer": "comp",
+     "mean_gap": 2.6649,
+     "mean_gap_uncapped": 2.6649,
+     "note": null,
+     "scale": 0.0964,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.2568,
+       "gap": 2.6649,
+       "gap_uncapped": 2.6649,
+       "value": 0.7901
+      }
+     },
+     "unit": "part"
+    },
+    {
+     "family": "rythme",
+     "generated": 0.1498,
+     "key": "comp.anticipation_share",
+     "kind": "scalar",
+     "label": "part d'anticipations (dernière croche)",
+     "layer": "comp",
+     "mean_gap": 4.0,
+     "mean_gap_uncapped": 4.4599,
+     "note": null,
+     "scale": 0.0213,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.0949,
+       "gap": 4.0,
+       "gap_uncapped": 4.4599,
+       "value": 0.0549
+      }
+     },
+     "unit": "part"
+    },
+    {
+     "family": "répétition",
+     "generated": [
+      "lags 1/2/4/8",
+      [
+       0.2917,
+       0.3569,
+       0.2431,
+       0.2441
+      ]
+     ],
+     "key": "comp.repetition_rhythm",
+     "kind": "vec",
+     "label": "répétition du rythme (retards 1, 2, 4, 8)",
+     "layer": "comp",
+     "mean_gap": 2.3908,
+     "mean_gap_uncapped": 2.3908,
+     "note": null,
+     "scale": 0.2115,
+     "scale_basis": "distance médiane entre styles",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.5055,
+       "gap": 2.3908,
+       "gap_uncapped": 2.3908,
+       "value": [
+        "lags 1/2/4/8",
+        [
+         0.821,
+         0.7981,
+         0.7745,
+         0.7643
+        ]
+       ]
+      }
+     },
+     "unit": ""
+    },
+    {
+     "family": "répétition",
+     "generated": [
+      "lags 1/2/4/8",
+      [
+       0.0032,
+       0.0,
+       0.0087,
+       0.1855
+      ]
+     ],
+     "key": "comp.repetition_pitch",
+     "kind": "vec",
+     "label": "répétition rythme + classes de hauteur (retards 1, 2, 4, 8)",
+     "layer": "comp",
+     "mean_gap": 0.7901,
+     "mean_gap_uncapped": 0.7901,
+     "note": null,
+     "scale": 0.0913,
+     "scale_basis": "distance médiane entre styles",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.0722,
+       "gap": 0.7901,
+       "gap_uncapped": 0.7901,
+       "value": [
+        "lags 1/2/4/8",
+        [
+         0.0823,
+         0.029,
+         0.0073,
+         0.0064
+        ]
+       ]
+      }
+     },
+     "unit": ""
+    },
+    {
+     "family": "voicing",
+     "generated": {
+      "1": 0.0066,
+      "2": 0.1254,
+      "3": 0.0,
+      "4": 0.868,
+      "5": 0.0,
+      "6": 0.0,
+      "7": 0.0,
+      "8+": 0.0
+     },
+     "key": "comp.notes_per_attack",
+     "kind": "dist",
+     "label": "notes par attaque",
+     "layer": "comp",
+     "mean_gap": 2.8865,
+     "mean_gap_uncapped": 2.8865,
+     "note": null,
+     "scale": 0.2376,
+     "scale_basis": "distance médiane entre styles",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.6858,
+       "gap": 2.8865,
+       "gap_uncapped": 2.8865,
+       "value": {
+        "1": 0.3924,
+        "2": 0.288,
+        "3": 0.1237,
+        "4": 0.1822,
+        "5": 0.0131,
+        "6": 0.0006,
+        "7": 0.0,
+        "8+": 0.0
+       }
+      }
+     },
+     "unit": ""
+    },
+    {
+     "family": "voicing",
+     "generated": 15.0,
+     "key": "comp.span",
+     "kind": "scalar",
+     "label": "étendue d'un voicing, médiane",
+     "layer": "comp",
+     "mean_gap": 2.9914,
+     "mean_gap_uncapped": 2.9914,
+     "note": null,
+     "scale": 4.0114,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 12.0,
+       "gap": 2.9914,
+       "gap_uncapped": 2.9914,
+       "value": 3.0
+      }
+     },
+     "unit": "demi-tons"
+    },
+    {
+     "family": "voicing",
+     "generated": 0.1262,
+     "key": "comp.stack_coverage",
+     "kind": "share",
+     "label": "attaques multi-notes dans les empilements les plus vus de la banque",
+     "layer": "comp",
+     "mean_gap": 2.2536,
+     "mean_gap_uncapped": 2.2536,
+     "note": null,
+     "scale": 0.25,
+     "scale_basis": "fixe",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.5634,
+       "gap": 2.2536,
+       "gap_uncapped": 2.2536,
+       "value": 0.6896
+      }
+     },
+     "unit": "part"
+    },
+    {
+     "family": "voicing",
+     "generated": 0.9334,
+     "key": "comp.third",
+     "kind": "scalar",
+     "label": "tierce présente",
+     "layer": "comp",
+     "mean_gap": 4.0,
+     "mean_gap_uncapped": 4.9258,
+     "note": null,
+     "scale": 0.0748,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.3686,
+       "gap": 4.0,
+       "gap_uncapped": 4.9258,
+       "value": 0.5648
+      }
+     },
+     "unit": "part"
+    },
+    {
+     "family": "voicing",
+     "generated": 0.6496,
+     "key": "comp.seventh",
+     "kind": "scalar",
+     "label": "septième présente",
+     "layer": "comp",
+     "mean_gap": 2.0092,
+     "mean_gap_uncapped": 2.0092,
+     "note": null,
+     "scale": 0.0977,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.1964,
+       "gap": 2.0092,
+       "gap_uncapped": 2.0092,
+       "value": 0.4532
+      }
+     },
+     "unit": "part"
+    },
+    {
+     "family": "voicing",
+     "generated": 0.8597,
+     "key": "comp.root",
+     "kind": "scalar",
+     "label": "fondamentale présente",
+     "layer": "comp",
+     "mean_gap": 4.0,
+     "mean_gap_uncapped": 4.811,
+     "note": null,
+     "scale": 0.0858,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.4127,
+       "gap": 4.0,
+       "gap_uncapped": 4.811,
+       "value": 0.447
+      }
+     },
+     "unit": "part"
+    },
+    {
+     "family": "voicing",
+     "generated": 0.6496,
+     "key": "comp.third_and_seventh",
+     "kind": "scalar",
+     "label": "tierce et septième ensemble",
+     "layer": "comp",
+     "mean_gap": 4.0,
+     "mean_gap_uncapped": 4.9233,
+     "note": null,
+     "scale": 0.0724,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.3563,
+       "gap": 4.0,
+       "gap_uncapped": 4.9233,
+       "value": 0.2933
+      }
+     },
+     "unit": "part"
+    },
+    {
+     "family": "voicing",
+     "generated": 0.1072,
+     "key": "comp.tension",
+     "kind": "scalar",
+     "label": "tension diatonique présente",
+     "layer": "comp",
+     "mean_gap": 0.9663,
+     "mean_gap_uncapped": 0.9663,
+     "note": null,
+     "scale": 0.0504,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.0487,
+       "gap": 0.9663,
+       "gap_uncapped": 0.9663,
+       "value": 0.0585
+      }
+     },
+     "unit": "part"
+    },
+    {
+     "family": "voicing",
+     "generated": {
+      "0": 0.8597,
+      "1": 0.0199,
+      "10": 0.6496,
+      "11": 0.0,
+      "2": 0.0153,
+      "3": 0.3566,
+      "4": 0.6165,
+      "5": 0.0832,
+      "6": 0.0,
+      "7": 0.7898,
+      "8": 0.0397,
+      "9": 0.2991
+     },
+     "key": "comp.interval_to_root",
+     "kind": "dist",
+     "label": "intervalles à la fondamentale présents",
+     "layer": "comp",
+     "mean_gap": 2.4159,
+     "mean_gap_uncapped": 2.4159,
+     "note": null,
+     "scale": 0.4097,
+     "scale_basis": "distance médiane entre styles",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.9898,
+       "gap": 2.4159,
+       "gap_uncapped": 2.4159,
+       "value": {
+        "0": 0.447,
+        "1": 0.0135,
+        "10": 0.3766,
+        "11": 0.0953,
+        "2": 0.0233,
+        "3": 0.2519,
+        "4": 0.321,
+        "5": 0.0196,
+        "6": 0.0562,
+        "7": 0.424,
+        "8": 0.0171,
+        "9": 0.0232
+       }
+      }
+     },
+     "unit": ""
+    },
+    {
+     "family": "registre",
+     "generated": 52.25,
+     "key": "comp.register_mean",
+     "kind": "scalar",
+     "label": "registre moyen d'un voicing, médiane",
+     "layer": "comp",
+     "mean_gap": 1.0371,
+     "mean_gap_uncapped": 1.0371,
+     "note": null,
+     "scale": 6.0266,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 6.25,
+       "gap": 1.0371,
+       "gap_uncapped": 1.0371,
+       "value": 58.5
+      }
+     },
+     "unit": "MIDI"
+    },
+    {
+     "family": "registre",
+     "generated": 48.0,
+     "key": "comp.register_low",
+     "kind": "scalar",
+     "label": "note la plus grave, médiane",
+     "layer": "comp",
+     "mean_gap": 1.4394,
+     "mean_gap_uncapped": 1.4394,
+     "note": null,
+     "scale": 5.5577,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 8.0,
+       "gap": 1.4394,
+       "gap_uncapped": 1.4394,
+       "value": 56.0
+      }
+     },
+     "unit": "MIDI"
+    },
+    {
+     "family": "registre",
+     "generated": 62.0,
+     "key": "comp.register_high",
+     "kind": "scalar",
+     "label": "note la plus aiguë, médiane",
+     "layer": "comp",
+     "mean_gap": 0.1507,
+     "mean_gap_uncapped": 0.1507,
+     "note": null,
+     "scale": 6.6346,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 1.0,
+       "gap": 0.1507,
+       "gap_uncapped": 0.1507,
+       "value": 63.0
+      }
+     },
+     "unit": "MIDI"
+    },
+    {
+     "family": "durée",
+     "generated": 0.5,
+     "key": "comp.duration_p50",
+     "kind": "scalar",
+     "label": "durée médiane",
+     "layer": "comp",
+     "mean_gap": 1.8879,
+     "mean_gap_uncapped": 1.8879,
+     "note": null,
+     "scale": 0.1377,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.26,
+       "gap": 1.8879,
+       "gap_uncapped": 1.8879,
+       "value": 0.24
+      }
+     },
+     "unit": "temps"
+    },
+    {
+     "family": "durée",
+     "generated": 0.75,
+     "key": "comp.duration_over_gap",
+     "kind": "scalar",
+     "label": "durée / écart à l'attaque suivante, médiane",
+     "layer": "comp",
+     "mean_gap": 2.3528,
+     "mean_gap_uncapped": 2.3528,
+     "note": null,
+     "scale": 0.1488,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.35,
+       "gap": 2.3528,
+       "gap_uncapped": 2.3528,
+       "value": 1.1
+      }
+     },
+     "unit": ""
+    },
+    {
+     "family": "durée",
+     "generated": 0.2245,
+     "key": "comp.staccato_share",
+     "kind": "scalar",
+     "label": "part d'attaques détachées (< 0,5)",
+     "layer": "comp",
+     "mean_gap": 0.2818,
+     "mean_gap_uncapped": 0.2818,
+     "note": null,
+     "scale": 0.0972,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.0274,
+       "gap": 0.2818,
+       "gap_uncapped": 0.2818,
+       "value": 0.1971
+      }
+     },
+     "unit": "part"
+    },
+    {
+     "family": "vélocité",
+     "generated": 69.9,
+     "key": "comp.velocity_mean",
+     "kind": "scalar",
+     "label": "vélocité moyenne",
+     "layer": "comp",
+     "mean_gap": 1.6766,
+     "mean_gap_uncapped": 1.6766,
+     "note": null,
+     "scale": 8.2368,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 13.81,
+       "gap": 1.6766,
+       "gap_uncapped": 1.6766,
+       "value": 56.09
+      }
+     },
+     "unit": "MIDI"
+    },
+    {
+     "family": "vélocité",
+     "generated": 17.42,
+     "key": "comp.velocity_sd",
+     "kind": "scalar",
+     "label": "vélocité, écart type",
+     "layer": "comp",
+     "mean_gap": 1.184,
+     "mean_gap_uncapped": 1.184,
+     "note": null,
+     "scale": 2.6183,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 3.1,
+       "gap": 1.184,
+       "gap_uncapped": 1.184,
+       "value": 14.32
+      }
+     },
+     "unit": "MIDI"
+    },
+    {
+     "family": "vélocité",
+     "generated": 0.0899,
+     "key": "comp.ghost_share",
+     "kind": "scalar",
+     "label": "notes fantômes (< 60 % de la médiane)",
+     "layer": "comp",
+     "mean_gap": 3.7244,
+     "mean_gap_uncapped": 3.7244,
+     "note": null,
+     "scale": 0.0172,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 0.0642,
+       "gap": 3.7244,
+       "gap_uncapped": 3.7244,
+       "value": 0.0257
+      }
+     },
+     "unit": "part"
+    },
     {
      "family": "densité",
      "generated": 4.46,
@@ -4093,17 +7158,23 @@
      "kind": "scalar",
      "label": "coups par mesure : kick",
      "layer": "drums",
-     "mean_gap": 0.6557,
-     "mean_gap_uncapped": 0.6557,
+     "mean_gap": 2.679,
+     "mean_gap_uncapped": 3.7689,
      "note": null,
-     "scale": 1.4947,
+     "scale": 0.7217,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 0.98,
-       "gap": 0.6557,
-       "gap_uncapped": 0.6557,
+       "gap": 1.3579,
+       "gap_uncapped": 1.3579,
        "value": 5.44
+      },
+      "groove2groove": {
+       "distance": 4.46,
+       "gap": 4.0,
+       "gap_uncapped": 6.1799,
+       "value": 0.0
       }
      },
      "unit": "coups"
@@ -4115,17 +7186,23 @@
      "kind": "scalar",
      "label": "coups par mesure : snare",
      "layer": "drums",
-     "mean_gap": 2.1907,
-     "mean_gap_uncapped": 2.1907,
+     "mean_gap": 2.6908,
+     "mean_gap_uncapped": 2.881,
      "note": null,
-     "scale": 2.6339,
+     "scale": 1.3172,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 5.77,
-       "gap": 2.1907,
-       "gap_uncapped": 2.1907,
+       "gap": 4.0,
+       "gap_uncapped": 4.3804,
        "value": 10.05
+      },
+      "groove2groove": {
+       "distance": 1.82,
+       "gap": 1.3817,
+       "gap_uncapped": 1.3817,
+       "value": 2.46
       }
      },
      "unit": "coups"
@@ -4137,17 +7214,23 @@
      "kind": "scalar",
      "label": "coups par mesure : sidestick",
      "layer": "drums",
-     "mean_gap": 0.8309,
-     "mean_gap_uncapped": 0.8309,
+     "mean_gap": 1.5806,
+     "mean_gap_uncapped": 1.5806,
      "note": null,
-     "scale": 0.5897,
+     "scale": 0.4397,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 0.49,
-       "gap": 0.8309,
-       "gap_uncapped": 0.8309,
+       "gap": 1.1144,
+       "gap_uncapped": 1.1144,
        "value": 1.39
+      },
+      "groove2groove": {
+       "distance": 0.9,
+       "gap": 2.0468,
+       "gap_uncapped": 2.0468,
+       "value": 0.0
       }
      },
      "unit": "coups"
@@ -4159,17 +7242,23 @@
      "kind": "scalar",
      "label": "coups par mesure : hat_closed",
      "layer": "drums",
-     "mean_gap": 1.8051,
-     "mean_gap_uncapped": 1.8051,
+     "mean_gap": 1.563,
+     "mean_gap_uncapped": 1.563,
      "note": null,
-     "scale": 1.9279,
+     "scale": 1.961,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 3.48,
-       "gap": 1.8051,
-       "gap_uncapped": 1.8051,
+       "gap": 1.7746,
+       "gap_uncapped": 1.7746,
        "value": 1.43
+      },
+      "groove2groove": {
+       "distance": 2.65,
+       "gap": 1.3514,
+       "gap_uncapped": 1.3514,
+       "value": 7.56
       }
      },
      "unit": "coups"
@@ -4181,17 +7270,23 @@
      "kind": "scalar",
      "label": "coups par mesure : hat_pedal",
      "layer": "drums",
-     "mean_gap": 2.0728,
-     "mean_gap_uncapped": 2.0728,
+     "mean_gap": 3.871,
+     "mean_gap_uncapped": 4.0109,
      "note": null,
-     "scale": 0.9215,
+     "scale": 0.4463,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 1.91,
-       "gap": 2.0728,
-       "gap_uncapped": 2.0728,
+       "gap": 4.0,
+       "gap_uncapped": 4.2798,
        "value": 3.58
+      },
+      "groove2groove": {
+       "distance": 1.67,
+       "gap": 3.742,
+       "gap_uncapped": 3.742,
+       "value": 0.0
       }
      },
      "unit": "coups"
@@ -4203,17 +7298,23 @@
      "kind": "scalar",
      "label": "coups par mesure : hat_open",
      "layer": "drums",
-     "mean_gap": 0.388,
-     "mean_gap_uncapped": 0.388,
+     "mean_gap": 0.2473,
+     "mean_gap_uncapped": 0.2473,
      "note": null,
-     "scale": 0.335,
+     "scale": 0.2628,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 0.13,
-       "gap": 0.388,
-       "gap_uncapped": 0.388,
+       "gap": 0.4946,
+       "gap_uncapped": 0.4946,
        "value": 0.13
+      },
+      "groove2groove": {
+       "distance": 0.0,
+       "gap": 0.0,
+       "gap_uncapped": 0.0,
+       "value": 0.0
       }
      },
      "unit": "coups"
@@ -4225,17 +7326,23 @@
      "kind": "scalar",
      "label": "coups par mesure : ride",
      "layer": "drums",
-     "mean_gap": 1.2874,
-     "mean_gap_uncapped": 1.2874,
+     "mean_gap": 2.509,
+     "mean_gap_uncapped": 2.509,
      "note": null,
-     "scale": 1.1573,
+     "scale": 0.8987,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 1.49,
-       "gap": 1.2874,
-       "gap_uncapped": 1.2874,
+       "gap": 1.6579,
+       "gap_uncapped": 1.6579,
        "value": 4.51
+      },
+      "groove2groove": {
+       "distance": 3.02,
+       "gap": 3.3602,
+       "gap_uncapped": 3.3602,
+       "value": 0.0
       }
      },
      "unit": "coups"
@@ -4247,17 +7354,23 @@
      "kind": "scalar",
      "label": "coups par mesure : ride_bell",
      "layer": "drums",
-     "mean_gap": 1.9321,
-     "mean_gap_uncapped": 1.9321,
+     "mean_gap": 1.9577,
+     "mean_gap_uncapped": 1.9577,
      "note": null,
-     "scale": 0.2484,
+     "scale": 0.1226,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 0.48,
-       "gap": 1.9321,
-       "gap_uncapped": 1.9321,
+       "gap": 3.9154,
+       "gap_uncapped": 3.9154,
        "value": 0.48
+      },
+      "groove2groove": {
+       "distance": 0.0,
+       "gap": 0.0,
+       "gap_uncapped": 0.0,
+       "value": 0.0
       }
      },
      "unit": "coups"
@@ -4269,17 +7382,23 @@
      "kind": "scalar",
      "label": "coups par mesure : crash",
      "layer": "drums",
-     "mean_gap": 0.3225,
-     "mean_gap_uncapped": 0.3225,
+     "mean_gap": 0.187,
+     "mean_gap_uncapped": 0.187,
      "note": null,
-     "scale": 0.1551,
+     "scale": 0.1337,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 0.05,
-       "gap": 0.3225,
-       "gap_uncapped": 0.3225,
+       "gap": 0.374,
+       "gap_uncapped": 0.374,
        "value": 0.05
+      },
+      "groove2groove": {
+       "distance": 0.0,
+       "gap": 0.0,
+       "gap_uncapped": 0.0,
+       "value": 0.0
       }
      },
      "unit": "coups"
@@ -4291,17 +7410,23 @@
      "kind": "scalar",
      "label": "coups par mesure : tom",
      "layer": "drums",
-     "mean_gap": 0.493,
-     "mean_gap_uncapped": 0.493,
+     "mean_gap": 1.859,
+     "mean_gap_uncapped": 1.859,
      "note": null,
-     "scale": 0.3651,
+     "scale": 0.4276,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 0.18,
-       "gap": 0.493,
-       "gap_uncapped": 0.493,
+       "gap": 0.4209,
+       "gap_uncapped": 0.4209,
        "value": 0.77
+      },
+      "groove2groove": {
+       "distance": 1.41,
+       "gap": 3.2971,
+       "gap_uncapped": 3.2971,
+       "value": 2.0
       }
      },
      "unit": "coups"
@@ -4333,16 +7458,16 @@
      "kind": "vec",
      "label": "probabilité par pas : kick",
      "layer": "drums",
-     "mean_gap": 0.33,
-     "mean_gap_uncapped": 0.33,
+     "mean_gap": 1.6015,
+     "mean_gap_uncapped": 1.6015,
      "note": null,
-     "scale": 0.185,
+     "scale": 0.1061,
      "scale_basis": "distance médiane entre styles",
      "sources": {
       "gmd": {
        "distance": 0.061,
-       "gap": 0.33,
-       "gap_uncapped": 0.33,
+       "gap": 0.5754,
+       "gap_uncapped": 0.5754,
        "value": [
         "4/4 droit (16 pas)",
         [
@@ -4362,6 +7487,32 @@
          0.0099,
          0.3119,
          0.0099
+        ]
+       ]
+      },
+      "groove2groove": {
+       "distance": 0.2787,
+       "gap": 2.6276,
+       "gap_uncapped": 2.6276,
+       "value": [
+        "4/4 droit (16 pas)",
+        [
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0
         ]
        ]
       }
@@ -4395,16 +7546,16 @@
      "kind": "vec",
      "label": "probabilité par pas : snare",
      "layer": "drums",
-     "mean_gap": 1.6438,
-     "mean_gap_uncapped": 1.6438,
+     "mean_gap": 2.4304,
+     "mean_gap_uncapped": 2.4304,
      "note": null,
-     "scale": 0.2194,
+     "scale": 0.1356,
      "scale_basis": "distance médiane entre styles",
      "sources": {
       "gmd": {
        "distance": 0.3606,
-       "gap": 1.6438,
-       "gap_uncapped": 1.6438,
+       "gap": 2.6595,
+       "gap_uncapped": 2.6595,
        "value": [
         "4/4 droit (16 pas)",
         [
@@ -4424,6 +7575,32 @@
          0.7574,
          0.4802,
          0.6436
+        ]
+       ]
+      },
+      "groove2groove": {
+       "distance": 0.2985,
+       "gap": 2.2012,
+       "gap_uncapped": 2.2012,
+       "value": [
+        "4/4 droit (16 pas)",
+        [
+         0.0581,
+         0.0,
+         0.0,
+         0.9379,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.024,
+         0.0761,
+         0.0,
+         0.9419,
+         0.1171,
+         0.1141,
+         0.0761,
+         0.1141
         ]
        ]
       }
@@ -4457,16 +7634,16 @@
      "kind": "vec",
      "label": "probabilité par pas : hat_closed",
      "layer": "drums",
-     "mean_gap": 1.1923,
-     "mean_gap_uncapped": 1.1923,
+     "mean_gap": 1.6129,
+     "mean_gap_uncapped": 1.6129,
      "note": null,
-     "scale": 0.1854,
+     "scale": 0.1832,
      "scale_basis": "distance médiane entre styles",
      "sources": {
       "gmd": {
        "distance": 0.221,
-       "gap": 1.1923,
-       "gap_uncapped": 1.1923,
+       "gap": 1.2063,
+       "gap_uncapped": 1.2063,
        "value": [
         "4/4 droit (16 pas)",
         [
@@ -4485,6 +7662,32 @@
          0.1238,
          0.1238,
          0.0891,
+         0.0
+        ]
+       ]
+      },
+      "groove2groove": {
+       "distance": 0.37,
+       "gap": 2.0195,
+       "gap_uncapped": 2.0195,
+       "value": [
+        "4/4 droit (16 pas)",
+        [
+         0.9339,
+         0.0,
+         0.9389,
+         0.0,
+         0.9379,
+         0.0,
+         0.9489,
+         0.0,
+         0.9419,
+         0.0,
+         0.9419,
+         0.0,
+         0.9419,
+         0.0,
+         0.973,
          0.0
         ]
        ]
@@ -4519,16 +7722,16 @@
      "kind": "vec",
      "label": "probabilité par pas : hat_pedal",
      "layer": "drums",
-     "mean_gap": 0.8949,
-     "mean_gap_uncapped": 0.8949,
+     "mean_gap": 1.4357,
+     "mean_gap_uncapped": 1.4357,
      "note": null,
-     "scale": 0.1338,
+     "scale": 0.078,
      "scale_basis": "distance médiane entre styles",
      "sources": {
       "gmd": {
        "distance": 0.1197,
-       "gap": 0.8949,
-       "gap_uncapped": 0.8949,
+       "gap": 1.5346,
+       "gap_uncapped": 1.5346,
        "value": [
         "4/4 droit (16 pas)",
         [
@@ -4547,6 +7750,32 @@
          0.0347,
          0.0198,
          0.8317,
+         0.0
+        ]
+       ]
+      },
+      "groove2groove": {
+       "distance": 0.1043,
+       "gap": 1.3368,
+       "gap_uncapped": 1.3368,
+       "value": [
+        "4/4 droit (16 pas)",
+        [
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
          0.0
         ]
        ]
@@ -4581,16 +7810,16 @@
      "kind": "vec",
      "label": "probabilité par pas : hat_open",
      "layer": "drums",
-     "mean_gap": 0.31,
-     "mean_gap_uncapped": 0.31,
+     "mean_gap": 0.1405,
+     "mean_gap_uncapped": 0.1405,
      "note": null,
-     "scale": 0.027,
+     "scale": 0.0298,
      "scale_basis": "distance médiane entre styles",
      "sources": {
       "gmd": {
        "distance": 0.0084,
-       "gap": 0.31,
-       "gap_uncapped": 0.31,
+       "gap": 0.281,
+       "gap_uncapped": 0.281,
        "value": [
         "4/4 droit (16 pas)",
         [
@@ -4609,6 +7838,32 @@
          0.0,
          0.0,
          0.0297,
+         0.0
+        ]
+       ]
+      },
+      "groove2groove": {
+       "distance": 0.0,
+       "gap": 0.0,
+       "gap_uncapped": 0.0,
+       "value": [
+        "4/4 droit (16 pas)",
+        [
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
          0.0
         ]
        ]
@@ -4643,16 +7898,16 @@
      "kind": "vec",
      "label": "probabilité par pas : ride",
      "layer": "drums",
-     "mean_gap": 1.016,
-     "mean_gap_uncapped": 1.016,
+     "mean_gap": 2.4682,
+     "mean_gap_uncapped": 2.4682,
      "note": null,
-     "scale": 0.092,
+     "scale": 0.0572,
      "scale_basis": "distance médiane entre styles",
      "sources": {
       "gmd": {
        "distance": 0.0935,
-       "gap": 1.016,
-       "gap_uncapped": 1.016,
+       "gap": 1.6353,
+       "gap_uncapped": 1.6353,
        "value": [
         "4/4 droit (16 pas)",
         [
@@ -4674,6 +7929,32 @@
          0.0545
         ]
        ]
+      },
+      "groove2groove": {
+       "distance": 0.1887,
+       "gap": 3.3011,
+       "gap_uncapped": 3.3011,
+       "value": [
+        "4/4 droit (16 pas)",
+        [
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0,
+         0.0
+        ]
+       ]
       }
      },
      "unit": ""
@@ -4688,19 +7969,27 @@
      "kind": "dist",
      "label": "rôle qui porte la pulsation",
      "layer": "drums",
-     "mean_gap": 1.0348,
-     "mean_gap_uncapped": 1.0348,
+     "mean_gap": 1.01,
+     "mean_gap_uncapped": 1.01,
      "note": null,
-     "scale": 0.3786,
+     "scale": 0.3824,
      "scale_basis": "distance médiane entre styles",
      "sources": {
       "gmd": {
        "distance": 0.3918,
-       "gap": 1.0348,
-       "gap_uncapped": 1.0348,
+       "gap": 1.0247,
+       "gap_uncapped": 1.0247,
        "value": {
         "hat_closed": 0.2276,
         "ride": 0.7724
+       }
+      },
+      "groove2groove": {
+       "distance": 0.3806,
+       "gap": 0.9954,
+       "gap_uncapped": 0.9954,
+       "value": {
+        "hat_closed": 1.0
        }
       }
      },
@@ -4715,20 +8004,28 @@
      "kind": "dist",
      "label": "figure de la pulsation",
      "layer": "drums",
-     "mean_gap": 0.837,
-     "mean_gap_uncapped": 0.837,
+     "mean_gap": 1.8853,
+     "mean_gap_uncapped": 1.8853,
      "note": null,
-     "scale": 0.3886,
+     "scale": 0.3515,
      "scale_basis": "distance médiane entre styles",
      "sources": {
       "gmd": {
        "distance": 0.3252,
-       "gap": 0.837,
-       "gap_uncapped": 0.837,
+       "gap": 0.9253,
+       "gap_uncapped": 0.9253,
        "value": {
         "eighths": 0.0081,
         "other": 0.3171,
         "sixteenths_or_triplets": 0.6748
+       }
+      },
+      "groove2groove": {
+       "distance": 1.0,
+       "gap": 2.8454,
+       "gap_uncapped": 2.8454,
+       "value": {
+        "eighths": 1.0
        }
       }
      },
@@ -4741,8 +8038,8 @@
      "kind": "share",
      "label": "mesures couvertes par les motifs de grosse caisse de la banque",
      "layer": "drums",
-     "mean_gap": 0.4807,
-     "mean_gap_uncapped": 0.4807,
+     "mean_gap": 2.2403,
+     "mean_gap_uncapped": 2.2403,
      "note": null,
      "scale": 0.25,
      "scale_basis": "fixe",
@@ -4752,6 +8049,12 @@
        "gap": 0.4807,
        "gap_uncapped": 0.4807,
        "value": 0.7673
+      },
+      "groove2groove": {
+       "distance": 1.0,
+       "gap": 4.0,
+       "gap_uncapped": 4.0,
+       "value": 1.0
       }
      },
      "unit": "part"
@@ -4763,8 +8066,8 @@
      "kind": "share",
      "label": "mesures couvertes par les motifs de caisse claire de la banque",
      "layer": "drums",
-     "mean_gap": 0.5024,
-     "mean_gap_uncapped": 0.5024,
+     "mean_gap": 1.3579,
+     "mean_gap_uncapped": 1.3579,
      "note": null,
      "scale": 0.25,
      "scale_basis": "fixe",
@@ -4774,6 +8077,12 @@
        "gap": 0.5024,
        "gap_uncapped": 0.5024,
        "value": 0.3416
+      },
+      "groove2groove": {
+       "distance": 0.5534,
+       "gap": 2.2135,
+       "gap_uncapped": 2.2135,
+       "value": 0.994
       }
      },
      "unit": "part"
@@ -4785,8 +8094,8 @@
      "kind": "share",
      "label": "mesures couvertes par les couples grosse caisse / caisse claire de la banque",
      "layer": "drums",
-     "mean_gap": 0.4825,
-     "mean_gap_uncapped": 0.4825,
+     "mean_gap": 2.2293,
+     "mean_gap_uncapped": 2.2293,
      "note": null,
      "scale": 0.25,
      "scale_basis": "fixe",
@@ -4796,6 +8105,12 @@
        "gap": 0.4825,
        "gap_uncapped": 0.4825,
        "value": 0.1238
+      },
+      "groove2groove": {
+       "distance": 0.994,
+       "gap": 3.976,
+       "gap_uncapped": 3.976,
+       "value": 0.994
       }
      },
      "unit": "part"
@@ -4815,16 +8130,16 @@
      "kind": "vec",
      "label": "répétition du couple grosse caisse / caisse claire (retards 1, 2, 4, 8)",
      "layer": "drums",
-     "mean_gap": 1.3863,
-     "mean_gap_uncapped": 1.3863,
+     "mean_gap": 1.6784,
+     "mean_gap_uncapped": 1.6784,
      "note": null,
-     "scale": 0.114,
+     "scale": 0.1779,
      "scale_basis": "distance médiane entre styles",
      "sources": {
       "gmd": {
        "distance": 0.158,
-       "gap": 1.3863,
-       "gap_uncapped": 1.3863,
+       "gap": 0.8884,
+       "gap_uncapped": 0.8884,
        "value": [
         "lags 1/2/4/8",
         [
@@ -4832,6 +8147,20 @@
          0.0918,
          0.1211,
          0.118
+        ]
+       ]
+      },
+      "groove2groove": {
+       "distance": 0.439,
+       "gap": 2.4684,
+       "gap_uncapped": 2.4684,
+       "value": [
+        "lags 1/2/4/8",
+        [
+         0.6946,
+         0.6775,
+         0.7395,
+         0.738
         ]
        ]
       }
@@ -4845,16 +8174,16 @@
      "kind": "scalar",
      "label": "vélocité moyenne : kick",
      "layer": "drums",
-     "mean_gap": 2.3618,
-     "mean_gap_uncapped": 2.3618,
+     "mean_gap": 3.3632,
+     "mean_gap_uncapped": 3.3632,
      "note": null,
-     "scale": 21.1281,
+     "scale": 14.8372,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 49.9,
-       "gap": 2.3618,
-       "gap_uncapped": 2.3618,
+       "gap": 3.3632,
+       "gap_uncapped": 3.3632,
        "value": 37.4
       }
      },
@@ -4867,17 +8196,23 @@
      "kind": "scalar",
      "label": "vélocité moyenne : snare",
      "layer": "drums",
-     "mean_gap": 0.9889,
-     "mean_gap_uncapped": 0.9889,
+     "mean_gap": 1.0666,
+     "mean_gap_uncapped": 1.0666,
      "note": null,
-     "scale": 18.506,
+     "scale": 11.4847,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 18.3,
-       "gap": 0.9889,
-       "gap_uncapped": 0.9889,
+       "gap": 1.5934,
+       "gap_uncapped": 1.5934,
        "value": 43.3
+      },
+      "groove2groove": {
+       "distance": 6.2,
+       "gap": 0.5398,
+       "gap_uncapped": 0.5398,
+       "value": 67.8
       }
      },
      "unit": "MIDI"
@@ -4889,17 +8224,23 @@
      "kind": "scalar",
      "label": "vélocité moyenne : hat_closed",
      "layer": "drums",
-     "mean_gap": 1.8582,
-     "mean_gap_uncapped": 1.8582,
+     "mean_gap": 1.4105,
+     "mean_gap_uncapped": 1.4105,
      "note": null,
-     "scale": 10.3863,
+     "scale": 7.3731,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 19.3,
-       "gap": 1.8582,
-       "gap_uncapped": 1.8582,
+       "gap": 2.6176,
+       "gap_uncapped": 2.6176,
        "value": 51.0
+      },
+      "groove2groove": {
+       "distance": 1.5,
+       "gap": 0.2034,
+       "gap_uncapped": 0.2034,
+       "value": 68.8
       }
      },
      "unit": "MIDI"
@@ -4911,16 +8252,16 @@
      "kind": "scalar",
      "label": "vélocité moyenne : hat_pedal",
      "layer": "drums",
-     "mean_gap": 1.7993,
-     "mean_gap_uncapped": 1.7993,
+     "mean_gap": 2.3036,
+     "mean_gap_uncapped": 2.3036,
      "note": null,
-     "scale": 11.0046,
+     "scale": 8.5951,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 19.8,
-       "gap": 1.7993,
-       "gap_uncapped": 1.7993,
+       "gap": 2.3036,
+       "gap_uncapped": 2.3036,
        "value": 66.3
       }
      },
@@ -4933,16 +8274,16 @@
      "kind": "scalar",
      "label": "vélocité moyenne : ride",
      "layer": "drums",
-     "mean_gap": 0.9153,
-     "mean_gap_uncapped": 0.9153,
+     "mean_gap": 0.9344,
+     "mean_gap_uncapped": 0.9344,
      "note": null,
-     "scale": 7.4296,
+     "scale": 7.2777,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 6.8,
-       "gap": 0.9153,
-       "gap_uncapped": 0.9153,
+       "gap": 0.9344,
+       "gap_uncapped": 0.9344,
        "value": 65.4
       }
      },
@@ -4955,17 +8296,23 @@
      "kind": "scalar",
      "label": "vélocité moyenne : tom",
      "layer": "drums",
-     "mean_gap": 2.7798,
-     "mean_gap_uncapped": 2.7798,
+     "mean_gap": 2.2647,
+     "mean_gap_uncapped": 2.2647,
      "note": null,
-     "scale": 10.2166,
+     "scale": 9.4493,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 28.4,
-       "gap": 2.7798,
-       "gap_uncapped": 2.7798,
+       "gap": 3.0055,
+       "gap_uncapped": 3.0055,
        "value": 86.2
+      },
+      "groove2groove": {
+       "distance": 14.4,
+       "gap": 1.5239,
+       "gap_uncapped": 1.5239,
+       "value": 43.4
       }
      },
      "unit": "MIDI"
@@ -4977,16 +8324,22 @@
      "kind": "scalar",
      "label": "tempo, médiane",
      "layer": "timing",
-     "mean_gap": 0.2987,
-     "mean_gap_uncapped": 0.2987,
+     "mean_gap": 0.3506,
+     "mean_gap_uncapped": 0.3506,
      "note": null,
-     "scale": 26.7783,
+     "scale": 22.8212,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 8.0,
-       "gap": 0.2987,
-       "gap_uncapped": 0.2987,
+       "gap": 0.3506,
+       "gap_uncapped": 0.3506,
+       "value": 95.0
+      },
+      "groove2groove": {
+       "distance": 8.0,
+       "gap": 0.3506,
+       "gap_uncapped": 0.3506,
        "value": 95.0
       }
      },
@@ -4999,8 +8352,8 @@
      "kind": "share",
      "label": "graines dans la plage p10–p90 de la référence",
      "layer": "timing",
-     "mean_gap": 0.2,
-     "mean_gap_uncapped": 0.2,
+     "mean_gap": 1.7,
+     "mean_gap_uncapped": 1.7,
      "note": null,
      "scale": 0.25,
      "scale_basis": "fixe",
@@ -5009,6 +8362,12 @@
        "distance": 0.05,
        "gap": 0.2,
        "gap_uncapped": 0.2,
+       "value": 0.8
+      },
+      "groove2groove": {
+       "distance": 0.8,
+       "gap": 3.2,
+       "gap_uncapped": 3.2,
        "value": 0.8
       }
      },
@@ -5021,17 +8380,23 @@
      "kind": "scalar",
      "label": "position de la croche retardée, médiane",
      "layer": "timing",
-     "mean_gap": 0.154,
-     "mean_gap_uncapped": 0.154,
+     "mean_gap": 0.2942,
+     "mean_gap_uncapped": 0.2942,
      "note": null,
-     "scale": 0.0649,
+     "scale": 0.068,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 0.01,
-       "gap": 0.154,
-       "gap_uncapped": 0.154,
+       "gap": 0.1471,
+       "gap_uncapped": 0.1471,
        "value": 0.48
+      },
+      "groove2groove": {
+       "distance": 0.03,
+       "gap": 0.4413,
+       "gap_uncapped": 0.4413,
+       "value": 0.5
       }
      },
      "unit": ""
@@ -5046,10 +8411,16 @@
      "mean_gap": 0.0,
      "mean_gap_uncapped": 0.0,
      "note": null,
-     "scale": 0.3284,
+     "scale": 0.3488,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
+       "distance": 0.0,
+       "gap": 0.0,
+       "gap_uncapped": 0.0,
+       "value": 0.0
+      },
+      "groove2groove": {
        "distance": 0.0,
        "gap": 0.0,
        "gap_uncapped": 0.0,
@@ -5060,21 +8431,65 @@
     },
     {
      "family": "écart à la grille",
+     "generated": 2.5456,
+     "key": "timing.comp_sd",
+     "kind": "scalar",
+     "label": "comping : écart à la grille, écart type",
+     "layer": "timing",
+     "mean_gap": 1.6343,
+     "mean_gap_uncapped": 1.6343,
+     "note": null,
+     "scale": 12.2346,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 19.9946,
+       "gap": 1.6343,
+       "gap_uncapped": 1.6343,
+       "value": 22.5402
+      }
+     },
+     "unit": "ms"
+    },
+    {
+     "family": "écart à la grille",
+     "generated": -14.56,
+     "key": "timing.comp_median",
+     "kind": "scalar",
+     "label": "comping : écart à la grille, médiane",
+     "layer": "timing",
+     "mean_gap": 2.5144,
+     "mean_gap_uncapped": 2.5144,
+     "note": null,
+     "scale": 3.6987,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 9.3,
+       "gap": 2.5144,
+       "gap_uncapped": 2.5144,
+       "value": -5.26
+      }
+     },
+     "unit": "ms"
+    },
+    {
+     "family": "écart à la grille",
      "generated": 5.022,
      "key": "timing.drums_sd",
      "kind": "scalar",
      "label": "batterie : écart à la grille, écart type",
      "layer": "timing",
-     "mean_gap": 4.0,
-     "mean_gap_uncapped": 4.7038,
+     "mean_gap": 1.9019,
+     "mean_gap_uncapped": 1.9019,
      "note": null,
-     "scale": 4.5352,
+     "scale": 11.2163,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 21.3325,
-       "gap": 4.0,
-       "gap_uncapped": 4.7038,
+       "gap": 1.9019,
+       "gap_uncapped": 1.9019,
        "value": 26.3545
       }
      },
@@ -5087,16 +8502,16 @@
      "kind": "scalar",
      "label": "batterie : écart à la grille, médiane",
      "layer": "timing",
-     "mean_gap": 0.0287,
-     "mean_gap_uncapped": 0.0287,
+     "mean_gap": 0.0192,
+     "mean_gap_uncapped": 0.0192,
      "note": null,
-     "scale": 5.2261,
+     "scale": 7.7948,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 0.15,
-       "gap": 0.0287,
-       "gap_uncapped": 0.0287,
+       "gap": 0.0192,
+       "gap_uncapped": 0.0192,
        "value": -15.91
       }
      },
@@ -5109,16 +8524,16 @@
      "kind": "scalar",
      "label": "kick : écart médian à la grille",
      "layer": "timing",
-     "mean_gap": 1.3433,
-     "mean_gap_uncapped": 1.3433,
+     "mean_gap": 0.4181,
+     "mean_gap_uncapped": 0.4181,
      "note": null,
-     "scale": 4.02,
+     "scale": 12.9157,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 5.4,
-       "gap": 1.3433,
-       "gap_uncapped": 1.3433,
+       "gap": 0.4181,
+       "gap_uncapped": 0.4181,
        "value": -11.8
       }
      },
@@ -5131,16 +8546,16 @@
      "kind": "scalar",
      "label": "snare : écart médian à la grille",
      "layer": "timing",
-     "mean_gap": 0.2337,
-     "mean_gap_uncapped": 0.2337,
+     "mean_gap": 0.1499,
+     "mean_gap_uncapped": 0.1499,
      "note": null,
-     "scale": 6.4181,
+     "scale": 10.0054,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 1.5,
-       "gap": 0.2337,
-       "gap_uncapped": 0.2337,
+       "gap": 0.1499,
+       "gap_uncapped": 0.1499,
        "value": -15.8
       }
      },
@@ -5153,17 +8568,61 @@
      "kind": "scalar",
      "label": "hat_closed : écart médian à la grille",
      "layer": "timing",
-     "mean_gap": 0.0146,
-     "mean_gap_uncapped": 0.0146,
+     "mean_gap": 0.0152,
+     "mean_gap_uncapped": 0.0152,
      "note": null,
-     "scale": 6.8578,
+     "scale": 6.5577,
      "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
      "sources": {
       "gmd": {
        "distance": 0.1,
-       "gap": 0.0146,
-       "gap_uncapped": 0.0146,
+       "gap": 0.0152,
+       "gap_uncapped": 0.0152,
        "value": -14.5
+      }
+     },
+     "unit": "ms"
+    },
+    {
+     "family": "synchro",
+     "generated": 2.34,
+     "key": "timing.comp_snare_p50",
+     "kind": "scalar",
+     "label": "comping − caisse claire, médiane",
+     "layer": "timing",
+     "mean_gap": 2.4283,
+     "mean_gap_uncapped": 2.4283,
+     "note": null,
+     "scale": 3.1298,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 7.6,
+       "gap": 2.4283,
+       "gap_uncapped": 2.4283,
+       "value": -5.26
+      }
+     },
+     "unit": "ms"
+    },
+    {
+     "family": "synchro",
+     "generated": 2.0807,
+     "key": "timing.comp_snare_sd",
+     "kind": "scalar",
+     "label": "comping − caisse claire, écart type",
+     "layer": "timing",
+     "mean_gap": 0.9591,
+     "mean_gap_uncapped": 0.9591,
+     "note": null,
+     "scale": 9.1627,
+     "scale_basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+     "sources": {
+      "groove2groove": {
+       "distance": 8.7883,
+       "gap": 0.9591,
+       "gap_uncapped": 0.9591,
+       "value": 10.869
       }
      },
      "unit": "ms"
@@ -5248,142 +8707,146 @@
    ],
    "top_gaps": [
     {
-     "family": "écart à la grille",
-     "gap_vs_nearest": 4.704,
-     "generated": 5.022,
-     "label": "batterie : écart à la grille, écart type",
-     "layer": "timing",
-     "mean_gap": 4.704,
-     "metric": "timing.drums_sd",
-     "nearest_source": "gmd",
+     "family": "voicing",
+     "gap_vs_nearest": 4.926,
+     "generated": 0.9334,
+     "label": "tierce présente",
+     "layer": "comp",
+     "mean_gap": 4.926,
+     "metric": "comp.third",
+     "nearest_source": "groove2groove",
      "profile_fields": [
       {
-       "field": "performance.tracks.PercussionHigh.voices",
+       "field": "accompaniment.chords.voicing",
        "file": "profile.toml",
-       "value": "7 entrées"
-      },
+       "value": "'drop2'"
+      }
+     ],
+     "target": 0.5648,
+     "targets_by_source": {
+      "groove2groove": 0.5648
+     },
+     "unit": "part"
+    },
+    {
+     "family": "voicing",
+     "gap_vs_nearest": 4.923,
+     "generated": 0.6496,
+     "label": "tierce et septième ensemble",
+     "layer": "comp",
+     "mean_gap": 4.923,
+     "metric": "comp.third_and_seventh",
+     "nearest_source": "groove2groove",
+     "profile_fields": [
       {
-       "field": "performance.tracks.PercussionLow.voices",
+       "field": "accompaniment.chords.voicing",
        "file": "profile.toml",
-       "value": "1 entrées"
+       "value": "'drop2'"
       }
      ],
-     "target": 26.3545,
+     "target": 0.2933,
      "targets_by_source": {
-      "gmd": 26.3545
+      "groove2groove": 0.2933
      },
-     "unit": "ms"
+     "unit": "part"
     },
     {
-     "family": "vélocité",
-     "gap_vs_nearest": 2.78,
-     "generated": 57.8,
-     "label": "vélocité moyenne : tom",
-     "layer": "drums",
-     "mean_gap": 2.78,
-     "metric": "drums.velocity_tom",
-     "nearest_source": "gmd",
+     "family": "rythme",
+     "gap_vs_nearest": 4.46,
+     "generated": 0.1498,
+     "label": "part d'anticipations (dernière croche)",
+     "layer": "comp",
+     "mean_gap": 4.46,
+     "metric": "comp.anticipation_share",
+     "nearest_source": "groove2groove",
      "profile_fields": [
       {
-       "field": "voices",
-       "file": "percussion.toml",
-       "value": "12 entrées (kick, hat, pedal, ride, sidestick, snare…)"
-      },
-      {
-       "field": "percussion_velocity",
-       "file": "dynamics.toml",
-       "value": "[[0.0, 0.7], [0.5, 1.0], [1.0, 1.3]]"
-      }
-     ],
-     "target": 86.2,
-     "targets_by_source": {
-      "gmd": 86.2
-     },
-     "unit": "MIDI"
-    },
-    {
-     "family": "vélocité",
-     "gap_vs_nearest": 2.362,
-     "generated": 87.3,
-     "label": "vélocité moyenne : kick",
-     "layer": "drums",
-     "mean_gap": 2.362,
-     "metric": "drums.velocity_kick",
-     "nearest_source": "gmd",
-     "profile_fields": [
-      {
-       "field": "voices",
-       "file": "percussion.toml",
-       "value": "12 entrées (kick, hat, pedal, ride, sidestick, snare…)"
-      },
-      {
-       "field": "percussion_velocity",
-       "file": "dynamics.toml",
-       "value": "[[0.0, 0.7], [0.5, 1.0], [1.0, 1.3]]"
-      }
-     ],
-     "target": 37.4,
-     "targets_by_source": {
-      "gmd": 37.4
-     },
-     "unit": "MIDI"
-    },
-    {
-     "family": "densité",
-     "gap_vs_nearest": 2.191,
-     "generated": 4.28,
-     "label": "coups par mesure : snare",
-     "layer": "drums",
-     "mean_gap": 2.191,
-     "metric": "drums.hits_snare",
-     "nearest_source": "gmd",
-     "profile_fields": [
-      {
-       "field": "patterns",
-       "file": "percussion.toml",
+       "field": "accompaniment.chords.comping",
+       "file": "profile.toml",
        "value": "9 entrées"
       },
       {
-       "field": "phrases",
-       "file": "percussion.toml",
-       "value": "18 entrées"
+       "field": "accompaniment.chords.patterns",
+       "file": "profile.toml",
+       "value": "1 entrées"
       },
       {
-       "field": "voices",
-       "file": "percussion.toml",
-       "value": "12 entrées (kick, hat, pedal, ride, sidestick, snare…)"
+       "field": "accompaniment.chords.phrases",
+       "file": "profile.toml",
+       "value": "9 entrées"
       },
       {
-       "field": "percussion_intensity",
-       "file": "dynamics.toml",
-       "value": "[[0.0, -1.0], [0.5, 0.0], [1.0, 1.0]]"
-      },
-      {
-       "field": "density_percussion",
-       "file": "dynamics.toml",
-       "value": "[[0.0, -1.0], [0.5, 0.0], [1.0, 1.0]]"
-      },
-      {
-       "field": "variants[group=kit]",
-       "file": "session.toml",
-       "value": "4 entrées (standard, salle, jazz, balais)"
+       "field": "accompaniment.chords.default_pattern",
+       "file": "profile.toml",
+       "value": "0"
       }
      ],
-     "target": 10.05,
+     "target": 0.0549,
      "targets_by_source": {
-      "gmd": 10.05
+      "groove2groove": 0.0549
      },
-     "unit": "coups"
+     "unit": "part"
+    },
+    {
+     "bins": [
+      {
+       "generated": 0.0,
+       "index": "pas 9",
+       "target": 1.84
+      },
+      {
+       "generated": 0.0,
+       "index": "pas 1",
+       "target": 1.833
+      },
+      {
+       "generated": 0.0,
+       "index": "pas 5",
+       "target": 1.827
+      }
+     ],
+     "distance": 0.945,
+     "family": "rythme",
+     "gap_vs_nearest": 4.313,
+     "grid": "4/4 droit (16 pas)",
+     "label": "probabilité d'attaque par pas",
+     "layer": "comp",
+     "mean_gap": 4.313,
+     "metric": "comp.step_probability",
+     "nearest_source": "groove2groove",
+     "profile_fields": [
+      {
+       "field": "accompaniment.chords.comping",
+       "file": "profile.toml",
+       "value": "9 entrées"
+      },
+      {
+       "field": "accompaniment.chords.patterns",
+       "file": "profile.toml",
+       "value": "1 entrées"
+      },
+      {
+       "field": "accompaniment.chords.phrases",
+       "file": "profile.toml",
+       "value": "9 entrées"
+      },
+      {
+       "field": "accompaniment.chords.default_pattern",
+       "file": "profile.toml",
+       "value": "0"
+      }
+     ],
+     "unit": ""
     },
     {
      "family": "densité",
-     "gap_vs_nearest": 2.073,
+     "gap_vs_nearest": 3.742,
      "generated": 1.67,
      "label": "coups par mesure : hat_pedal",
      "layer": "drums",
-     "mean_gap": 2.073,
+     "mean_gap": 4.011,
      "metric": "drums.hits_hat_pedal",
-     "nearest_source": "gmd",
+     "nearest_source": "groove2groove",
      "profile_fields": [
       {
        "field": "patterns",
@@ -5416,9 +8879,10 @@
        "value": "4 entrées (standard, salle, jazz, balais)"
       }
      ],
-     "target": 3.58,
+     "target": 0.0,
      "targets_by_source": {
-      "gmd": 3.58
+      "gmd": 3.58,
+      "groove2groove": 0.0
      },
      "unit": "coups"
     }
@@ -5433,9 +8897,10 @@
    "tuning_version": 35,
    "working_tree_dirty": false
   },
+  "note": null,
   "ref_versions": {
    "afrocuban": {
-    "version": "S1-020-1"
+    "version": "L2-021-1"
    },
    "afrocuban_bolero": {
     "version": "L1-021-1"
@@ -5468,43 +8933,43 @@
     "version": "L1-021-1"
    },
    "baiao": {
-    "version": "S1-020-1"
+    "version": "L2-021-1"
    },
    "ballad": {
-    "version": "S1-020-1"
+    "version": "L2-021-1"
    },
    "blues_shuffle": {
-    "version": "S1-020-1"
+    "version": "L2-021-1"
    },
    "bossa": {
-    "version": "S1-020-1"
+    "version": "L2-021-1"
    },
    "funk": {
-    "version": "S1-020-1"
+    "version": "L2-021-1"
    },
    "jazz_waltz": {
-    "version": "S1-020-1"
+    "version": "L2-021-1"
    },
    "pop": {
-    "version": "S1-020-1"
+    "version": "L2-021-1"
    },
    "reggae": {
-    "version": "S1-020-1"
+    "version": "L2-021-1"
    },
    "rock": {
-    "version": "S1-020-1"
+    "version": "L2-021-1"
    },
    "samba": {
-    "version": "S1-020-1"
+    "version": "L2-021-1"
    },
    "soul": {
-    "version": "S1-020-1"
+    "version": "L2-021-1"
    },
    "swing": {
-    "version": "S1-020-1"
+    "version": "L2-021-1"
    }
   },
-  "refs": "target/refs-pas-quantifie",
+  "refs": "references/styles",
   "scale_note": "échelles tirées des références de profil de la banque (voir `scales`)",
   "seeds": 16
  },
@@ -5513,278 +8978,282 @@
   "gmd": {
    "license": "CC-BY-4.0",
    "proxy": null
+  },
+  "groove2groove": {
+   "license": "CC-BY-NC-4.0 (statistiques seules)",
+   "proxy": null
   }
  },
  "scales": {
   "bass.approach": {
    "basis": "distance médiane entre styles",
-   "n_styles": 12,
-   "scale": 0.1354
+   "n_styles": 13,
+   "scale": 0.1644
   },
   "bass.arrival": {
    "basis": "distance médiane entre styles",
-   "n_styles": 12,
-   "scale": 0.2167
+   "n_styles": 13,
+   "scale": 0.2369
   },
   "bass.degrees_beat": {
    "basis": "distance médiane entre styles",
-   "n_styles": 12,
-   "scale": 0.2489
+   "n_styles": 13,
+   "scale": 0.2303
   },
   "bass.degrees_downbeat": {
    "basis": "distance médiane entre styles",
-   "n_styles": 12,
-   "scale": 0.1654
+   "n_styles": 13,
+   "scale": 0.2022
   },
   "bass.degrees_offbeat": {
    "basis": "distance médiane entre styles",
-   "n_styles": 12,
-   "scale": 0.2208
+   "n_styles": 13,
+   "scale": 0.1891
   },
   "bass.duration_p50": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 12,
-   "scale": 0.3425
+   "n_styles": 13,
+   "scale": 0.2207
   },
   "bass.interval_to_root": {
    "basis": "distance médiane entre styles",
-   "n_styles": 12,
-   "scale": 0.1798
+   "n_styles": 13,
+   "scale": 0.1877
   },
   "bass.legato_p50": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 12,
-   "scale": 0.0897
+   "n_styles": 13,
+   "scale": 0.105
   },
   "bass.melodic_intervals": {
    "basis": "distance médiane entre styles",
-   "n_styles": 12,
-   "scale": 0.3476
+   "n_styles": 13,
+   "scale": 0.318
   },
   "bass.notes_per_bar": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 12,
-   "scale": 1.692
+   "n_styles": 13,
+   "scale": 1.2254
   },
   "bass.pattern_coverage": {
    "basis": "fixe",
-   "n_styles": 12,
+   "n_styles": 13,
    "scale": 0.25
   },
   "bass.register_p50": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 12,
-   "scale": 3.8708
+   "n_styles": 13,
+   "scale": 3.7808
   },
   "bass.register_spread": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 12,
-   "scale": 9.5938
+   "n_styles": 13,
+   "scale": 4.6787
   },
   "bass.repetition_contour": {
    "basis": "distance médiane entre styles",
-   "n_styles": 12,
-   "scale": 0.1799
+   "n_styles": 13,
+   "scale": 0.1911
   },
   "bass.repetition_rhythm": {
    "basis": "distance médiane entre styles",
-   "n_styles": 12,
-   "scale": 0.159
+   "n_styles": 13,
+   "scale": 0.2126
   },
   "bass.staccato_share": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 12,
-   "scale": 0.0782
+   "n_styles": 13,
+   "scale": 0.0582
   },
   "bass.step_probability": {
    "basis": "distance médiane entre styles",
-   "n_styles": 12,
-   "scale": 0.1502
+   "n_styles": 13,
+   "scale": 0.1415
   },
   "bass.velocity_mean": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 12,
-   "scale": 9.6455
+   "n_styles": 13,
+   "scale": 9.7938
   },
   "bass.velocity_sd": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 12,
-   "scale": 5.3301
+   "n_styles": 13,
+   "scale": 4.1913
   },
   "comp.anticipation_share": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 12,
-   "scale": 0.0122
+   "n_styles": 13,
+   "scale": 0.0213
   },
   "comp.attacks_per_bar": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 12,
-   "scale": 2.7023
+   "n_styles": 13,
+   "scale": 3.5074
   },
   "comp.duration_over_gap": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 12,
-   "scale": 0.2327
+   "n_styles": 13,
+   "scale": 0.1488
   },
   "comp.duration_p50": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 12,
-   "scale": 0.2315
+   "n_styles": 13,
+   "scale": 0.1377
   },
   "comp.ghost_share": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 12,
-   "scale": 0.0183
+   "n_styles": 13,
+   "scale": 0.0172
   },
   "comp.interval_to_root": {
    "basis": "distance médiane entre styles",
-   "n_styles": 12,
-   "scale": 0.3422
+   "n_styles": 13,
+   "scale": 0.4097
   },
   "comp.notes_per_attack": {
    "basis": "distance médiane entre styles",
-   "n_styles": 12,
-   "scale": 0.2308
+   "n_styles": 13,
+   "scale": 0.2376
   },
   "comp.offbeat_share": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 12,
-   "scale": 0.095
+   "n_styles": 13,
+   "scale": 0.0964
   },
   "comp.pattern_coverage": {
    "basis": "fixe",
-   "n_styles": 12,
+   "n_styles": 13,
    "scale": 0.25
   },
   "comp.register_high": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 12,
-   "scale": 6.7
+   "n_styles": 13,
+   "scale": 6.6346
   },
   "comp.register_low": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 12,
-   "scale": 5.5417
+   "n_styles": 13,
+   "scale": 5.5577
   },
   "comp.register_mean": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 12,
-   "scale": 6.0778
+   "n_styles": 13,
+   "scale": 6.0266
   },
   "comp.repetition_pitch": {
    "basis": "distance médiane entre styles",
-   "n_styles": 12,
-   "scale": 0.0841
+   "n_styles": 13,
+   "scale": 0.0913
   },
   "comp.repetition_rhythm": {
    "basis": "distance médiane entre styles",
-   "n_styles": 12,
-   "scale": 0.3066
+   "n_styles": 13,
+   "scale": 0.2115
   },
   "comp.root": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 12,
-   "scale": 0.1293
+   "n_styles": 13,
+   "scale": 0.0858
   },
   "comp.seventh": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 12,
-   "scale": 0.0645
+   "n_styles": 13,
+   "scale": 0.0977
   },
   "comp.span": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 12,
-   "scale": 4.1054
+   "n_styles": 13,
+   "scale": 4.0114
   },
   "comp.staccato_share": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 12,
-   "scale": 0.1768
+   "n_styles": 13,
+   "scale": 0.0972
   },
   "comp.stack_coverage": {
    "basis": "fixe",
-   "n_styles": 12,
+   "n_styles": 13,
    "scale": 0.25
   },
   "comp.step_probability": {
    "basis": "distance médiane entre styles",
-   "n_styles": 12,
-   "scale": 0.1972
+   "n_styles": 13,
+   "scale": 0.2191
   },
   "comp.tension": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 12,
-   "scale": 0.0935
+   "n_styles": 13,
+   "scale": 0.0504
   },
   "comp.third": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 12,
-   "scale": 0.0924
+   "n_styles": 13,
+   "scale": 0.0748
   },
   "comp.third_and_seventh": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 12,
-   "scale": 0.0551
+   "n_styles": 13,
+   "scale": 0.0724
   },
   "comp.velocity_mean": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 12,
-   "scale": 8.2683
+   "n_styles": 13,
+   "scale": 8.2368
   },
   "comp.velocity_sd": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 12,
-   "scale": 2.3876
+   "n_styles": 13,
+   "scale": 2.6183
   },
   "drums.hits_crash": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
    "n_styles": 13,
-   "scale": 0.1551
+   "scale": 0.1337
   },
   "drums.hits_hat_closed": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
    "n_styles": 13,
-   "scale": 1.9279
+   "scale": 1.961
   },
   "drums.hits_hat_open": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
    "n_styles": 13,
-   "scale": 0.335
+   "scale": 0.2628
   },
   "drums.hits_hat_pedal": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
    "n_styles": 13,
-   "scale": 0.9215
+   "scale": 0.4463
   },
   "drums.hits_kick": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
    "n_styles": 13,
-   "scale": 1.4947
+   "scale": 0.7217
   },
   "drums.hits_ride": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
    "n_styles": 13,
-   "scale": 1.1573
+   "scale": 0.8987
   },
   "drums.hits_ride_bell": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
    "n_styles": 13,
-   "scale": 0.2484
+   "scale": 0.1226
   },
   "drums.hits_sidestick": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
    "n_styles": 13,
-   "scale": 0.5897
+   "scale": 0.4397
   },
   "drums.hits_snare": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
    "n_styles": 13,
-   "scale": 2.6339
+   "scale": 1.3172
   },
   "drums.hits_tom": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
    "n_styles": 13,
-   "scale": 0.3651
+   "scale": 0.4276
   },
   "drums.kick_coverage": {
    "basis": "fixe",
@@ -5799,7 +9268,7 @@
   "drums.repetition": {
    "basis": "distance médiane entre styles",
    "n_styles": 13,
-   "scale": 0.114
+   "scale": 0.1779
   },
   "drums.snare_coverage": {
    "basis": "fixe",
@@ -5809,152 +9278,152 @@
   "drums.steps_hat_closed": {
    "basis": "distance médiane entre styles",
    "n_styles": 13,
-   "scale": 0.1854
+   "scale": 0.1832
   },
   "drums.steps_hat_open": {
    "basis": "distance médiane entre styles",
    "n_styles": 13,
-   "scale": 0.027
+   "scale": 0.0298
   },
   "drums.steps_hat_pedal": {
    "basis": "distance médiane entre styles",
    "n_styles": 13,
-   "scale": 0.1338
+   "scale": 0.078
   },
   "drums.steps_kick": {
    "basis": "distance médiane entre styles",
    "n_styles": 13,
-   "scale": 0.185
+   "scale": 0.1061
   },
   "drums.steps_ride": {
    "basis": "distance médiane entre styles",
    "n_styles": 13,
-   "scale": 0.092
+   "scale": 0.0572
   },
   "drums.steps_snare": {
    "basis": "distance médiane entre styles",
    "n_styles": 13,
-   "scale": 0.2194
+   "scale": 0.1356
   },
   "drums.timekeeper": {
    "basis": "distance médiane entre styles",
    "n_styles": 13,
-   "scale": 0.3786
+   "scale": 0.3824
   },
   "drums.timekeeper_figure": {
    "basis": "distance médiane entre styles",
    "n_styles": 13,
-   "scale": 0.3886
+   "scale": 0.3515
   },
   "drums.velocity_crash": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
    "n_styles": 12,
-   "scale": 8.9367
+   "scale": 10.2853
   },
   "drums.velocity_hat_closed": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
    "n_styles": 13,
-   "scale": 10.3863
+   "scale": 7.3731
   },
   "drums.velocity_hat_open": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 11,
-   "scale": 11.0275
+   "n_styles": 12,
+   "scale": 7.6418
   },
   "drums.velocity_hat_pedal": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
    "n_styles": 13,
-   "scale": 11.0046
+   "scale": 8.5951
   },
   "drums.velocity_kick": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
    "n_styles": 13,
-   "scale": 21.1281
+   "scale": 14.8372
   },
   "drums.velocity_ride": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
    "n_styles": 13,
-   "scale": 7.4296
+   "scale": 7.2777
   },
   "drums.velocity_snare": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
    "n_styles": 13,
-   "scale": 18.506
+   "scale": 11.4847
   },
   "drums.velocity_tom": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 12,
-   "scale": 10.2166
+   "n_styles": 13,
+   "scale": 9.4493
   },
   "timing.bass_kick_p50": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 3,
-   "scale": null
+   "n_styles": 12,
+   "scale": 2.3406
   },
   "timing.bass_kick_sd": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 3,
-   "scale": 5.1336
+   "n_styles": 12,
+   "scale": 10.5683
   },
   "timing.bass_median": {
-   "basis": "",
-   "n_styles": 0,
-   "scale": null
+   "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+   "n_styles": 3,
+   "scale": 4.714
   },
   "timing.bass_sd": {
-   "basis": "",
-   "n_styles": 0,
-   "scale": null
+   "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
+   "n_styles": 3,
+   "scale": 19.1157
   },
   "timing.comp_median": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 5,
-   "scale": 5.2036
+   "n_styles": 11,
+   "scale": 3.6987
   },
   "timing.comp_sd": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 5,
-   "scale": 5.8527
+   "n_styles": 11,
+   "scale": 12.2346
   },
   "timing.comp_snare_p50": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 3,
-   "scale": 3.7282
+   "n_styles": 13,
+   "scale": 3.1298
   },
   "timing.comp_snare_sd": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 3,
-   "scale": 4.1153
+   "n_styles": 13,
+   "scale": 9.1627
   },
   "timing.drums_median": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 10,
-   "scale": 5.2261
+   "n_styles": 12,
+   "scale": 7.7948
   },
   "timing.drums_sd": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 10,
-   "scale": 4.5352
+   "n_styles": 12,
+   "scale": 11.2163
   },
   "timing.role_hat_closed": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 10,
-   "scale": 6.8578
+   "n_styles": 11,
+   "scale": 6.5577
   },
   "timing.role_kick": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 10,
-   "scale": 4.02
+   "n_styles": 12,
+   "scale": 12.9157
   },
   "timing.role_snare": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
-   "n_styles": 10,
-   "scale": 6.4181
+   "n_styles": 12,
+   "scale": 10.0054
   },
   "timing.swing": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
    "n_styles": 13,
-   "scale": 0.0649
+   "scale": 0.068
   },
   "timing.tempo_in_range": {
    "basis": "fixe",
@@ -5964,12 +9433,12 @@
   "timing.tempo_p50": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
    "n_styles": 13,
-   "scale": 26.7783
+   "scale": 22.8212
   },
   "timing.ternary_share": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
    "n_styles": 13,
-   "scale": 0.3284
+   "scale": 0.3488
   }
  },
  "style": "baiao",

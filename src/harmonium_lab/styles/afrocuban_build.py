@@ -35,6 +35,7 @@ from .afrocuban import (
 from .core import Piece, attacks, detect_feel
 from .harmony import infer_chords
 from .measure import RELIABILITY_RULE, drum_role, pcts, share
+from .bank import labels as bank_labels
 from .sources import iemp, latin_pool, lmd, tempo_only
 
 VERSION = "L1-021-1"
@@ -193,13 +194,8 @@ def ensure_all(fetch_missing: bool) -> None:
     s1.ensure("lmd", offline)
     s1.ensure("msd-genres", offline)
     s1.ensure("gmd", offline)
-    for name, url, _, _, sha in s1.LMD_EXTRAS:
-        source = "lmd" if name == "match_scores.json" else "msd-genres"
-        dest = raw(source) / name
-        if offline:
-            open_verified(dest, sha)
-        else:
-            fetch(url, dest, sha, fetcher=Fetcher())
+    s1.ensure_extras("lmd", offline)
+    s1.ensure_extras("msd-genres", offline)
     for source in NEW_SOURCES:
         ensure_single(source, offline)
     g2g = raw("groove2groove") / G2G_ARCHIVE
@@ -420,9 +416,19 @@ def bucket_entry(bucket: Bucket, source: str, proxy: str | None) -> dict[str, An
     return entry
 
 
+def load_best(path: Path) -> dict[str, tuple[str, float]]:
+    """Meilleur MIDI apparié par `TR…` (score ≥ `lmd.MIN_MATCH_SCORE`) : le classement afro-cubain (L1) n'en prend qu'un."""
+    best = {}
+    for tid, cands in json.loads(path.read_text()).items():
+        md5, score = max(cands.items(), key=lambda kv: kv[1])
+        if score >= lmd.MIN_MATCH_SCORE:
+            best[tid] = (md5, score)
+    return best
+
+
 def lmd_labels() -> tuple[dict, dict, dict]:
-    best = lmd.load_best(raw("lmd") / "match_scores.json")
-    tags = lmd.load_lastfm(raw("msd-genres") / "lastfm_tags.db", set(best))
+    best = load_best(raw("lmd") / "match_scores.json")
+    tags = bank_labels.load_lastfm(raw("msd-genres") / "lastfm_tags.db", set(best))
     titles = latin_pool.title_meta(raw("msd-metadata") / "track_metadata.db", set(best))
     return best, tags, titles
 

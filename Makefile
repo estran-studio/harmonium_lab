@@ -437,9 +437,12 @@ STYLES_DIST_OUT ?= references/styles-distance
 STYLES_DIST_SEEDS ?= 16
 STYLES_DIST_BARS ?= 48
 STYLES_DIST_JOBS ?= 3
+# STYLES_DIST_NOTE : fichier Markdown ajouté en tête du README (variante de références)
+STYLES_DIST_NOTE ?=
 
 styles-distance: setup ## Distance généré ↔ banque S1 : [STYLES_REFS=references/styles] [ENGINE_BIN=harmonium-cli] [STYLES_DIST_OUT=references/styles-distance]
 	$(PYTHON) -m harmonium_lab.styles.engine_report --refs "$(STYLES_REFS)" --engine-dir "$(ENGINE_DIR)" \
 		$(if $(ENGINE_BIN),--engine-bin "$(ENGINE_BIN)",) --seeds $(STYLES_DIST_SEEDS) --bars $(STYLES_DIST_BARS) \
 		--jobs $(STYLES_DIST_JOBS) --work-dir target/styles_distance --out "$(STYLES_DIST_OUT)" \
+		$(if $(STYLES_DIST_NOTE),--note-file "$(STYLES_DIST_NOTE)",) \
 		$(foreach s,$(STYLES_DIST_ONLY),--only $(s))

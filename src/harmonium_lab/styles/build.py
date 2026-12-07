@@ -483,6 +483,8 @@ def measure_all(args: argparse.Namespace) -> dict[str, Any]:
     counts: dict[str, dict[str, Any]] = defaultdict(lambda: defaultdict(int))
     songs: dict[tuple[str, str], set[str]] = defaultdict(set)
     confs: dict[tuple[str, str], list[float]] = defaultdict(list)
+    min_conf: float | None = getattr(args, "min_confidence", None)
+    out_dir: Path = getattr(args, "out", None) or ROOT / "references" / "styles"
     journals: dict[str, list[dict]] = {}
     scans: dict[str, dict[str, int]] = {}
 
@@ -509,6 +511,8 @@ def measure_all(args: argparse.Namespace) -> dict[str, Any]:
                     else [n.on for n in p.bass]
                 )
                 p.feel = detect_feel(onsets)[0]
+            if min_conf is not None and float(p.notes.get("confidence", 1.0)) < min_conf:
+                continue   # étiquette de faible confiance (variante restreinte) ; sans note : étiquette native de la source
             for st in p.styles:
                 proxy = st in PROXIES
                 style = PROXIES.get(st, st)
@@ -622,7 +626,7 @@ def measure_all(args: argparse.Namespace) -> dict[str, Any]:
             journals[source] = journal
             scans[source] = scan
         print(f"S1: {source}: {dict(counts[source])}", flush=True)
-    if not args.only:
+    if not args.only and min_conf is None:
         if "gmd" in names:
             ensure("egmd", args.offline)
             counts["egmd"]["unique_sequences"] = 1059
@@ -708,7 +712,7 @@ def measure_all(args: argparse.Namespace) -> dict[str, Any]:
             )
         output[style] = data
         if sources or style in STYLE_PROFILE:
-            write_json(ROOT / "references" / "styles" / f"{style}.json", data)
+            write_json(out_dir / f"{style}.json", data)
     return output
 
 
@@ -757,7 +761,22 @@ def main() -> None:
         default=None,
         help="développement seulement : ne pas versionner les résultats",
     )
+    parser.add_argument(
+        "--min-confidence",
+        type=float,
+        default=None,
+        help="variante restreinte (021/L3) : ne garde que les pièces dont la confiance de classement atteint ce seuil "
+        "(les sources à étiquette native n'ont pas de confiance et restent) ; ni manifestes ni journaux, sortie dans --out",
+    )
+    parser.add_argument(
+        "--out",
+        type=Path,
+        default=None,
+        help="dossier des JSON par style (défaut : references/styles) ; obligatoire avec --min-confidence",
+    )
     args = parser.parse_args()
+    if args.min_confidence is not None and args.out is None:
+        parser.error("--min-confidence exige --out (ne pas écraser references/styles)")
     if args.limit is not None and args.all:
         parser.error("--limit est incompatible avec --all : résultats incomplets")
     measure_all(args)
