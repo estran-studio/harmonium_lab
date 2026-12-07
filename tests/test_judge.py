@@ -181,14 +181,14 @@ def test_calibration_ratio_is_engine_mean_over_reference_median():
 
 
 def test_verdict_thresholds():
-    def v(ratio, ref_median=0.2, auc=0.9, n=10):
-        return score.verdict({"ratio": ratio, "ref_median": ref_median, "ref_auc_vs_other_styles": auc}, n).label
+    def v(ratio, rank=5, auc=0.9, n=10):
+        return score.verdict({"ratio": ratio, "ref_rank_median": rank, "ref_auc_vs_other_styles": auc}, n).label
 
     assert v(0.9) == "passe" and v(score.PASS_RATIO) == "passe"
     assert v(0.5) == "limite" and v(score.LIMIT_RATIO) == "limite"
     assert v(0.01) == "échoue"
     # références non reconnues, peu de références, cible qui ne sépare rien : on ne juge pas le moteur sur ce qui n'est pas mesurable
-    assert v(0.01, ref_median=0.01) == "non concluant"
+    assert v(0.01, rank=120) == "non concluant"
     assert v(0.9, auc=0.5) == "non concluant"
     assert v(0.9, n=3) == "non concluant"
 
@@ -239,3 +239,36 @@ def test_fad_study_same_distribution_is_near_the_floor_and_shifted_is_far():
     assert 0.5 < same["ratio_to_floor"] < 2.0
     assert far["ratio_to_floor"] > 3 * same["ratio_to_floor"]
     assert score.fad_study(clips(rng, 0.0, n=1), ref[:2])["skipped"]
+
+
+# ── Analyse : couche en cause ─────────────────────────────────────────────────────────────────────
+
+def layer_entry(delta_logit, ref_logit, suspect=False):
+    return {"engine_delta_logit": {"mean": delta_logit}, "ref_delta_logit_median": ref_logit, "suspect": suspect}
+
+
+def test_cause_prefers_a_suspect_layer_then_the_least_contributing_one():
+    from harmonium_lab.judge.analysis import cause
+
+    layers = {"bass": layer_entry(0.8, -0.2, suspect=True), "latin": layer_entry(-0.1, -3.0)}
+    assert cause({"layers": layers}, "échoue") == {"layer": "bass", "kind": "suspecte", "delta_logit": 0.8}
+    layers = {"bass": layer_entry(-1.0, -1.2), "latin": layer_entry(-0.1, -3.0)}  # les références perdent 3 logits sans les percussions, le moteur 0,1
+    got = cause({"layers": layers}, "limite")
+    assert got["layer"] == "latin" and got["kind"] == "sous-contributrice" and got["gap_logit"] == pytest.approx(2.9)
+    assert cause({"layers": {"bass": layer_entry(-1.0, -1.1)}}, "limite")["kind"] == "indéterminée"
+
+
+def test_cause_is_empty_when_the_verdict_does_not_blame_the_engine():
+    from harmonium_lab.judge.analysis import cause
+
+    layers = {"latin": layer_entry(-0.1, -3.0)}
+    assert cause({"layers": layers}, "passe")["layer"] is None
+    assert cause({"layers": layers}, "non concluant")["layer"] is None
+
+
+def test_family_groups_afrocuban_substyles_and_brazilian_profiles():
+    from harmonium_lab.judge.analysis import family_of
+
+    assert family_of(BY_KEY["gmd_afrocuban:son"]) == family_of(BY_KEY["gmd_afrocuban:songo"]) == "afro"
+    assert family_of(BY_KEY["gmd_latin_brazilian_bossa"]) == family_of(BY_KEY["gmd_latin_brazilian_samba"]) == "brazil"
+    assert family_of(BY_KEY["gmd_reggae"]) == "gmd_reggae"

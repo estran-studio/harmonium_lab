@@ -35,7 +35,8 @@ def l3_gaps(profile: str, layer: str, k: int = 3) -> list[dict]:
     for g in gaps:
         if g.get("layer") != L3_LAYER[layer]:
             continue
-        out.append({"label": g["label"], "metric": g["metric"], "gap": g["mean_gap"], "generated": g["generated"],
+        out.append({"label": g["label"], "metric": g["metric"], "gap": g["mean_gap"], "generated": g.get("generated") if isinstance(g.get("generated"), (int, float)) else None,
+                    "target": g.get("target") if isinstance(g.get("target"), (int, float)) else None,
                     "nearest_source": g.get("nearest_source"),
                     "fields": [f"{f['file']} → {f['field']}" for f in g.get("profile_fields", [])[:4]]})
         if len(out) == k:
@@ -58,10 +59,29 @@ def analyse(work: Path, manifest: dict, all_manifests: dict[str, dict], labels: 
             continue
         neg.extend(load_clip(work, r["key"]).probs() for r in m["refs"])
     neg_p = score.p_of(np.stack(neg), tgt) if neg else np.zeros(0)
+    # niveau « famille » (cibles + proches) contre les références d'autres familles (afro-cubain / brésilien / reggae)
+    far = []
+    for k, m in all_manifests.items():
+        if family_of(BY_KEY[k]) != family_of(t):
+            far.extend(load_clip(work, r["key"]).probs() for r in m["refs"])
+    far_c = score.p_of(np.stack(far), close) if far else np.zeros(0)
 
     e_p, r_p = score.p_of(pe, tgt), score.p_of(pr, tgt)
     cal = score.calibrate(e_p, r_p, neg_p) if len(r_p) else {}
+    if cal:
+        cal["ref_rank_median"] = float(np.median(score.ranks(pr, tgt)))
     ver = score.verdict(cal, len(r_p)) if cal else score.Verdict("non concluant", "aucune référence")
+    e_c, r_c = score.p_of(pe, close), score.p_of(pr, close)
+    family = {
+        "labels": list(t.target + t.close), "engine_mean": float(e_c.mean()),
+        "ref_median": float(np.median(r_c)) if len(r_c) else None,
+        "ratio": float(e_c.mean() / np.median(r_c)) if len(r_c) and np.median(r_c) > 0 else None,
+        "ref_auc_vs_other_families": score.auc(r_c, far_c) if len(r_c) else None,
+        "engine_pct_in_other_families": float((far_c < e_c.mean()).mean()) if len(far_c) else None,
+        "n_other_families": int(len(far_c)),
+    }
+    if ver.label == "non concluant" and family["ratio"] is not None:
+        ver = score.Verdict(ver.label, ver.why + f" ; au niveau de la famille (cible + proches) : ratio {family['ratio']:.2f}, AUC contre les autres familles {family['ref_auc_vs_other_families']:.2f}")
     res: dict = {
         "key": t.key, "profile": t.profile, "sub_style": t.sub_style, "target": list(t.target), "close": list(t.close),
         "engine": {
@@ -88,12 +108,17 @@ def analyse(work: Path, manifest: dict, all_manifests: dict[str, dict], labels: 
         },
         "negatives": {"n": int(len(neg_p)), "p_target": score.summary(neg_p)},
         "calibration": cal,
+        "family": family,
         "verdict": {"label": ver.label, "why": ver.why},
     }
     res["layers"] = layer_study(work, manifest, eng, tgt, labels, t)
     res["fad"] = score.fad_study([c.emb for c in eng], [c.emb for c in refs])
     res["cause"] = cause(res, ver.label)
     return res
+
+
+def family_of(t: Target) -> str:
+    return "afro" if t.profile == "gmd_afrocuban" else "brazil" if "brazilian" in t.profile else t.profile
 
 
 def _count(xs: list[str]) -> dict[str, int]:
@@ -146,9 +171,9 @@ def cause(res: dict, verdict_label: str) -> dict:
     """Couche en cause : (1) une couche **suspecte** (la coupure augmente le logit de la cible, stablement — IC90 > 0, ≥ 75 % des
     graines — et plus que chez les références rendues pareillement) ; à défaut (2) la couche qui **contribue le moins par
     rapport aux références** (contribution = −delta de logit de coupure ; écart référence − moteur le plus grand, au moins
-    0,5 logit). Rien si le verdict est « passe »."""
+    0,5 logit). Rien si le verdict est « passe » ou « non concluant »."""
     layers = res.get("layers", {})
-    if verdict_label == "passe" or not layers:
+    if verdict_label in ("passe", "non concluant") or not layers:
         return {"layer": None, "kind": None}
     sus = [(v["engine_delta_logit"]["mean"], k) for k, v in layers.items() if v["suspect"]]
     if sus:

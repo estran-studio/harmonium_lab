@@ -15,9 +15,8 @@ from __future__ import annotations
 import hashlib
 import json
 import time
-import urllib.error
+import subprocess
 import urllib.parse
-import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -62,19 +61,16 @@ def fetch(a: Anchor, pause: float = 2.0) -> Path:
     dest = dest.with_suffix(Path(a.file).suffix)
     if dest.is_file() and dest.stat().st_size > 0:
         return dest
-    url = "https://commons.wikimedia.org/wiki/Special:FilePath/" + urllib.parse.quote(a.file)
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    url = "https://commons.wikimedia.org/wiki/Special:Redirect/file/" + urllib.parse.quote(a.file.replace(" ", "_"))
+    part = dest.with_suffix(".part")
     for attempt in range(6):
-        try:
-            with urllib.request.urlopen(req, timeout=120) as r:
-                data = r.read()
+        proc = subprocess.run(["curl", "-sSL", "--fail", "-A", USER_AGENT, "-o", str(part), url], capture_output=True, text=True)
+        if proc.returncode == 0:
             break
-        except urllib.error.HTTPError as e:
-            if e.code != 429 or attempt == 5:
-                raise
-            time.sleep(30 * (attempt + 1))  # Commons : 429 = trop de requêtes, on attend
-    dest.with_suffix(".part").write_bytes(data)
-    dest.with_suffix(".part").replace(dest)
+        if "429" not in proc.stderr or attempt == 5:  # Commons : 429 = trop de requêtes, on attend et on recommence
+            raise RuntimeError(f"téléchargement de {a.file} : {proc.stderr.strip()}")
+        time.sleep(30 * (attempt + 1))
+    part.replace(dest)
     time.sleep(pause)  # un fichier toutes les 2 s au plus
     return dest
 

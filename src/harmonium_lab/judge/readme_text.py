@@ -50,7 +50,7 @@ bootstrap (graines et références rééchantillonnées). Seuils, écrits dans `
 | passe | ratio ≥ {pass} | le moteur reçoit au moins les trois quarts de ce qu'une pièce de la banque reçoit au même timbre ; marge plus étroite que la dispersion naturelle des références (rapport « une référence / médiane des autres », quartile bas indiqué par style) |
 | limite | {limit} ≤ ratio < {pass} | entre un tiers et trois quarts : audible dans la zone du style mais nettement en dessous des références |
 | échoue | ratio < {limit} | moins d'un tiers : l'écart est plus grand que l'écart entre deux références ; le modèle entend autre chose |
-| non concluant | médiane des références < {minp}, ou AUC références du style contre références des autres styles < {minauc}, ou < 4 références | la chaîne de rendu ne permet pas de juger ce style : le modèle ne reconnaît pas ses propres références. Ce n'est ni un succès ni un échec du moteur |
+| non concluant | rang médian de la cible sur les références > {minrank}/400, ou AUC références du style contre références des autres styles < {minauc}, ou < 4 références | la chaîne de rendu ne permet pas de juger ce style : le modèle ne reconnaît pas ses propres références. Ce n'est ni un succès ni un échec du moteur |
 
 Les seuils sont posés *a priori* (trois quarts, un tiers), puis contrôlés sur la dispersion des références (colonne « quartile bas
 du rapport » de chaque chapitre) ; ils ne sont pas ajustés pour obtenir un résultat. **AUC** : probabilité qu'une référence du style
@@ -70,4 +70,82 @@ profil viennent de l'index de L3 (`top_gaps` de la couche, profil entier : L3 n'
 768 dimensions n'est pas estimable : les plongements sont projetés sur les 6 premiers axes d'une ACP ajustée sur tout le style, tirages
 **par clip** ; plancher = deux moitiés de références ; le moteur est tiré à effectif égal. Rapport = FAD(moteur, références) / FAD(références,
 références) : 1 = aussi près des références que celles-ci le sont entre elles. Valeur relative, jamais absolue.
+"""
+
+TAIL = """## Critique par un modèle audio-langage (non exécutée : protocole et recommandation)
+
+**Pas exécutée.** Machine de mesure : Apple M1 Pro, 16 Go de mémoire unifiée, ≈ 38 Go de disque libre. Poids en bf16 mesurés sur Hugging Face :
+Qwen2.5-Omni-3B 12,0 Go (seul modèle audio-langage ouvert qui tient, sans marge : macOS, MAEST et le cache de clips partagent la mémoire ; le
+rendu sur MPS des tours « audio » de ce modèle n'est pas éprouvé), Qwen2.5-Omni-7B 22,4 Go, Music Flamingo 16,5 Go (supérieur à la mémoire),
+Audio Flamingo 3 33,4 Go, Qwen3-Omni-30B-A3B 70,5 Go. Aucune API payante n'a été appelée (accord du propriétaire requis).
+
+**Recommandation.** Music Flamingo (`nvidia/music-flamingo-hf`, spécialisé musique, licence non commerciale) sur une machine à ≥ 24 Go de
+mémoire ou un GPU de 24 Go ; à défaut Qwen2.5-Omni-7B (≥ 32 Go). Prévoir environ 900 générations (9 styles × 32 clips × 3 formulations,
+30 à 60 s d'audio chacune), soit quelques heures sur GPU.
+
+**Protocole** (contrôles de arXiv:2610.13247 — Modrzejewski et Radzikowski, *What Do Audio-Language Judges of Generated Music Listen For?*) :
+1. **Aveugle** : mêler à chaque lot, dans un ordre tiré au hasard, les clips du moteur, les références rendues à timbre égal et les
+   enregistrements du repère absolu ; le juge ne sait pas lesquels sont du moteur. Les références jouent le rôle de **groupe témoin** :
+   un défaut que le juge signale aussi sur les références n'est pas un défaut du moteur.
+2. **Sonde sans audio** : la même question avec le même texte, mais sans clip. Tout ce que le juge « entend » dans cette condition vient de
+   la question, pas de la musique ; ces réponses se soustraient.
+3. **Trois formulations** de la question (consigne reformulée, ordre des critères inversé, question ouverte contre liste fermée) :
+   l'article montre que la reformulation déplace autant le résultat que le changement de juge ; ne retenir qu'un constat qui survit
+   aux trois.
+4. **Lecture par probabilités de jetons** : demander une étiquette parmi un ensemble fermé (« bossa nova », « samba », « easy listening »…,
+   plus « autre ») et lire la distribution des premiers jetons, pas le texte généré.
+5. **Filtre final** : ne retenir qu'un problème (rythme, basse, percussion, timbre) **stable** sur les trois formulations, **absent** des
+   références rendues, et **absent** de la condition sans audio.
+
+Sans ce filtre la critique LLM ne devrait pas servir de verdict ; avec ce filtre elle ne remplace pas le classifieur, elle nomme ce
+que le classifieur entend de travers.
+
+## Limites
+
+- **Biais de timbre.** Tout est rendu par une SoundFont GM (GeneralUser GS). Le modèle a appris sur des prises de son ; un rendu GM « sonne
+  MIDI » (et le modèle entend souvent *Electronic*, *Easy Listening*, *Stage & Screen* à la place). Le **ratio calibré** retire la part commune
+  aux références rendues pareillement ; il ne retire pas ce que le moteur et la banque ont de **différent en nature** (voir ci-dessous).
+- **Pas de mélodie.** Le moteur n'a pas de mélodie dans ces profils de backing, et la banque n'extrait ni mélodie ni voix : ce que le
+  modèle entend est une section rythmique. Des styles que la mélodie ou le chant définissent (bolero, bossa) y perdent des indices : la
+  probabilité absolue de la cible est basse pour tout le monde, et le verdict ne vaut que relativement aux références.
+- **Modèle entraîné sur des morceaux entiers.** MAEST a vu des extraits de 30 s à 5 min de disques complets ; 32 mesures d'une boucle de
+  4 à 8 accords sont plus répétitives et plus courtes que ce qu'il a vu (le moteur répète une grille). Les fenêtres de 30 s se chevauchent
+  de moitié : leurs probabilités ne sont pas indépendantes (les écarts types par graine sont corrects, les intervalles de confiance supposent des graines indépendantes).
+- **Références.** Une majorité de pièces de référence viennent de Groove2Groove (sorties de Band-in-a-Box : un éditeur, des motifs écrits,
+  quantifiés), plus quelques MIDI d'amateurs (LMD, archives MIDI). Le ratio est donc « moteur contre un éditeur de backing », pas « contre une
+  salle de bal ». Pour baião (4 pièces, 1 source) la médiane de référence est peu fiable.
+- **Étiquettes Discogs.** Les « proches » sont un choix de métier : Discogs étiquette par disque et par éditeur, pas par motif ; un
+  songo, un son et une salsa de la même époque ne se distinguent pas par leurs étiquettes.
+- **Mesure sur la couche** : retirer une voix change aussi la densité et le spectre ; un delta mesure le rôle de la couche *pour le
+  modèle*, pas une erreur de la couche. La recommandation de champ de profil croise ce delta avec L3 (le moteur s'écarte-t-il de la banque
+  sur cette couche ?) ; elle ne les confond pas.
+- **FAD** : 6 axes d'ACP, 10 à 16 clips : une valeur relative (au plancher), pas la FAD de la littérature.
+
+## Décisions prises sans William
+
+- **MAEST plutôt qu'Essentia/EffNet** : installation sans TensorFlow ni Essentia (non disponible pour macOS arm64) ; même taxonomie.
+- **Repère absolu limité** : les jeux étiquetés présents en cache n'ont pas d'audio ; les téléchargements d'audio de Extended Ballroom
+  répondent 404. Quelques fichiers libres de Wikimedia Commons (licences listées) servent de borne haute, sans statistique.
+- **Pas de critique LLM** (mémoire de la machine) : protocole et modèle recommandé ci-dessus.
+- **Seuils** posés avant de voir les résultats (3/4 et 1/3) et un verdict « non concluant » plutôt qu'un échec quand le modèle ne reconnaît
+  pas le style sur les références elles-mêmes.
+- **Références** : seuil de confiance L2 ≥ 0,90 (0,80 si la banque est trop étroite) ; pièces de mètre non 4/4 écartées.
+- **Aucun changement du moteur ni de la banque** : mesures seulement ; les recommandations de profil sont dans `LECTURE.md`.
+
+## Rejouer sur un autre binaire moteur
+
+```bash
+brew install fluid-synth
+cd harmonium_lab && uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -e ".[dev,judge]"
+# corpus/<source>/raw : liens vers ~/orca/harmonium-cache/<source> (groove2groove, lmd, lmd-clean, midi-archives)
+cd ../harmonium && cargo build --release -p harmonium-cli          # un binaire qui connaît --force-variant (021)
+cd ../harmonium_lab
+make judge ENGINE_DIR=../harmonium ENGINE_BIN=<autre>/harmonium-cli # ≈ 40 min ; reprenable ; clips en cache dans target/judge/<commit>-<binaire>/
+make judge-report                                                   # relit le cache, réécrit references/judge/
+.venv/bin/python -m harmonium_lab.judge anchors                     # repère absolu (Commons), puis `make judge-report`
+```
+
+`JUDGE_ONLY="gmd_afrocuban:mambo gmd_reggae"` limite aux cibles données ; `make judge JUDGE_SEEDS=8` réduit les graines. Un autre binaire écrit
+dans son propre sous-dossier de `target/judge/` (commit + empreinte du binaire) : les références, rendues avec la même chaîne, sont reprises du
+cache et ne sont pas refaites. Pour comparer deux moteurs, relancer `report` avec `--engine-id <commit>-<empreinte>` et comparer les `ratio`.
 """

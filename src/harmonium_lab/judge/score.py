@@ -15,8 +15,8 @@ from scipy import linalg
 # ── Seuils du verdict (écrits ici, justifiés dans le rapport) ─────────────────────────────────────
 PASS_RATIO = 0.75  # P(cible) du moteur ≥ 75 % de la médiane des références rendues à timbre égal
 LIMIT_RATIO = 0.35  # entre 35 % et 75 % : limite ; en dessous : échoue
-MIN_REF_P = 0.03  # médiane des références < 3 % : le modèle ne reconnaît pas ses propres références (verdict « non concluant »)
-MIN_REF_AUC = 0.65  # AUC références du style vs références des autres styles : sous ce seuil, « non concluant »
+MIN_REF_RANK = 50  # rang médian de la cible sur les références > 50/400 (hors du premier huitième) : le modèle ne reconnaît pas ses propres références
+MIN_REF_AUC = 0.65  # AUC références du style vs références des autres styles : sous ce seuil, la mesure ne discrimine pas la cible
 SUSPECT_SEED_SHARE = 0.75  # couche suspecte : la coupure augmente P(cible) sur ≥ 75 % des graines (appariées)
 
 
@@ -109,8 +109,8 @@ class Verdict:
 def verdict(cal: dict, n_refs: int) -> Verdict:
     if n_refs < 4:
         return Verdict("non concluant", f"seulement {n_refs} références (< 4) : la médiane de référence n'est pas fiable")
-    if cal["ref_median"] < MIN_REF_P:
-        return Verdict("non concluant", f"les références rendues ne reçoivent que P(cible) = {cal['ref_median']:.3f} (< {MIN_REF_P}) : le modèle ne reconnaît pas ce style sous ce timbre")
+    if cal["ref_rank_median"] > MIN_REF_RANK:
+        return Verdict("non concluant", f"le rang médian de la cible sur les références rendues est {cal['ref_rank_median']:.0f}/400 (> {MIN_REF_RANK}) : le modèle ne reconnaît pas ce style sous ce timbre")
     auc_ref = cal["ref_auc_vs_other_styles"]
     if auc_ref == auc_ref and auc_ref < MIN_REF_AUC:
         return Verdict("non concluant", f"la cible ne sépare pas les références du style de celles des autres styles (AUC {auc_ref:.2f} < {MIN_REF_AUC})")

@@ -40,7 +40,7 @@ def model_manifest(work: Path) -> dict:
         "fluidsynth": fluidsynth_version(),
         "render": {"rate_hz": RENDER_RATE, "fluidsynth_gain": RENDER_GAIN, "target_rms": TARGET_RMS},
         "window_s": 30, "hop_s": 15,
-        "thresholds": {"pass_ratio": score.PASS_RATIO, "limit_ratio": score.LIMIT_RATIO, "min_ref_p": score.MIN_REF_P,
+        "thresholds": {"pass_ratio": score.PASS_RATIO, "limit_ratio": score.LIMIT_RATIO, "min_ref_rank": score.MIN_REF_RANK,
                        "min_ref_auc": score.MIN_REF_AUC, "suspect_seed_share": score.SUSPECT_SEED_SHARE},
         "engine": json.loads((work / "engine.json").read_text(encoding="utf-8")),
     }
@@ -63,7 +63,17 @@ def row(res: dict) -> str:
     ratio = f"{c['ratio']:.3f} [{c['ratio_ci90'][0]:.3f} ; {c['ratio_ci90'][1]:.3f}]" if c else "—"
     return (f"| {name} | {pct(e['p_target']['mean'])} ± {pct(e['p_target']['std'])} | {e['rank_target']['median']:.0f} | "
             f"{pct(res['references']['p_target']['median']) if res['references']['n'] else '—'} (n = {res['references']['n']}) | {ratio} | "
-            f"**{res['verdict']['label']}** | {heard_str(e['heard'])} | {layer} |")
+            f"{fam_ratio(res)} | **{res['verdict']['label']}** | {heard_str(e['heard'])} | {layer} |")
+
+
+def fam_ratio(res: dict) -> str:
+    f = res["family"]
+    return f"{f['ratio']:.2f}" if f.get("ratio") is not None else "—"
+
+
+def gap_text(g: dict) -> str:
+    vals = f"{g['generated']:.3g} contre {g['target']:.3g} ({g['nearest_source']}), " if g.get("generated") is not None and g.get("target") is not None else ""
+    return f"{g['label']} ({vals}écart {g['gap']:.1f})"
 
 
 def layer_table(res: dict) -> list[str]:
@@ -96,6 +106,10 @@ def chapter(res: dict) -> str:
         L.append(f"- **Calibration** : ratio {c['ratio']:.3f} (IC90 {c['ratio_ci90'][0]:.3f}–{c['ratio_ci90'][1]:.3f}) ; le moteur dépasse {100 * c['engine_pct_in_refs']:.0f} % des références ; "
                  f"AUC références du style contre références des autres styles {c['ref_auc_vs_other_styles']:.2f} ; le moteur dépasse {100 * c['engine_pct_in_neg']:.0f} % des références **des autres styles** "
                  f"(P(cible) médiane des négatifs {pct(c['neg_median'])}) ; dispersion naturelle : quartile bas du rapport « une référence / médiane des autres » = {c['ref_leave_one_out_p25_ratio']:.2f}.")
+    fm = res["family"]
+    if fm.get("ratio") is not None:
+        L.append(f"- **Famille** (cible + proches, P = maximum) : moteur {pct(fm['engine_mean'])}, références {pct(fm['ref_median'])} (médiane), ratio {fm['ratio']:.2f} ; "
+                 f"AUC des références contre celles des autres familles {fm['ref_auc_vs_other_families']:.2f} ; le moteur dépasse {100 * fm['engine_pct_in_other_families']:.0f} % d'entre elles (n = {fm['n_other_families']}).")
     corr = n.get("corr_with_fluidsynth_chain")
     L.append(f"- **Rendu natif du moteur** (OxiSynth, tel que le studio le joue) : P(cible) {pct(n['p_target']['mean'])}, rang médian {n['rank_target']['median']:.0f}, entendu : {heard_str(n['heard'], 3)}"
              + (f" ; corrélation par graine avec la chaîne fluidsynth {corr:.2f}." if corr is not None else "."))
@@ -110,7 +124,7 @@ def chapter(res: dict) -> str:
         L.append(f"**Couche en cause : {LAYER_LABELS[cz['layer']]}** ({cz['kind']}). Champs du profil : {lay['profile_files']}.")
         if lay["l3_gaps"]:
             L.append("Écarts de L3 sur cette couche (profil entier, sans sous-style) : " + " ; ".join(
-                f"{g['label']} ({g['generated']} contre {g['nearest_source']}, écart {g['gap']:.1f})" for g in lay["l3_gaps"]) + ".")
+                gap_text(g) for g in lay["l3_gaps"]) + ".")
             fields = sorted({x for g in lay["l3_gaps"] for x in g["fields"]})
             if fields:
                 L.append("Champs concernés : " + ", ".join(f"`{x}`" for x in fields[:6]) + ".")
@@ -134,23 +148,54 @@ def report(work_root: Path, engine_id: str | None, out: Path) -> None:
         results.append(res)
     manifest = model_manifest(work)
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1, ensure_ascii=False), encoding="utf-8")
-    (out / "README.md").write_text(readme(results, manifest), encoding="utf-8")
+    (out / "README.md").write_text(readme(results, manifest, anchors_section(work, results, labels)), encoding="utf-8")
     print(f"{len(results)} styles → {out}")
 
 
-def readme(results: list[dict], manifest: dict) -> str:
+def anchors_section(work: Path, results: list[dict], labels: list[str]) -> str:
+    """Repère absolu : enregistrements libres classés par le même modèle, comparés au moteur et aux références rendues du même style."""
+    import numpy as np
+
+    path = work / "anchors.json"
+    L = ["## Repère absolu : enregistrements libres de Commons", ""]
+    if not path.is_file():
+        return "\n".join(L + ["Non calculé (`python -m harmonium_lab.judge anchors`).", ""])
+    by_key = {r["key"]: r for r in results}
+    rows = json.loads(path.read_text(encoding="utf-8"))
+    L += ["Quelques fichiers libres (licences dans `anchors.py`), même niveau RMS, mêmes fenêtres, **sans rendu SoundFont** : ce que le modèle entend quand le style est joué pour de vrai (ou produit en studio). "
+          "Aucun jeu complet n'a pu être obtenu (Extended Ballroom : l'audio n'est plus servi à l'adresse du script, 404 ; IEMP : annotations seules). "
+          "Quelques fichiers par style ne font pas une statistique ; c'est une borne haute de ce que le modèle sait reconnaître, pas un étalon.", "",
+          "| fichier | nature | cible | P(cible) | rang | P(cible) moteur | P(cible) références rendues (médiane) | le modèle entend |", "|---|---|---|---:|---:|---:|---:|---|"]
+    from .targets import BY_KEY as TBY
+
+    for a in rows:
+        t = TBY[a["target"]]
+        probs = np.array(a["probs"])
+        tgt = [labels.index(x) for x in t.target]
+        p = float(probs[tgt].max())
+        rank = int((probs > p).sum() + 1)
+        res = by_key.get(a["target"])
+        eng = pct(res["engine"]["p_target"]["mean"]) if res else "—"
+        ref = pct(res["references"]["p_target"]["median"]) if res and res["references"]["n"] else "—"
+        top = ", ".join(f"{SHORT(labels[i])} {probs[i]:.2f}" for i in np.argsort(-probs)[:3])
+        L.append(f"| {a['file']} ({a['license']}) | {a['nature']} | {t.key} | {pct(p)} | {rank} | {eng} | {ref} | {top} |")
+    L.append("")
+    return "\n".join(L)
+
+
+def readme(results: list[dict], manifest: dict, anchors: str) -> str:
     from .readme_text import HEAD, METHOD, TAIL
 
     eng = manifest["engine"]
     L = [HEAD.format(commit=eng["commit"], tuning=eng["tuning_version"], model=manifest["model"], revision=(manifest["revision"] or "")[:10]), ""]
     L += ["## Synthèse", "",
-          "| style | P(cible) moteur | rang médian /400 | P(cible) références (médiane) | ratio calibré [IC90] | verdict | le modèle entend (P moyenne) | couche en cause |",
-          "|---|---:|---:|---:|---:|---|---|---|"]
+          "| style | P(cible) moteur | rang médian /400 | P(cible) références (médiane) | ratio calibré [IC90] | ratio famille | verdict | le modèle entend (P moyenne) | couche en cause |",
+          "|---|---:|---:|---:|---:|---:|---|---|---|"]
     L += [row(r) for r in results]
     counts = {k: sum(1 for r in results if r["verdict"]["label"] == k) for k in VERDICT_ORDER}
     L += ["", "Décompte : " + ", ".join(f"{v} {k}" for k, v in counts.items() if v) + ".", ""]
-    L += [METHOD.format(**{"pass": score.PASS_RATIO, "limit": score.LIMIT_RATIO, "minp": score.MIN_REF_P, "minauc": score.MIN_REF_AUC,
+    L += [METHOD.format(**{"pass": score.PASS_RATIO, "limit": score.LIMIT_RATIO, "minrank": score.MIN_REF_RANK, "minauc": score.MIN_REF_AUC,
                            "share": int(100 * score.SUSPECT_SEED_SHARE)}), ""]
     L += ["## Résultats par style", ""] + [chapter(r) for r in results]
-    L += [TAIL]
+    L += [anchors, TAIL]
     return "\n".join(L)
