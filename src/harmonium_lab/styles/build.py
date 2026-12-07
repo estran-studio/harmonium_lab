@@ -675,7 +675,7 @@ def measure_all(args: argparse.Namespace) -> dict[str, Any]:
             sources[name] = s
         data = {
             "style": style,
-            "profile": profile,
+            **({"profile": profile} if profile else {}),  # sans profil moteur : pas de champ (le banc de distance ne reprend que les JSON à `profile`)
             "tier": RULES["styles"][style]["tier"] if style in RULES["styles"] else "E1",
             "sources": sources,
             "version": BANK_VERSION,

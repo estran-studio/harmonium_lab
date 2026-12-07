@@ -6,12 +6,12 @@ Treize fichiers JSON : `swing`, `ballad`, `jazz_waltz`, `bossa`, `samba`, `baiao
 
 Les JSON de ce dossier ont été **régénérés** par la phase 021/L2 : sources ajoutées (Groove2Groove, PDMX,
 MidiCaps, XMIDI, Doug McKenzie), Lakh ré-étiqueté par un vote de sept signaux avec confiance par pièce, familles
-GMD hors E1, et **douze styles de plus** (hors liste E1 et candidats : `hiphop`, `disco`, `afrobeat`,
-`second_line`, `country_bluegrass`, `gospel`, `manouche`, `trad_jazz`, `afro_12_8`, `bolero`, `tango`,
-`chacarera`). Chaque source reste séparée ; chaque source classée porte un bloc `bank` (morceaux ou styles
+GMD hors E1, et **onze styles de plus** (hors liste E1 et candidats : `hiphop`, `disco`, `afrobeat`,
+`second_line`, `country_bluegrass`, `gospel`, `manouche`, `trad_jazz`, `bolero`, `tango`,
+`chacarera` ; `afro_12_8` : aucune pièce). Chaque source reste séparée ; chaque source classée porte un bloc `bank` (morceaux ou styles
 distincts, confiance). Effectifs avant/après, règle de classement, rejets, accord entre étiquettes, contrôle
 manuel et limites : [`banque.md`](banque.md). Règle en données : `src/harmonium_lab/styles/bank/rules.json`.
-Journal par pièce : `corpus/<source>/classification.jsonl` ; synthèse : `bank/summary.json`.
+Journal par pièce : `corpus/<source>/classification.jsonl` ; synthèse : `bank/summary.json`. Les onze styles ajoutés n'ont pas de champ `profile` (pas de profil moteur) : le banc `styles-distance` ne les reprend donc pas.
 
 ## Reproduire (dans le worktree du labo)
 
@@ -53,4 +53,4 @@ Provenance et licences par source : [`corpus/sources-styles.md`](../../corpus/so
 
 ### Sous-styles afro-cubains (phase 021, L1)
 
-`afrocuban_<sous_style>.json` (`son`, `cha_cha`, `bolero`, `mambo`, `songo`, `guajira`, `guaracha`, `timba`, `mozambique`, `rumba`) : même schéma que `afrocuban.json`, plus `clave`, `latin_percussion`, `tumbao`, `tempo_sources`. Règle de classement, sources, convention de tempo et valeurs : [`afrocuban-sous-styles.md`](afrocuban-sous-styles.md) ; verdicts par pièce (sans titre) : `afrocuban-l1-classification.jsonl` ; régénérer : `make afrocuban-measures`. `afrocuban.json` n'est pas modifié.
+`afrocuban_<sous_style>.json` (`son`, `cha_cha`, `bolero`, `mambo`, `songo`, `guajira`, `guaracha`, `timba`, `mozambique`, `rumba`) : même schéma que `afrocuban.json`, plus `clave`, `latin_percussion`, `tumbao`, `tempo_sources`. Règle de classement, sources, convention de tempo et valeurs : [`afrocuban-sous-styles.md`](afrocuban-sous-styles.md) ; verdicts par pièce (sans titre) : `afrocuban-l1-classification.jsonl` ; régénérer : `make afrocuban-measures`. `afrocuban.json` (global) est régénéré par L2 (sources ajoutées, voir [`banque.md`](banque.md)) ; les `afrocuban_<sous_style>.json` ne le sont pas.
