@@ -412,6 +412,16 @@ class Acc:
                     stat["reliability_note"] = (
                         "Genre prédit par un classifieur (étiquette faible corroborée par le texte MIDI), transcriptions amateurs : fiabilité au mieux juste."
                     )
+                if source == "xmidi" and stat["reliability"] == "assez":
+                    stat["reliability"] = "juste"
+                    stat["reliability_note"] = (
+                        "Genre grossier (jazz, rock, pop, country) tiré du nom de fichier, pas de style fin ; échantillon stratifié ; transcriptions amateurs : fiabilité au mieux juste."
+                    )
+                if source == "mckenzie" and stat["reliability"] == "assez":
+                    stat["reliability"] = "juste"
+                    stat["reliability_note"] = (
+                        "Un seul auteur, piano jazz séquencé (trios : basse et batterie GM) : style du site sûr, diversité d'interprètes nulle ; fiabilité au mieux juste."
+                    )
                 if source == "rwc" and stat["reliability"] == "assez":
                     stat["reliability"] = "juste"
                     stat["reliability_note"] = (
