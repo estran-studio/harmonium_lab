@@ -6,7 +6,7 @@ Entrée : l'archive Groove2Groove de `corpus/groove2groove/raw/` (cache gitignor
 (`corpus/groove2groove/raw/shards/`, mêmes règles de classement : une pièce n'est lue que si L2 l'a acceptée dans
 `country_bluegrass`). Sortie versionnée : `references/styles/country_<sous_groupe>.json`, au schéma des autres
 références (`sources.groove2groove.{bass,comp,drums,sync}`) plus `sub_style`, `feel`, `biab_styles` (identifiants des
-styles d'éditeur du groupe, ni titre ni note) et `tempo_nominal` ; et `references/styles/country-sous-groupes.json`
+styles d'éditeur du groupe, ni titre ni note) `tempo_nominal`, et, pour les groupes droits, `profile` et `engine_variants` (variante `sous_style` du profil) ; et `references/styles/country-sous-groupes.json`
 (résumé : effectifs, tempos nominaux, parts de grille droite et ternaire).
 
 Un style Band-in-a-Box porte un genre, des genres secondaires, un tempo nominal et un feel déclaré (`EvSw` : `ev8` et `ev16`
@@ -46,6 +46,10 @@ GROUPS: list[tuple[str, tuple[str, ...]]] = [
     ("classic", ("country classic",)),
     ("contemporary", ("country contemporary",)),
 ]
+
+
+#: Sous-groupe de la banque → variante `sous_style` du profil moteur (groupes à feel droit seulement : le profil est en 16 pas).
+ENGINE_VARIANT = {"bluegrass": "bluegrass", "boom_chick": "train_beat", "ballad": "ballad", "classic": "two_step", "contemporary": "contemporary"}
 
 
 def sub_group(genres: set[str]) -> str:
@@ -247,9 +251,14 @@ def main() -> None:
             "version": VERSION,
             "limits": [
                 "Band-in-a-Box : motifs d'arrangeur d'un seul éditeur, pas un jeu humain ; tempo = tempo nominal du style",
-                "pas de champ `profile` : ce fichier n'est pas une référence de profil (les sous-styles se comparent par graines imposées, 021/M1)",
+                "une seule source (groove2groove), `juste` au mieux ; les sous-groupes à feel ternaire n'ont pas de profil (D1 : autre nombre de pas)",
             ],
         }
+        if feel == "straight" and sub in ENGINE_VARIANT:
+            # Référence de sous-style : comparée à des graines rendues avec `--force-variant sous_style=<nom>` (moteur 021/M1 ou plus
+            # récent) ; sans cette option le banc la signale en échec (code 3) sans arrêter les autres références.
+            data["profile"] = PROFILE
+            data["engine_variants"] = {"sous_style": ENGINE_VARIANT[sub]}
         write_json(OUT / f"country_{sub}_{feel}.json", data)
         summary[key] = {
             "styles": len(pieces_of[key]),
