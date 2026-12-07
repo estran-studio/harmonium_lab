@@ -40,17 +40,17 @@ Distance moyenne des quatre couches, grille par défaut ; du plus éloigné au p
 | 9 | `funk` | `gmd_funk` | 1,23 | 1,40 | 1,22 | 1,07 | **1,23** | 1,24 | 0 % | comping : tierce et septième ensemble |
 | 10 | `blues_shuffle` | `gmd_blues_shuffle` | 1,31 | 1,23 | 1,45 | 0,89 | **1,22** | 1,17 | 0 % | comping : tierce et septième ensemble |
 | 11 | `pop` | `gmd_pop` | 1,10 | 1,30 | 1,14 | 0,94 | **1,12** | 1,16 | 0 % | comping : notes fantômes (< 60 % de la médiane) |
-| 12 | `rock` | `gmd_rock` | 1,18 | 0,99 | 1,16 | 0,85 | **1,04** | 1,08 | 0 % | mise en place, tempo, swing : batterie : écart à la grille, écart type |
+| 12 | `rock` | `gmd_rock` | 1,24 | 0,96 | 1,16 | 0,85 | **1,05** | 1,08 | 0 % | mise en place, tempo, swing : batterie : écart à la grille, écart type |
 | 13 | `soul` | `gmd_soul` | 1,28 | 1,15 | 1,16 | 0,54 | **1,03** | 1,02 | 0 % | comping : tierce et septième ensemble |
 
 `*` : couche sans source directe admise, mesurée contre un proxy.
 
-Distance moyenne par couche sur les styles : basse 1,20 ; comping 1,44 ; batterie 1,46 ; mise en place, tempo, swing 1,05.
+Distance moyenne par couche sur les styles : basse 1,21 ; comping 1,44 ; batterie 1,46 ; mise en place, tempo, swing 1,05.
 
 
 ## `baiao` — profil `gmd_latin_brazilian_baiao`
 
-Distance moyenne **1,53** (grille par défaut), 1,56 (grille utilisateur). Tempos générés 95–110 BPM, 0 graines sur 16 détectées ternaires. Percussion hors rôles GMD : 24 % des coups (hauteurs 80, 81, 68).
+Distance moyenne **1,53** (grille par défaut), 1,56 (grille utilisateur). Tempos générés 95–110 BPM, 0 graines sur 16 détectées ternaires. Percussion hors rôles GMD : 24 % des coups (hauteurs 80, 81, 68). Accords du moteur non analysés : 0.
 
 ### Distance par couche et par source
 
@@ -190,7 +190,7 @@ Cellules : valeur de la source ; `d x` = distance de la distribution ou du vecte
 
 ## `afrocuban` — profil `gmd_afrocuban`
 
-Distance moyenne **1,52** (grille par défaut), 1,51 (grille utilisateur). Tempos générés 105–128 BPM, 6 graines sur 16 détectées ternaires. Percussion hors rôles GMD : 51 % des coups (hauteurs 82, 75, 64, 63, 62, 56, 61, 74).
+Distance moyenne **1,52** (grille par défaut), 1,51 (grille utilisateur). Tempos générés 105–128 BPM, 6 graines sur 16 détectées ternaires. Percussion hors rôles GMD : 51 % des coups (hauteurs 82, 75, 64, 63, 62, 56, 61, 74). Accords du moteur non analysés : 0.
 
 ### Distance par couche et par source
 
@@ -334,7 +334,7 @@ Cellules : valeur de la source ; `d x` = distance de la distribution ou du vecte
 
 ## `jazz_waltz` — profil `gmd_jazz_waltz`
 
-Distance moyenne **1,43** (grille par défaut), 1,39 (grille utilisateur). Tempos générés 118–194 BPM, 13 graines sur 16 détectées ternaires. Percussion hors rôles GMD : 0 % des coups.
+Distance moyenne **1,43** (grille par défaut), 1,39 (grille utilisateur). Tempos générés 118–194 BPM, 13 graines sur 16 détectées ternaires. Percussion hors rôles GMD : 0 % des coups. Accords du moteur non analysés : 0.
 
 ### Distance par couche et par source
 
@@ -465,7 +465,7 @@ Cellules : valeur de la source ; `d x` = distance de la distribution ou du vecte
 
 ## `ballad` — profil `wjazzd_ballad`
 
-Distance moyenne **1,38** (grille par défaut), 1,37 (grille utilisateur). Tempos générés 48–77 BPM, 5 graines sur 16 détectées ternaires. Percussion hors rôles GMD : 0 % des coups.
+Distance moyenne **1,38** (grille par défaut), 1,37 (grille utilisateur). Tempos générés 48–77 BPM, 5 graines sur 16 détectées ternaires. Percussion hors rôles GMD : 0 % des coups. Accords du moteur non analysés : 0.
 
 ### Distance par couche et par source
 
@@ -598,7 +598,7 @@ Cellules : valeur de la source ; `d x` = distance de la distribution ou du vecte
 
 ## `samba` — profil `gmd_latin_brazilian_samba`
 
-Distance moyenne **1,35** (grille par défaut), 1,37 (grille utilisateur). Tempos générés 89–116 BPM, 0 graines sur 16 détectées ternaires. Percussion hors rôles GMD : 62 % des coups (hauteurs 82, 76, 67, 68, 54).
+Distance moyenne **1,35** (grille par défaut), 1,37 (grille utilisateur). Tempos générés 89–116 BPM, 0 graines sur 16 détectées ternaires. Percussion hors rôles GMD : 62 % des coups (hauteurs 82, 76, 67, 68, 54). Accords du moteur non analysés : 0.
 
 ### Distance par couche et par source
 
@@ -742,7 +742,7 @@ Cellules : valeur de la source ; `d x` = distance de la distribution ou du vecte
 
 ## `reggae` — profil `gmd_reggae`
 
-Distance moyenne **1,34** (grille par défaut), 1,35 (grille utilisateur). Tempos générés 83–121 BPM, 0 graines sur 16 détectées ternaires. Percussion hors rôles GMD : 0 % des coups.
+Distance moyenne **1,34** (grille par défaut), 1,35 (grille utilisateur). Tempos générés 83–121 BPM, 0 graines sur 16 détectées ternaires. Percussion hors rôles GMD : 0 % des coups. Accords du moteur non analysés : 0.
 
 ### Distance par couche et par source
 
@@ -886,7 +886,7 @@ Cellules : valeur de la source ; `d x` = distance de la distribution ou du vecte
 
 ## `bossa` — profil `gmd_latin_brazilian_bossa`
 
-Distance moyenne **1,31** (grille par défaut), 1,31 (grille utilisateur). Tempos générés 104–176 BPM, 0 graines sur 16 détectées ternaires. Percussion hors rôles GMD : 0 % des coups.
+Distance moyenne **1,31** (grille par défaut), 1,31 (grille utilisateur). Tempos générés 104–176 BPM, 0 graines sur 16 détectées ternaires. Percussion hors rôles GMD : 0 % des coups. Accords du moteur non analysés : 0.
 
 ### Distance par couche et par source
 
@@ -1025,7 +1025,7 @@ Cellules : valeur de la source ; `d x` = distance de la distribution ou du vecte
 
 ## `swing` — profil `wjazzd_swing`
 
-Distance moyenne **1,28** (grille par défaut), 1,18 (grille utilisateur). Tempos générés 106–259 BPM, 10 graines sur 16 détectées ternaires. Percussion hors rôles GMD : 0 % des coups.
+Distance moyenne **1,28** (grille par défaut), 1,18 (grille utilisateur). Tempos générés 106–259 BPM, 10 graines sur 16 détectées ternaires. Percussion hors rôles GMD : 0 % des coups. Accords du moteur non analysés : 0.
 
 ### Distance par couche et par source
 
@@ -1169,7 +1169,7 @@ Cellules : valeur de la source ; `d x` = distance de la distribution ou du vecte
 
 ## `funk` — profil `gmd_funk`
 
-Distance moyenne **1,23** (grille par défaut), 1,24 (grille utilisateur). Tempos générés 80–126 BPM, 0 graines sur 16 détectées ternaires. Percussion hors rôles GMD : 0 % des coups.
+Distance moyenne **1,23** (grille par défaut), 1,24 (grille utilisateur). Tempos générés 80–126 BPM, 0 graines sur 16 détectées ternaires. Percussion hors rôles GMD : 0 % des coups. Accords du moteur non analysés : 0.
 
 ### Distance par couche et par source
 
@@ -1313,7 +1313,7 @@ Cellules : valeur de la source ; `d x` = distance de la distribution ou du vecte
 
 ## `blues_shuffle` — profil `gmd_blues_shuffle`
 
-Distance moyenne **1,22** (grille par défaut), 1,17 (grille utilisateur). Tempos générés 78–133 BPM, 16 graines sur 16 détectées ternaires. Percussion hors rôles GMD : 0 % des coups.
+Distance moyenne **1,22** (grille par défaut), 1,17 (grille utilisateur). Tempos générés 78–133 BPM, 16 graines sur 16 détectées ternaires. Percussion hors rôles GMD : 0 % des coups. Accords du moteur non analysés : 0.
 
 ### Distance par couche et par source
 
@@ -1457,7 +1457,7 @@ Cellules : valeur de la source ; `d x` = distance de la distribution ou du vecte
 
 ## `pop` — profil `gmd_pop`
 
-Distance moyenne **1,12** (grille par défaut), 1,16 (grille utilisateur). Tempos générés 83–142 BPM, 0 graines sur 16 détectées ternaires. Percussion hors rôles GMD : 0 % des coups.
+Distance moyenne **1,12** (grille par défaut), 1,16 (grille utilisateur). Tempos générés 83–142 BPM, 0 graines sur 16 détectées ternaires. Percussion hors rôles GMD : 0 % des coups. Accords du moteur non analysés : 0.
 
 ### Distance par couche et par source
 
@@ -1601,14 +1601,14 @@ Cellules : valeur de la source ; `d x` = distance de la distribution ou du vecte
 
 ## `rock` — profil `gmd_rock`
 
-Distance moyenne **1,04** (grille par défaut), 1,08 (grille utilisateur). Tempos générés 90–129 BPM, 0 graines sur 16 détectées ternaires. Percussion hors rôles GMD : 0 % des coups.
+Distance moyenne **1,05** (grille par défaut), 1,08 (grille utilisateur). Tempos générés 90–129 BPM, 0 graines sur 16 détectées ternaires. Percussion hors rôles GMD : 0 % des coups. Accords du moteur non analysés : 0.
 
 ### Distance par couche et par source
 
 | couche | `gmd` | `groove2groove` | `guitarset` | `lmd` | `rwc` | couche | grille utilisateur |
 |---|---|---|---|---|---|---|---|
-| basse | — | 1,00 (19) | — | 1,43 (19) | 1,11 (19) | **1,18** | 1,26 |
-| comping | — | 0,96 (25) | 0,86 (22) | 0,99 (25) | 1,15 (25) | **0,99** | 1,16 |
+| basse | — | 1,07 (19) | — | 1,50 (19) | 1,16 (19) | **1,24** | 1,26 |
+| comping | — | 0,94 (25) | 0,84 (22) | 0,96 (25) | 1,10 (25) | **0,96** | 1,16 |
 | batterie | 0,69 (28) | 1,16 (28) | — | 1,47 (28) | 1,31 (26) | **1,16** | 1,03 |
 | mise en place, tempo, swing | 0,56 (9) | 0,94 (10) | 1,47 (6) | 0,42 (4) | 0,87 (4) | **0,85** | 0,86 |
 
@@ -1618,14 +1618,14 @@ Entre parenthèses : nombre de métriques comparées à cette source.
 
 1. **mise en place, tempo, swing — batterie : écart à la grille, écart type** (écart : 4,56 × l'écart typique entre deux styles) : généré 9,69 ms, cible 30,4 ms (gmd) ; valeur par source : gmd 30,4.
    Réglé par : `harmonium/profiles/gmd_rock/profile.toml` → `performance.tracks.PercussionHigh.voices` (8 entrées) ; `harmonium/profiles/gmd_rock/profile.toml` → `performance.tracks.PercussionLow.voices` (1 entrées).
-2. **mise en place, tempo, swing — comping − caisse claire, écart type** (écart : 3,75 × l'écart typique entre deux styles) : généré 6,18 ms, cible 17,9 ms (groove2groove) ; valeur par source : groove2groove 17,9.
-   Réglé par : `harmonium/profiles/gmd_rock/profile.toml` → `performance.tracks.Chords.offsets` (16 valeurs) ; `harmonium/profiles/gmd_rock/profile.toml` → `performance.tracks.Chords.jitter` (0.02) ; `harmonium/profiles/gmd_rock/profile.toml` → `performance.tracks.PercussionHigh.voices` (8 entrées).
-3. **basse — registre, étendue p5–p95** (écart : 3,65 × l'écart typique entre deux styles) : généré 10,0 demi-tons, cible 14,0 demi-tons (groove2groove) ; valeur par source : groove2groove 14,0, lmd 39,0, rwc 20,0.
-   Réglé par : `harmonium/profiles/gmd_rock/profile.toml` → `accompaniment.bass.low` (28) ; `harmonium/profiles/gmd_rock/profile.toml` → `accompaniment.bass.high` (39).
-4. **batterie — coups par mesure : hat_open** (écart : 3,31 × l'écart typique entre deux styles) : généré 0,00 coups, cible 0,77 coups (gmd) ; valeur par source : gmd 0,77, groove2groove 0,85, lmd 0,83, rwc 1,25.
-   Réglé par : `harmonium/profiles/gmd_rock/percussion.toml` → `patterns` (22 entrées) ; `harmonium/profiles/gmd_rock/percussion.toml` → `phrases` (42 entrées) ; `harmonium/profiles/gmd_rock/percussion.toml` → `voices` (9 entrées (kick, hat, open, pedal, ride, snare…)) ; `harmonium/profiles/gmd_rock/dynamics.toml` → `percussion_intensity` ([[0.0, -1.0], [0.5, 0.0], [1.0, 1.0]]) ; `harmonium/profiles/gmd_rock/dynamics.toml` → `density_percussion` ([[0.0, -1.0], [0.5, 0.0], [1.0, 1.0]]) ; `harmonium/profiles/gmd_rock/session.toml` → `variants[group=kit]` (3 entrées (room, standard, power)).
-5. **comping — tension diatonique présente** (écart : 2,96 × l'écart typique entre deux styles) : généré 0,32, cible 0,12 (guitarset) ; valeur par source : groove2groove 0,10, guitarset 0,12, lmd 0,09, rwc 0,09.
+2. **comping — fondamentale présente** (écart : 3,85 × l'écart typique entre deux styles) : généré 0,98, cible 0,75 (guitarset) ; valeur par source : groove2groove 0,55, guitarset 0,75, lmd 0,64, rwc 0,44.
    Réglé par : `harmonium/profiles/gmd_rock/profile.toml` → `accompaniment.chords.voicing` ('close_triad') ; `harmonium/profiles/gmd_rock/profile.toml` → `accompaniment.chords.note_count` (4) ; `harmonium/profiles/gmd_rock/profile.toml` → `accompaniment.chords.color` (table de 3 champs) ; `harmonium/profiles/gmd_rock/profile.toml` → `accompaniment.chords.spread.up_note_count` (3) ; `harmonium/profiles/gmd_rock/profile.toml` → `accompaniment.chords.spread.max_spread_ratio` (0.4).
+3. **mise en place, tempo, swing — comping − caisse claire, écart type** (écart : 3,75 × l'écart typique entre deux styles) : généré 6,18 ms, cible 17,9 ms (groove2groove) ; valeur par source : groove2groove 17,9.
+   Réglé par : `harmonium/profiles/gmd_rock/profile.toml` → `performance.tracks.Chords.offsets` (16 valeurs) ; `harmonium/profiles/gmd_rock/profile.toml` → `performance.tracks.Chords.jitter` (0.02) ; `harmonium/profiles/gmd_rock/profile.toml` → `performance.tracks.PercussionHigh.voices` (8 entrées).
+4. **basse — registre, étendue p5–p95** (écart : 3,65 × l'écart typique entre deux styles) : généré 10,0 demi-tons, cible 14,0 demi-tons (groove2groove) ; valeur par source : groove2groove 14,0, lmd 39,0, rwc 20,0.
+   Réglé par : `harmonium/profiles/gmd_rock/profile.toml` → `accompaniment.bass.low` (28) ; `harmonium/profiles/gmd_rock/profile.toml` → `accompaniment.bass.high` (39).
+5. **batterie — coups par mesure : hat_open** (écart : 3,31 × l'écart typique entre deux styles) : généré 0,00 coups, cible 0,77 coups (gmd) ; valeur par source : gmd 0,77, groove2groove 0,85, lmd 0,83, rwc 1,25.
+   Réglé par : `harmonium/profiles/gmd_rock/percussion.toml` → `patterns` (22 entrées) ; `harmonium/profiles/gmd_rock/percussion.toml` → `phrases` (42 entrées) ; `harmonium/profiles/gmd_rock/percussion.toml` → `voices` (9 entrées (kick, hat, open, pedal, ride, snare…)) ; `harmonium/profiles/gmd_rock/dynamics.toml` → `percussion_intensity` ([[0.0, -1.0], [0.5, 0.0], [1.0, 1.0]]) ; `harmonium/profiles/gmd_rock/dynamics.toml` → `density_percussion` ([[0.0, -1.0], [0.5, 0.0], [1.0, 1.0]]) ; `harmonium/profiles/gmd_rock/session.toml` → `variants[group=kit]` (3 entrées (room, standard, power)).
 
 Grille utilisateur, plus grands écarts : comping — tierce et septième ensemble (7,68) ; comping — tierce présente (6,17) ; mise en place, tempo, swing — batterie : écart à la grille, écart type (4,69) ; mise en place, tempo, swing — comping − caisse claire, écart type (3,79) ; batterie — coups par mesure : hat_open (3,31).
 
@@ -1643,11 +1643,11 @@ Cellules : valeur de la source ; `d x` = distance de la distribution ou du vecte
 | mesures couvertes par les motifs x/. de la banque | 0,92 | 0,39 | 0,45 | 0,50 | 1,59 |
 | répétition du rythme (retards 1, 2, 4, 8) | vecteur | d 0,15 | d 0,04 | d 0,08 | 0,40 |
 | répétition rythme + contour (retards 1, 2, 4, 8) | vecteur | d 0,11 | d 0,11 | d 0,07 | 0,45 |
-| degrés au premier temps | distribution | d 0,15 | d 0,27 | d 0,62 | 1,69 |
-| degrés aux autres temps | distribution | d 0,23 | d 0,34 | d 0,70 | 1,49 |
-| degrés hors temps | distribution | d 0,27 | d 0,38 | d 0,55 | 1,92 |
-| intervalle à la fondamentale | distribution | d 0,17 | d 0,25 | d 0,49 | 1,42 |
-| approche de l'accord suivant | distribution | d 0,29 | d 0,25 | d 0,39 | 1,58 |
+| degrés au premier temps | distribution | d 0,32 | d 0,40 | d 0,72 | 2,33 |
+| degrés aux autres temps | distribution | d 0,40 | d 0,50 | d 0,82 | 2,02 |
+| degrés hors temps | distribution | d 0,42 | d 0,50 | d 0,65 | 2,53 |
+| intervalle à la fondamentale | distribution | d 0,39 | d 0,48 | d 0,70 | 2,47 |
+| approche de l'accord suivant | distribution | d 0,27 | d 0,24 | d 0,37 | 1,51 |
 | arrivée sur un changement d'accord | distribution | d 0,37 | d 0,46 | d 0,72 | 1,94 |
 | intervalles mélodiques | distribution | d 0,32 | d 0,40 | d 0,19 | 0,93 |
 | registre, médiane (MIDI) | 33,0 | 36,0 | 38,0 | 36,0 | 0,97 |
@@ -1672,12 +1672,12 @@ Cellules : valeur de la source ; `d x` = distance de la distribution ou du vecte
 | notes par attaque | distribution | d 0,59 | d 0,65 | d 0,64 | d 0,79 | 2,71 |
 | étendue d'un voicing, médiane (demi-tons) | 12,0 | 7,00 | 7,00 | 8,00 | 7,00 | 1,65 |
 | attaques multi-notes dans les empilements les plus vus de la banque | 0,51 | 0,43 | 0,70 | 0,44 | 1,00 | 0,89 |
-| tierce présente | 0,62 | 0,51 | 0,39 | 0,50 | 0,43 | 1,97 |
+| tierce présente | 0,50 | 0,51 | 0,39 | 0,50 | 0,43 | 0,58 |
 | septième présente | 0,00 | 0,42 | 0,04 | 0,15 | 0,29 | 2,29 |
-| fondamentale présente | 0,76 | 0,55 | 0,75 | 0,64 | 0,44 | 1,70 |
+| fondamentale présente | 0,98 | 0,55 | 0,75 | 0,64 | 0,44 | 3,43 |
 | tierce et septième ensemble | 0,00 | 0,30 | 0,02 | 0,09 | 0,25 | 2,23 |
-| tension diatonique présente | 0,32 | 0,10 | 0,12 | 0,09 | 0,09 | 2,96 |
-| intervalles à la fondamentale présents | distribution | d 0,74 | d 0,37 | d 0,43 | d 1,00 | 1,46 |
+| tension diatonique présente | 0,04 | 0,10 | 0,12 | 0,09 | 0,09 | 0,77 |
+| intervalles à la fondamentale présents | distribution | d 0,93 | d 0,49 | d 0,65 | d 1,24 | 1,91 |
 | registre moyen d'un voicing, médiane (MIDI) | 58,3 | 59,0 | 55,3 | 56,8 | 48,3 | 0,63 |
 | note la plus grave, médiane (MIDI) | 52,0 | 55,0 | 50,0 | 50,0 | 45,0 | 0,62 |
 | note la plus aiguë, médiane (MIDI) | 64,0 | 64,0 | 60,0 | 64,0 | 53,0 | 0,57 |
@@ -1745,7 +1745,7 @@ Cellules : valeur de la source ; `d x` = distance de la distribution ou du vecte
 
 ## `soul` — profil `gmd_soul`
 
-Distance moyenne **1,03** (grille par défaut), 1,02 (grille utilisateur). Tempos générés 80–105 BPM, 0 graines sur 16 détectées ternaires. Percussion hors rôles GMD : 0 % des coups.
+Distance moyenne **1,03** (grille par défaut), 1,02 (grille utilisateur). Tempos générés 80–105 BPM, 0 graines sur 16 détectées ternaires. Percussion hors rôles GMD : 0 % des coups. Accords du moteur non analysés : 0.
 
 ### Distance par couche et par source
 

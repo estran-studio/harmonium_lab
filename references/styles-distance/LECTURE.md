@@ -32,12 +32,12 @@ Trois colonnes, **même code, même moteur, mêmes graines** : la banque S1 reme
 | 9 | `swing` | 9 (1,26) | 8 (1,25) | 8 (1,28) |
 | 10 | `pop` | 10 (1,19) | 10 (1,10) | 11 (1,12) |
 | 11 | `blues_shuffle` | 11 (1,18) | 11 (1,09) | 10 (1,22) |
-| 12 | `rock` | 12 (1,12) | 12 (1,02) | 12 (1,04) |
+| 12 | `rock` | 12 (1,12) | 12 (1,03) | 12 (1,05) |
 | 13 | `soul` | 13 (1,09) | 9 (1,15) | 13 (1,03) |
 
 Corrélation de rang (Spearman) : banque agrandie ↔ confiance ≥ 0,90 **0,95** ; banque agrandie ↔ S1 **0,46** ; S1 ↔ confiance ≥ 0,90 0,38. `baiao` est classé 13e sur S1 parce qu'il n'avait que 2 couches mesurées sur 4 (batterie, mise en place) : sa moyenne n'était pas comparable ; avec Groove2Groove (4 pièces) il a maintenant 4 couches et passe en tête, sur une seule source.
 
-Distance moyenne par couche sur les 13 styles (banque agrandie) : basse 1,28 ; comping 1,51 ; batterie 1,63 ; mise en place 0,86. En confiance ≥ 0,90 : basse 1,20 ; comping 1,44 ; batterie 1,46 ; mise en place 1,05.
+Distance moyenne par couche sur les 13 styles (banque agrandie) : basse 1,29 ; comping 1,51 ; batterie 1,63 ; mise en place 0,86. En confiance ≥ 0,90 : basse 1,21 ; comping 1,44 ; batterie 1,46 ; mise en place 1,05.
 
 **Le classement tient quand on retire les étiquettes faibles** : le haut (`baiao`, `afrocuban`) et le bas (`rock`, `soul`) sont identiques, `bossa`, `swing`, `samba`, `rock` ne bougent pas ou d'un rang ; les écarts de rang viennent de `jazz_waltz` (6 → 3, 40 pièces) et `funk` (8 → 9), dans le bruit d'échantillonnage. Le changement important est celui de **la banque** (S1 → agrandie, ρ = 0,46) : `samba` (1 → 5), `soul` (9 → 13) et `funk` (4 → 8) descendent ; ce déplacement vient des sources ajoutées (Groove2Groove surtout), pas des étiquettes faibles.
 
@@ -62,7 +62,7 @@ Comme chaque source compte pour une dans la distance, le poids réel des sources
 ## Constats transversaux (banque agrandie)
 
 1. **Voicings du comping trop riches en tierce + septième.** Premier écart de 7 styles (ballad, samba, jazz_waltz, funk, bossa, blues_shuffle, soul), dans les 5 premiers de afrocuban et swing. Généré : 0,59–0,92 ; cibles : 0,04–0,52 selon la source (Groove2Groove 0,22–0,38, LMD 0,11–0,26, McKenzie 0,13, PDMX 0,36–0,42, RWC jusqu'à 0,52, GuitarSet 0,04). Les sources divergent entre elles, mais **toutes sont au-dessous du généré**. Réglage : `accompaniment.chords.voicing`, `color`, `spread.{up_note_count,max_spread_ratio}` de `profiles/<id>/profile.toml`.
-2. **Tensions diatoniques trop fréquentes dans le comping** (nouveau, confirmé par toutes les sources) : swing 0,55 contre 0,12–0,29, soul 0,56 contre 0,12, ballad 0,57 contre 0,12–0,34, jazz_waltz 0,50 contre 0,07–0,28, rock 0,32 contre 0,07–0,12. Même réglage (`accompaniment.chords.color`).
+2. **Tensions diatoniques trop fréquentes dans le comping** (nouveau, confirmé par toutes les sources) : swing 0,55 contre 0,12–0,29, soul 0,56 contre 0,12, ballad 0,57 contre 0,12–0,34, jazz_waltz 0,50 contre 0,07–0,28 (le 0,32 de `rock` lu auparavant était l'artefact de l'accord de puissance, voir plus bas). Même réglage (`accompaniment.chords.color`).
 3. **Notes fantômes du comping trop fréquentes** : pop 0,16 contre 0,01–0,07, reggae 0,19 contre 0,02–0,16 (Dubroom, le plus proche), swing 0,15 contre 0,00–0,09, baiao 0,12 contre 0,03 ; anticipations de la dernière croche : reggae 0,29 contre 0,13–0,24, swing 0,21 contre 0,06–0,12, jazz_waltz 0,20 contre 0,05–0,13. Réglage : `accompaniment.chords.comping` / `patterns` / `phrases`, `spread.velocity_jitter`.
 4. **Micro-timing.** Batterie trop régulière contre le seul batteur humain de référence (GMD) : blues 6,9 ms contre 41,7, rock, soul, pop, reggae, samba (2,6–9,7 ms contre 24,9–41,7) ; **décision produit** (combien d'imperfection garder). Comping généré en avance de 11 à 21 ms (afrocuban, pop, reggae, bossa) contre 0 ms (Groove2Groove, synthétique) ou +4 à +8 ms (GuitarSet, humain, bossa) : `performance.tracks.Chords.{offsets,jitter}` ; le seul écart d'origine humaine est GuitarSet.
 5. **Vélocités de batterie par voix** : funk hat_open 34 contre 75–99 (toutes sources) et tom 37 contre 63–105 ; swing, baiao tom aussi bas. L'ancien écart de `ballad`/`jazz_waltz` (tom, hat_pedal) a disparu ou s'est inversé selon la source (jazz_waltz hat_pedal 54 contre McKenzie 50 et LMD 115) : les sources ne s'accordent pas, ne pas corriger. `percussion.toml` → `voices`, `dynamics.toml` → `percussion_velocity`.
@@ -111,8 +111,26 @@ Les références `references/styles/afrocuban_<sous_style>.json` (L1) ne sont **
 | `wjazzd_swing` | 0,45 → 0,61 | 0,53 → 0,59 | 0,88 → 0,90 | 1,74 → 1,74 | 1,32 → 1,33 |
 | `gmd_latin_brazilian_baiao` | 0,77 → 1,00 | 0,52 → 0,54 | — | — | 0,92 → 0,92 |
 
-(Pop et blues : les valeurs 0,08/0,09 et 0,32 de Q1 sont retrouvées avant le correctif, 1,00 après. Pour rock, 0,71 après : le moteur y joue encore des degrés de gamme au premier temps, c'est un vrai écart de profil, non un artefact.)
+(Pop et blues : les valeurs 0,08/0,09 et 0,32 de Q1 sont retrouvées avant le correctif, 1,00 après. Pour rock, 0,71 après ce premier correctif : ce reliquat était un second artefact, l'accord de puissance, corrigé ensuite — voir la dernière section.)
 
 **Ce que ça change dans les conclusions.** Le constat « fondamentale du premier temps trop rare en pop, rock, blues » (ancien constat 5) disparaît ; la basse du premier temps joue désormais la fondamentale presque toujours, là où les corpus la jouent à 0,5–0,7 : l'écart restant est donc *au-dessus* de la cible (la basse du moteur est plus « de fondamentale » que les corpus), cet écart n'entre plus dans les 5 premiers écarts de pop ni de blues. Les distances par couche bougent de moins de 0,03 ; le classement des 13 styles est identique. Les écarts de comping (tierce + septième) **augmentent** un peu (le moteur joue l'accord de sa mesure, et le jugement est plus juste) : le premier constat sort renforcé.
 
 **Références.** Le correctif a d'abord été éprouvé sur la banque S1 (13 JSON remesurés dans une copie jetable) : 89 couples style × source × couche sur 96 comparés changeaient de moins de 0,02, le plus grand écart étant 0,094 (blues, RWC, une pièce). Il est maintenant appliqué à la banque agrandie : `references/styles/*.json` et `afrocuban_*.json` sont **remesurés avec ce code** (194 couples comparés avant/après, 22 au-delà de 0,02 ; maxima 0,094 blues/RWC, 0,085 bossa/McKenzie et ballad/LMD). Les sélections de L1 (`afrocuban-l1-selection.json`) et les journaux de classement de L2 sont inchangés.
+
+## Correctif de mesure : accord de puissance (021)
+
+**Artefact.** `backing/chords.py::from_engine` levait `ChordParseError` sur la qualité du moteur `"5"` (`ChordType::Power`, fondamentale + quinte, environ la moitié des mesures de `gmd_rock`). `engine_compare._chord_spans` sautait l'accord en comptant `chords_unparsed`, jamais publié, et `chord_at` gardait l'accord précédent : comping et degrés de basse du rock étaient jugés contre le mauvais accord.
+
+**Correction.** `"5"` est lu comme `{fondamentale, quinte}`, qualité `power`, gamme neutre mixolydienne (comme `sus` ; le moteur traite aussi la dyade comme neutre, `lydian_chromatic`). Les autres qualités du moteur n'étaient pas sautées : le vocabulaire de `harmonium_core::theory::quality` (48 suffixes), les suffixes de `ChordType` et les formes canoniques d'altérations multiples passent tous (test `test_every_engine_quality_is_parsed`). `chords_unparsed` (nombre et qualités) est publié par grille dans chaque JSON et dans le README (« Accords du moteur non analysés : 0 »), et `engine_report` **échoue sans écrire le rapport** si un accord n'est pas lu. Les 13 profils, sous les deux grilles : 0 accord non lu.
+
+**Effet (généré, grille par défaut).** Seul `gmd_rock` change ; les 12 autres profils sont identiques au chiffre près.
+
+| `gmd_rock` | avant | après |
+|---|---|---|
+| fondamentale de la basse au 1er temps | 0,71 | **1,00** |
+| tension diatonique du comping | 0,32 | **0,04** |
+| distance basse | 1,19 | 1,26 |
+| distance comping | 1,04 | 1,00 |
+| distance moyenne | 1,115 | 1,125 (rang 12, inchangé) |
+
+La « tension diatonique du comping » de `rock`, que le constat 2 de la version précédente citait (0,32 contre 0,07–0,12), était l'artefact : le moteur joue des dyades fondamentale-quinte et la mesure les jugeait contre l'accord précédent. Elle est retirée des constats. Restent pour `rock` (écarts d'après) : fondamentale présente dans le comping 0,98 contre 0,75, crash et charleston ouvert absents de la batterie, registre de basse étroit (10 demi-tons contre 14). Le classement des 13 styles est inchangé ; les distances S1 et confiance ≥ 0,90 de `rock` passent à 1,03 et 1,05.
