@@ -104,6 +104,12 @@ def place(note_on: float, grid: Grid) -> tuple[int, int, float]:
     return k // grid.steps, k % grid.steps, dev
 
 
+def chord_at_step(piece: Piece, grid: Grid, bar: int, step: int) -> Chord | None:
+    """Accord du pas de grille quantifié d'une attaque (le plus proche), pas de son instant brut : une attaque anticipée de
+    quelques ms avant la barre (micro-timing voulu, ou humain) est jugée contre l'accord de sa mesure, pas de la précédente."""
+    return piece.chord_at(bar * grid.bpb + step * grid.step_beats + 1e-3)
+
+
 def ms_per_step(bpm: float | None, grid: Grid) -> float | None:
     return None if not bpm else 60000.0 / bpm / grid.spb
 
@@ -402,7 +408,7 @@ class BassAcc(_Common):
                     self.consecutive += 1
                     self.repeated_pitch += d == 0
                 last_note = n.pitch
-                chord = piece.chord_at(n.on)
+                chord = chord_at_step(piece, grid, b, step)
                 if chord is not None:
                     pos = (
                         "downbeat"
@@ -642,7 +648,7 @@ class CompAcc(_Common):
                         vn[step] += 1
                         self.vel_notes += 1
                         self.ghost += n.vel < 0.6 * vmed
-                chord = piece.chord_at(g[0].on)
+                chord = chord_at_step(piece, grid, b, step)
                 if chord is not None:
                     self.chord_attacks += 1
                     pcs = {p % 12 for p in pitches}

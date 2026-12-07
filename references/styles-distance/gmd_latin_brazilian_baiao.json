@@ -45,12 +45,12 @@
       },
       "downbeat": {
        "chromatic": 0.0,
-       "fifth": 0.0842,
-       "n": 784,
+       "fifth": 0.0,
+       "n": 768,
        "other_chord_tone": 0.0,
-       "root": 0.7704,
-       "scale_step": 0.1148,
-       "seventh": 0.0306,
+       "root": 1.0,
+       "scale_step": 0.0,
+       "seventh": 0.0,
        "third": 0.0
       },
       "offbeat": {
@@ -78,18 +78,18 @@
       "4/4 droit (16 pas)": 16
      },
      "interval_to_chord_root": {
-      "n": 3965,
+      "n": 3949,
       "shares": {
-       "0": 0.5337,
+       "0": 0.5774,
        "1": 0.0,
-       "10": 0.0061,
+       "10": 0.0,
        "11": 0.0,
-       "2": 0.0061,
+       "2": 0.0,
        "3": 0.0,
        "4": 0.0005,
-       "5": 0.0487,
-       "6": 0.0459,
-       "7": 0.3586,
+       "5": 0.0322,
+       "6": 0.0461,
+       "7": 0.3434,
        "8": 0.0005,
        "9": 0.0
       }
@@ -773,25 +773,25 @@
      },
      "voicing_vs_chord": {
       "interval_to_root_presence": {
-       "0": 0.8397,
+       "0": 0.8604,
        "1": 0.0,
-       "10": 0.5262,
-       "11": 0.0352,
-       "2": 0.055,
+       "10": 0.5459,
+       "11": 0.0148,
+       "2": 0.0229,
        "3": 0.0,
-       "4": 0.9014,
-       "5": 0.0822,
-       "6": 0.0131,
-       "7": 0.8746,
+       "4": 0.9595,
+       "5": 0.0337,
+       "6": 0.0054,
+       "7": 0.9107,
        "8": 0.0,
-       "9": 0.0466
+       "9": 0.0189
       },
-      "n": 2982,
-      "root_present": 0.8397,
-      "scale_tension_present": 0.0952,
-      "seventh_present": 0.5262,
-      "third_and_seventh": 0.5161,
-      "third_present": 0.9014
+      "n": 2966,
+      "root_present": 0.8604,
+      "scale_tension_present": 0.0391,
+      "seventh_present": 0.5459,
+      "third_and_seventh": 0.5418,
+      "third_present": 0.9595
      }
     },
     "drums": {
@@ -2742,8 +2742,8 @@
        "fifth": 0.0049,
        "n": 616,
        "other_chord_tone": 0.0,
-       "root": 0.8653,
-       "scale_step": 0.0909,
+       "root": 0.9513,
+       "scale_step": 0.0049,
        "seventh": 0.0032,
        "third": 0.0114
       },
@@ -2751,9 +2751,9 @@
        "chromatic": 0.0,
        "fifth": 0.0,
        "n": 640,
-       "other_chord_tone": 0.125,
-       "root": 0.125,
-       "scale_step": 0.75,
+       "other_chord_tone": 0.0,
+       "root": 1.0,
+       "scale_step": 0.0,
        "seventh": 0.0,
        "third": 0.0
       },
@@ -2784,18 +2784,18 @@
      "interval_to_chord_root": {
       "n": 3024,
       "shares": {
-       "0": 0.3743,
+       "0": 0.5771,
        "1": 0.0,
        "10": 0.0026,
        "11": 0.001,
        "2": 0.0,
        "3": 0.002,
        "4": 0.0023,
-       "5": 0.1865,
+       "5": 0.0367,
        "6": 0.039,
        "7": 0.3393,
        "8": 0.0,
-       "9": 0.0529
+       "9": 0.0
       }
      },
      "intervals": {
@@ -3484,25 +3484,25 @@
      },
      "voicing_vs_chord": {
       "interval_to_root_presence": {
-       "0": 0.8283,
-       "1": 0.053,
-       "10": 0.429,
+       "0": 0.8597,
+       "1": 0.0199,
+       "10": 0.6496,
        "11": 0.0,
-       "2": 0.0418,
-       "3": 0.4117,
-       "4": 0.5267,
-       "5": 0.2482,
+       "2": 0.0153,
+       "3": 0.3566,
+       "4": 0.6165,
+       "5": 0.0832,
        "6": 0.0,
-       "7": 0.6396,
-       "8": 0.1059,
-       "9": 0.4452
+       "7": 0.7898,
+       "8": 0.0397,
+       "9": 0.2991
       },
       "n": 2417,
-      "root_present": 0.8283,
-      "scale_tension_present": 0.3153,
-      "seventh_present": 0.429,
-      "third_and_seventh": 0.429,
-      "third_present": 0.8324
+      "root_present": 0.8597,
+      "scale_tension_present": 0.1072,
+      "seventh_present": 0.6496,
+      "third_and_seventh": 0.6496,
+      "third_present": 0.9334
      }
     },
     "drums": {
@@ -5504,7 +5504,7 @@
     "version": "S1-020-1"
    }
   },
-  "refs": "references/styles",
+  "refs": "target/refs-pas-quantifie",
   "scale_note": "échelles tirées des références de profil de la banque (voir `scales`)",
   "seeds": 16
  },
@@ -5529,12 +5529,12 @@
   "bass.degrees_beat": {
    "basis": "distance médiane entre styles",
    "n_styles": 12,
-   "scale": 0.2472
+   "scale": 0.2489
   },
   "bass.degrees_downbeat": {
    "basis": "distance médiane entre styles",
    "n_styles": 12,
-   "scale": 0.1662
+   "scale": 0.1654
   },
   "bass.degrees_offbeat": {
    "basis": "distance médiane entre styles",
@@ -5549,7 +5549,7 @@
   "bass.interval_to_root": {
    "basis": "distance médiane entre styles",
    "n_styles": 12,
-   "scale": 0.1799
+   "scale": 0.1798
   },
   "bass.legato_p50": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
@@ -5639,7 +5639,7 @@
   "comp.interval_to_root": {
    "basis": "distance médiane entre styles",
    "n_styles": 12,
-   "scale": 0.3382
+   "scale": 0.3422
   },
   "comp.notes_per_attack": {
    "basis": "distance médiane entre styles",
@@ -5684,12 +5684,12 @@
   "comp.root": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
    "n_styles": 12,
-   "scale": 0.1288
+   "scale": 0.1293
   },
   "comp.seventh": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
    "n_styles": 12,
-   "scale": 0.0642
+   "scale": 0.0645
   },
   "comp.span": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
@@ -5714,17 +5714,17 @@
   "comp.tension": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
    "n_styles": 12,
-   "scale": 0.0941
+   "scale": 0.0935
   },
   "comp.third": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
    "n_styles": 12,
-   "scale": 0.0923
+   "scale": 0.0924
   },
   "comp.third_and_seventh": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
    "n_styles": 12,
-   "scale": 0.0554
+   "scale": 0.0551
   },
   "comp.velocity_mean": {
    "basis": "écart type entre styles (plancher : 10 % de la valeur typique)",
