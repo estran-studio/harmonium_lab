@@ -57,6 +57,9 @@ STYLE_PROFILE = {
     "pop": "gmd_pop",
     "blues_shuffle": "gmd_blues_shuffle",
 }
+# Styles hors liste d'E1 dont le profil moteur existe (le banc de distance ne reprend que les JSON à `profile`) : à jour quand un
+# profil est fusionné ; sans `gmd_country` sur le moteur, `make styles-distance` ne trouve pas le profil (021/N1).
+EXTRA_PROFILES = {"country_bluegrass": "gmd_country"}
 PROXIES = {
     "singer_songwriter": "pop",
     "jazz": "swing",
@@ -653,7 +656,7 @@ def measure_all(args: argparse.Namespace) -> dict[str, Any]:
         write_classification(journals, scans)
     output: dict[str, Any] = {}
     for style in ALL_STYLES:
-        profile = STYLE_PROFILE.get(style)
+        profile = STYLE_PROFILE.get(style) or EXTRA_PROFILES.get(style)
         sources = {}
         for name, acc in sorted(accs[style].items()):
             s = acc.summary(name.split(":")[0])

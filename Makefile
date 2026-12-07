@@ -424,6 +424,14 @@ styles-measures: setup ## S1 phase 020 : statistiques basse / comping / batterie
 afrocuban-measures: setup ## 021/L1 : statistiques par sous-style afro-cubain [FETCH=1]
 	$(VENV)/bin/python -m harmonium_lab.styles.afrocuban_build $(if $(FETCH),--fetch,)
 
+# ── Phase 021, N1 : références par sous-groupe country (references/styles/country_<groupe>_<feel>.json, country-motifs.json) ──
+# make country-measures   classe les styles Band-in-a-Box de `country_bluegrass` (règle : src/harmonium_lab/styles/country_build.py),
+#   mesure chaque sous-groupe (S1) et ses motifs d'une mesure (basse : degrés, vélocités, durées par pas ; comping ; batterie).
+#   Lit corpus/groove2groove/raw/ (lien vers ~/orca/harmonium-cache/, tranches de L2 reprises) ; aucun MIDI n'est versionné.
+.PHONY: country-measures
+country-measures: setup ## 021/N1 : statistiques par sous-groupe country
+	$(VENV)/bin/python -m harmonium_lab.styles.country_build
+
 # ── Distance du généré à la banque de référence S1 (phase 021, L3) ──
 # make styles-distance ENGINE_DIR=../harmonium ENGINE_BIN=../harmonium/target/release/harmonium-cli [STYLES_REFS=references/styles]
 #   16 graines × 48 mesures par profil (grille du profil, puis grille utilisateur de training), hors ligne et sans audio ;
