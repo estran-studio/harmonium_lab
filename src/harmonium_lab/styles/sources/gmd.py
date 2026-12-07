@@ -54,6 +54,15 @@ GMD_TO_E1 = {
     "rock/shuffle": "blues_shuffle",
     "funk/purdieshuffle": "blues_shuffle",
     "neworleans/shuffle": "blues_shuffle",
+    # Hors liste E1 et candidats (021/L2) : famille GMD → style de la banque, étiquette du batteur.
+    "afrobeat": "afrobeat",
+    "highlife": "afrobeat",
+    "hiphop": "hiphop",
+    "dance/disco": "disco",
+    "neworleans/secondline": "second_line",
+    "country": "country_bluegrass",
+    "gospel": "gospel",
+    "latin/chacarera": "chacarera",
 }
 """Style GMD → style E1. `jazz` seul (mélange de feels et de figures) n'est pas pris pour le swing ;
 un `jazz` en 3/4 l'est pour la valse."""

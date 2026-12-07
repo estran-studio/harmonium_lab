@@ -149,10 +149,33 @@ class MidiFile:
     tempos: list[tuple[int, float]]  # (tick, bpm)
     tracks: list[MidiTrack]
     ticks_total: int
+    titles: tuple[str, ...] = ()  # noms de séquence/piste et textes embarqués (titre éventuel)
 
     @property
     def bpm(self) -> float | None:
         return self.tempos[0][1] if self.tempos else None
+
+    def steady_tempo(self, tolerance: float = 0.25, max_off_share: float = 0.10) -> float | None:
+        """Tempo médian pondéré par la durée (BPM), ou `None` si plus de `max_off_share` de la durée
+        s'écarte de plus de `tolerance` (relatif) de ce tempo (pièce à tempo libre)."""
+        tempos = self.tempos
+        if not tempos:
+            return None
+        ends = [t for t, _ in tempos[1:]] + [max(self.ticks_total, tempos[-1][0] + 1)]
+        spans = [(bpm, max(end - tick, 0)) for (tick, bpm), end in zip(tempos, ends)]
+        if tempos[0][0] > 0:  # avant le premier tempo : valeur MIDI par défaut, comptée au premier tempo
+            spans[0] = (spans[0][0], spans[0][1] + tempos[0][0])
+        total = sum(w for _, w in spans)
+        if total <= 0:
+            return tempos[0][1]
+        acc, median = 0, spans[0][0]
+        for bpm, w in sorted(spans):
+            acc += w
+            if acc >= total / 2:
+                median = bpm
+                break
+        off = sum(w for bpm, w in spans if abs(bpm / median - 1) > tolerance)
+        return median if off / total <= max_off_share else None
 
     def tempo_changes(self) -> int:
         return len({round(b, 1) for _, b in self.tempos})
@@ -197,6 +220,7 @@ def read_midi(data: bytes) -> MidiFile:
     tempos: list[tuple[int, float]] = []
     tracks: list[MidiTrack] = []
     last_tick = 0
+    titles: list[str] = []
     for index, track in enumerate(mid.tracks):
         tick = 0
         name, program, channel = "", None, None
@@ -210,6 +234,8 @@ def read_midi(data: bytes) -> MidiFile:
             tick += msg.time
             if msg.type == "track_name" and not name:
                 name = msg.name.strip()
+            if msg.type in ("track_name", "text") and tick == 0 and len(titles) < 24:
+                titles.append(msg.name if msg.type == "track_name" else msg.text)
             elif msg.type == "set_tempo":
                 tempos.append((tick, 60_000_000 / msg.tempo))
             elif msg.type == "time_signature":
@@ -247,7 +273,9 @@ def read_midi(data: bytes) -> MidiFile:
         ]
         tracks.append(MidiTrack(index, name, channel, program, notes, is_drums))
     tempos.sort()
-    return MidiFile(ppq, numerator, denominator, sig_changes, tempos, tracks, last_tick)
+    return MidiFile(
+        ppq, numerator, denominator, sig_changes, tempos, tracks, last_tick, tuple(t.strip() for t in titles if t.strip())
+    )
 
 
 def meter_of(mid: MidiFile) -> tuple[float, bool] | None:
