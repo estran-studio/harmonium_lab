@@ -101,10 +101,11 @@ def _midi_channels(path: Path) -> tuple[dict[int, list[tuple[float, float, int, 
     return raw, tempo, ppq
 
 
-def _chord_spans(truth: dict[str, Any], bars: int, beats_per_bar: float) -> tuple[list[ChordSpan], int]:
-    """Accords publiés par la vérité terrain, en temps de noire depuis le début, `bars` mesures."""
+def _chord_spans(truth: dict[str, Any], bars: int, beats_per_bar: float) -> tuple[list[ChordSpan], Counter[str]]:
+    """Accords publiés par la vérité terrain, en temps de noire depuis le début, `bars` mesures ; les qualités non
+    analysées sont comptées (jamais ignorées : `chord_at` garderait l'accord précédent et fausserait les degrés)."""
     changes: list[tuple[float, Chord]] = []
-    skipped = 0
+    skipped: Counter[str] = Counter()
     for entry in truth["measures"]:
         if entry["bar"] > bars:
             continue
@@ -120,7 +121,7 @@ def _chord_spans(truth: dict[str, Any], bars: int, beats_per_bar: float) -> tupl
                 chord = from_engine(int(ctx["root_pc"]), int(ctx["bass_pc"]), ctx.get("quality"),
                                     bool(ctx["is_minor"]))
             except ChordParseError:
-                skipped += 1
+                skipped[str(ctx.get("quality"))] += 1
                 continue
             changes.append((start + int(c["start_step"]) * beats_per_bar / steps, chord))
     changes.sort(key=lambda x: x[0])
@@ -160,7 +161,7 @@ def piece_from_run(run: Run, style: str) -> tuple[Piece, dict[str, Any]]:
               else [g[0].on for g in attacks(piece.comp)] if piece.comp else [n.on for n in piece.bass])
     piece.feel = detect_feel(onsets)[0]
     total_drum = sum(1 for n in notes(CH_DRUMS))
-    info = {"chords_unparsed": skipped, "drum_hits": total_drum,
+    info = {"chords_unparsed": sum(skipped.values()), "chords_unparsed_qualities": dict(skipped), "drum_hits": total_drum,
             "unmapped_hits": sum(unmapped.values()), "unmapped_pitches": dict(unmapped),
             "bpm": bpm, "feel": piece.feel}
     return piece, info

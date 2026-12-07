@@ -36,6 +36,7 @@ from pathlib import Path
 from typing import Any
 
 from .. import usergrid
+from ..backing import chords as backing_chords
 from . import engine_compare as ec
 from . import engine_distance as ed
 from . import engine_fields, measure
@@ -128,7 +129,7 @@ def cache_key(engine_bin: Path, profile_dir: Path, grid: str, seeds: int, bars: 
     for path in sorted(p for p in profile_dir.rglob("*") if p.is_file()):
         h.update(str(path.relative_to(profile_dir)).encode())
         h.update(path.read_bytes())
-    for module in (ec, usergrid, measure):
+    for module in (ec, usergrid, measure, backing_chords):
         h.update(Path(module.__file__).read_bytes())
     h.update(f"{grid}:{seeds}:{bars}:{variants!r}".encode())
     return h.hexdigest()[:16]
@@ -164,6 +165,23 @@ def measure_job(args: tuple) -> tuple[str, Variants, str, dict[str, Any]]:
     cached.parent.mkdir(parents=True, exist_ok=True)
     cached.write_text(json.dumps(result), encoding="utf-8")
     return profile, variants, grid, result
+
+
+def unparsed_chords(infos: list[dict[str, Any]]) -> dict[str, Any]:
+    """Accords du moteur que `from_engine` n'a pas su lire (par qualité) : doit rester nul, voir `check_chords_parsed`."""
+    qualities: dict[str, int] = defaultdict(int)
+    for i in infos:
+        for q, n in i.get("chords_unparsed_qualities", {}).items():
+            qualities[q] += n
+    return {"count": sum(i.get("chords_unparsed", 0) for i in infos), "qualities": dict(sorted(qualities.items()))}
+
+
+def check_chords_parsed(measured: dict[tuple[str, Variants, str], Any]) -> None:
+    """Échec si un accord publié par le moteur n'a pas été lu : les degrés seraient jugés contre le mauvais accord."""
+    bad = {(p, g): unparsed_chords(m["infos"]) for (p, _, g), m in measured.items() if unparsed_chords(m["infos"])["count"]}
+    if bad:
+        lines = [f"  {p} ({g}) : {u['count']} accords, qualités {', '.join(u['qualities']) or '?'}" for (p, g), u in sorted(bad.items())]
+        raise SystemExit("accords du moteur non analysés par backing/chords.py::from_engine (rapport non écrit) :\n" + "\n".join(lines))
 
 
 def unmapped_report(infos: list[dict[str, Any]]) -> dict[str, Any]:
@@ -280,6 +298,7 @@ def analyse(ref: dict[str, Any], measured: dict[str, Any], scales: dict[str, Any
         "generated_summary": jsonable(measured["summary"]),
         "seeds": [{"bpm": round(i["bpm"], 2), "feel": i["feel"]} for i in measured["infos"]],
         "percussion_not_measured": unmapped_report(measured["infos"]),
+        "chords_unparsed": unparsed_chords(measured["infos"]),
     }
 
 
@@ -399,7 +418,7 @@ def render_style(w: Any, style: str, data: dict[str, Any]) -> None:
       f"{sum(1 for s in g['seeds'] if s['feel'] == 'ternary')} graines sur {len(g['seeds'])} détectées ternaires. "
       f"Percussion hors rôles GMD : {fr(100 * (g['percussion_not_measured']['unmapped_share'] or 0), 0)} % des coups"
       + (f" (hauteurs {', '.join(g['percussion_not_measured']['unmapped_pitches'])})" if g["percussion_not_measured"]["unmapped_pitches"] else "")
-      + ".\n")
+      + f". Accords du moteur non analysés : {g['chords_unparsed']['count']}.\n")
     w("### Distance par couche et par source\n")
     sources = sorted({s for l in LAYER_ORDER for s in g["layers"][l]["sources"]})
     w("| couche | " + " | ".join(f"`{s}`" for s in sources) + " | couche | grille utilisateur |")
@@ -569,6 +588,7 @@ def main(argv: list[str] | None = None) -> int:
             measured[(profile, variants, grid)] = result
             print(f"mesuré : {label}", flush=True)
 
+    check_chords_parsed(measured)
     meta = {"engine": engine_meta(engine_dir, engine_bin), "seeds": args.seeds, "bars": args.bars,
             "refs": str(args.refs), "note": args.note_file.read_text(encoding="utf-8").strip() if args.note_file else None, "scale_note": "échelles tirées des références de profil de la banque (voir `scales`)",
             "ref_versions": {s: {"version": r.get("version", "?")} for s, r in refs_all.items()}}

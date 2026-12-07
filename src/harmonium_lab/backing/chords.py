@@ -44,7 +44,7 @@ import re
 from dataclasses import dataclass
 
 NOTE_PC = {"C": 0, "D": 2, "E": 4, "F": 5, "G": 7, "A": 9, "B": 11}
-QUALITIES = ("maj", "min", "dom", "dim", "hdim", "aug", "sus")
+QUALITIES = ("maj", "min", "dom", "dim", "hdim", "aug", "sus", "power")
 
 # Gammes (demi-tons au-dessus de la fondamentale).
 IONIAN = (0, 2, 4, 5, 7, 9, 11)
@@ -105,7 +105,7 @@ def _scale_for(quality: str, rel: frozenset[int], *, alt: bool) -> tuple[int, ..
         if flat13:
             return MIXOLYDIAN_B6
         return MIXOLYDIAN
-    return MIXOLYDIAN  # sus
+    return MIXOLYDIAN  # sus, power (dyade sans tierce)
 
 
 def _build(symbol: str, root: int, bass: int, quality: str, rel: set[int], *, alt: bool = False) -> Chord:
@@ -241,6 +241,10 @@ def from_engine(root_pc: int, bass_pc: int, quality: str | None, is_minor: bool 
         # Triade sans qualité typée : majeure ou mineure selon `is_minor`.
         return _build(symbol, root, bass, "min" if is_minor else "maj",
                       {0, 3, 7} if is_minor else {0, 4, 7})
+    if suffix == "5":
+        # Accord de puissance (`ChordType::Power`) : fondamentale et quinte, sans tierce. Gamme neutre mixolydienne,
+        # comme `sus` (le moteur traite aussi la dyade comme neutre : `lydian_chromatic`).
+        return _build(symbol, root, bass, "power", {0, 7})
     if suffix == "7alt":
         return _build(symbol, root, bass, "dom", {0, 4, 10, 1, 3, 6, 8}, alt=True)
     special = {"sus": {0, 5, 7}, "sus4": {0, 5, 7}, "sus2": {0, 2, 7}}
