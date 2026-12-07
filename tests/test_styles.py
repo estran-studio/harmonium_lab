@@ -82,6 +82,24 @@ def test_comping_voicings_and_anticipation_and_ghost_notes() -> None:
     assert stats["voicing_stacks"]["top"][0]["gaps"] == "4,7"
 
 
+def test_anticipated_attacks_are_judged_against_the_chord_of_their_quantised_step() -> None:
+    """Attaque 20-30 ms avant la barre (micro-timing) : accord du pas quantifié, pas de la mesure précédente."""
+    qualities = (("maj7", 0), ("maj7", 2))                      # C maj7 puis D maj7, une mesure chacun
+    chords = [ChordSpan(b * 4, b * 4 + 4, from_engine(*(root, root, q))) for b in range(8)
+              for q, root in [qualities[b % 2]]]
+    bass, comp = [], []
+    for b in range(1, 8):
+        root = qualities[b % 2][1]
+        bass += [Note(b * 4 - 0.03, 0.5, 36 + root, 80)] + [Note(b * 4 + k, 0.5, 36 + root, 80) for k in (1, 2, 3)]
+        comp += [Note(b * 4 - 0.02, 0.3, p + root, 80) for p in (64, 71)]       # tierce et septième de la mesure
+        comp += [Note(b * 4 + 2.0, 0.3, p + root, 80) for p in (64, 71)]
+    piece = Piece("fixture", "anticipation", ["pop"], 120.0, bass=bass, comp=comp, chords=chords)
+    bass_acc, comp_acc = BassAcc(), CompAcc()
+    assert bass_acc.add(piece) and comp_acc.add(piece)
+    assert bass_acc.summary()["degrees"]["downbeat"]["root"] == 1.0
+    assert comp_acc.summary()["voicing_vs_chord"]["third_and_seventh"] == 1.0
+
+
 def test_sync_offsets_positive_means_bass_late() -> None:
     bass = [Note(b * 4 + 0.05, 0.5, 36) for b in range(16)]
     drums = [Note(b * 4, 0.1, 36) for b in range(16)]
