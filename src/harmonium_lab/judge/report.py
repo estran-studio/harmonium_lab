@@ -50,20 +50,33 @@ def pct(x: float) -> str:
     return f"{100 * x:.1f} %" if x >= 0.001 else f"{100 * x:.2f} %"
 
 
+def unique_names(labels: list[str]) -> list[str]:
+    """Nom court de style ; garde le genre (`Rock---Ska`) quand deux styles du lot portent le même nom court."""
+    shorts = [SHORT(x) for x in labels]
+    return [x.replace("---", " / ") if shorts.count(SHORT(x)) > 1 else SHORT(x) for x in labels]
+
+
 def heard_str(heard: list[dict], k: int = 3) -> str:
-    return ", ".join(f"{SHORT(h['label'])} {h['p']:.2f}" for h in heard[:k])
+    names = unique_names([h["label"] for h in heard[:k]])
+    return ", ".join(f"{n} {h['p']:.2f}" for n, h in zip(names, heard[:k]))
 
 
 def row(res: dict) -> str:
     t = BY_KEY[res["key"]]
     e, c = res["engine"], res["calibration"]
     cause = res["cause"]
-    layer = f"{cause['layer']} ({cause['kind']})" if cause.get("layer") else (cause.get("kind") or "—")
+    if cause.get("layer"):
+        lay = res["layers"][cause["layer"]]
+        fields = sorted({x for g in lay["l3_gaps"] for x in g["fields"]})
+        layer = f"{LAYER_LABELS[cause['layer']]} ({cause['kind']})"
+        field = ", ".join(f"`{x}`" for x in (fields or lay["profile_files"].split(" (")[0:1])[:3])
+    else:
+        layer, field = (cause.get("kind") or "—"), "—"
     name = t.sub_style and f"`{t.profile}` / **{t.sub_style}**" or f"`{t.profile}`"
     ratio = f"{c['ratio']:.3f} [{c['ratio_ci90'][0]:.3f} ; {c['ratio_ci90'][1]:.3f}]" if c else "—"
     return (f"| {name} | {pct(e['p_target']['mean'])} ± {pct(e['p_target']['std'])} | {e['rank_target']['median']:.0f} | "
             f"{pct(res['references']['p_target']['median']) if res['references']['n'] else '—'} (n = {res['references']['n']}) | {ratio} | "
-            f"{fam_ratio(res)} | **{res['verdict']['label']}** | {heard_str(e['heard'])} | {layer} |")
+            f"{fam_ratio(res)} | **{res['verdict']['label']}** | {heard_str(e['heard'])} | {layer} | {field} |")
 
 
 def fam_ratio(res: dict) -> str:
@@ -129,7 +142,14 @@ def chapter(res: dict) -> str:
             if fields:
                 L.append("Champs concernés : " + ", ".join(f"`{x}`" for x in fields[:6]) + ".")
     else:
-        L.append(f"Couche en cause : {cz.get('kind') or 'sans objet (verdict « passe »)'}.")
+        label = res["verdict"]["label"]
+        if cz.get("kind"):
+            L.append(f"Couche en cause : {cz['kind']}.")
+        elif label == "passe":
+            L.append("Couche en cause : aucune (verdict « passe » : le moteur atteint la barre des références).")
+        else:
+            L.append(f"Couche en cause : non évaluée (verdict « {label} » : le modèle ne reconnaît pas le style sur les références, "
+                     "la coupure d'une couche ne dit rien de plus ; les deltas ci-dessus restent indicatifs).")
     return "\n".join(L) + "\n"
 
 
@@ -177,7 +197,8 @@ def anchors_section(work: Path, results: list[dict], labels: list[str]) -> str:
         res = by_key.get(a["target"])
         eng = pct(res["engine"]["p_target"]["mean"]) if res else "—"
         ref = pct(res["references"]["p_target"]["median"]) if res and res["references"]["n"] else "—"
-        top = ", ".join(f"{SHORT(labels[i])} {probs[i]:.2f}" for i in np.argsort(-probs)[:3])
+        order = list(np.argsort(-probs)[:3])
+        top = ", ".join(f"{n} {probs[i]:.2f}" for n, i in zip(unique_names([labels[i] for i in order]), order))
         L.append(f"| {a['file']} ({a['license']}) | {a['nature']} | {t.key} | {pct(p)} | {rank} | {eng} | {ref} | {top} |")
     L.append("")
     return "\n".join(L)
@@ -189,8 +210,8 @@ def readme(results: list[dict], manifest: dict, anchors: str) -> str:
     eng = manifest["engine"]
     L = [HEAD.format(commit=eng["commit"], tuning=eng["tuning_version"], model=manifest["model"], revision=(manifest["revision"] or "")[:10]), ""]
     L += ["## Synthèse", "",
-          "| style | P(cible) moteur | rang médian /400 | P(cible) références (médiane) | ratio calibré [IC90] | ratio famille | verdict | le modèle entend (P moyenne) | couche en cause |",
-          "|---|---:|---:|---:|---:|---:|---|---|---|"]
+          "| style | P(cible) moteur | rang médian /400 | P(cible) références (médiane) | ratio calibré [IC90] | ratio famille | verdict | le modèle entend (P moyenne) | couche en cause | champ de profil |",
+          "|---|---:|---:|---:|---:|---:|---|---|---|---|"]
     L += [row(r) for r in results]
     counts = {k: sum(1 for r in results if r["verdict"]["label"] == k) for k in VERDICT_ORDER}
     L += ["", "Décompte : " + ", ".join(f"{v} {k}" for k, v in counts.items() if v) + ".", ""]

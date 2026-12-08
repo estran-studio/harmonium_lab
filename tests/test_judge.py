@@ -272,3 +272,11 @@ def test_family_groups_afrocuban_substyles_and_brazilian_profiles():
     assert family_of(BY_KEY["gmd_afrocuban:son"]) == family_of(BY_KEY["gmd_afrocuban:songo"]) == "afro"
     assert family_of(BY_KEY["gmd_latin_brazilian_bossa"]) == family_of(BY_KEY["gmd_latin_brazilian_samba"]) == "brazil"
     assert family_of(BY_KEY["gmd_reggae"]) == "gmd_reggae"
+
+
+# ── Rapport : noms courts ─────────────────────────────────────────────────
+def test_unique_names_keeps_genre_only_on_collision():
+    from harmonium_lab.judge.report import heard_str, unique_names
+
+    assert unique_names(["Reggae---Ska", "Rock---Ska", "Reggae---Reggae"]) == ["Reggae / Ska", "Rock / Ska", "Reggae"]
+    assert heard_str([{"label": "Latin---Salsa", "p": 0.5}, {"label": "Latin---Son", "p": 0.25}]) == "Salsa 0.50, Son 0.25"
