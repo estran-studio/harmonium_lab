@@ -9,7 +9,7 @@ TRAD_DIR := corpus/trad
 
 .PHONY: setup corpus profiles trad-corpus trad-render trad-profiles trad-ornaments check-cells profile-draft test lab-export suite gate clean help trad-sf2 feet-preview fiddle-samples fiddle-sf2 fiddle-compare engine-tunes engine-reels
 .PHONY: style-distance seed-variety p2-extract p2-enrich styles-distance
-.PHONY: backing-fetch backing-measures backing-values backing-validate
+.PHONY: backing-fetch backing-measures backing-values backing-validate judge judge-run judge-report
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | \
@@ -454,3 +454,22 @@ styles-distance: setup ## Distance généré ↔ banque S1 : [STYLES_REFS=refere
 		--jobs $(STYLES_DIST_JOBS) --work-dir target/styles_distance --out "$(STYLES_DIST_OUT)" \
 		$(if $(STYLES_DIST_NOTE),--note-file "$(STYLES_DIST_NOTE)",) \
 		$(foreach s,$(STYLES_DIST_ONLY),--only $(s))
+
+# ── Juge externe (phase 021, L4) ──
+# make judge ENGINE_DIR=../harmonium [ENGINE_BIN=<harmonium-cli>] [JUDGE_ONLY="gmd_afrocuban:son gmd_reggae"]
+#   Rend (fichier seulement, jamais de son) 16 graines × 32 mesures par (profil, sous-style) et leurs références de la banque avec la
+#   MÊME chaîne (MIDI → fluidsynth → GeneralUser GS), classe avec MAEST (`genre_discogs400`, Hugging Face, cache HARMONIUM_MODEL_CACHE, défaut ~/orca/harmonium-cache/models),
+#   puis écrit references/judge/<cible>.json et README.md. Reprenable : clips mis en cache dans target/judge/<moteur>/clips.
+#   Prérequis : `brew install fluid-synth`, `.venv/bin/pip install -e ".[judge]"`, un `harmonium-cli` à jour (`--force-variant`).
+JUDGE_OUT ?= references/judge
+JUDGE_SEEDS ?= 16
+JUDGE_BARS ?= 32
+
+judge-run: setup ## Rendu + classement des clips (reprenable) : [ENGINE_DIR=…] [ENGINE_BIN=…] [JUDGE_ONLY="gmd_reggae"]
+	$(PYTHON) -m harmonium_lab.judge run --engine-dir "$(ENGINE_DIR)" $(if $(ENGINE_BIN),--engine-bin "$(ENGINE_BIN)",) \
+		--seeds $(JUDGE_SEEDS) --bars $(JUDGE_BARS) $(foreach s,$(JUDGE_ONLY),--only $(s))
+
+judge-report: ## Mesures, verdicts, JSON par style et README.md depuis les clips en cache
+	$(PYTHON) -m harmonium_lab.judge report --out "$(JUDGE_OUT)"
+
+judge: judge-run judge-report ## Juge externe : rendu, classement, rapport (voir plus haut)
