@@ -1,0 +1,2026 @@
+{
+ "style": "afrocuban_son",
+ "version": "H1-1",
+ "reliability_rule": {
+  "assez": "≥ 8 grilles distinctes, ≥ 3 interprètes (ou interprète inconnu), ≥ 300 mesures",
+  "juste": "≥ 3 grilles distinctes et ≥ 60 mesures",
+  "peu": "en dessous"
+ },
+ "sources": {
+  "chordonomicon:tag:salsa": {
+   "kind": "events",
+   "pieces": 269,
+   "distinct_grids": 269,
+   "performers": 65,
+   "bars": 16491,
+   "chords_inferred_share": 0.0,
+   "reliability": "juste",
+   "mode": {
+    "major": 0.6394,
+    "minor": 0.3606,
+    "key_score_median": 1.054
+   },
+   "rhythm": {
+    "unit": "événements d'accord",
+    "note": "durée d'un accord non écrite dans cette source : aucun rythme harmonique"
+   },
+   "distinct_chords": {
+    "per_16": {
+     "n": 257,
+     "p10": 4.0,
+     "p25": 4.25,
+     "p50": 5.33,
+     "p75": 6.5,
+     "p90": 7.67,
+     "mean": 5.5261
+    },
+    "per_32": {
+     "n": 206,
+     "p10": 4.0,
+     "p25": 5.0,
+     "p50": 6.0,
+     "p75": 8.0,
+     "p90": 9.17,
+     "mean": 6.4447
+    },
+    "unit": "événements d'accord"
+   },
+   "vamp": {
+    "definition": "fenêtre de 8 événements d'accord avec ≤ 2 accords distincts",
+    "window_share": 0.0398,
+    "pieces_half_or_more": 0.0297,
+    "pieces_with_vamp": 0.1004,
+    "pieces": 269
+   },
+   "sections": {
+    "pattern_pieces": 233,
+    "pattern": {
+     "sans_vamp": 0.9056,
+     "corps_puis_vamp": 0.0086,
+     "vamp_puis_corps": 0.0343,
+     "alterne": 0.0472,
+     "tout_vamp": 0.0043
+    },
+    "tail_vamp_bars": {
+     "n": 2,
+     "p10": 8.0,
+     "p25": 8.0,
+     "p50": 8.0,
+     "p75": 8.0,
+     "p90": 8.0,
+     "mean": 8.0
+    },
+    "body_before_tail_bars": {
+     "n": 2,
+     "p10": 48.8,
+     "p25": 62.0,
+     "p50": 84.0,
+     "p75": 106.0,
+     "p90": 119.2,
+     "mean": 84.0
+    },
+    "period": {
+     "constant": 0.0,
+     "2": 0.0149,
+     "3": 0.0186,
+     "4": 0.052,
+     "6": 0.0,
+     "8": 0.0,
+     "12": 0.0,
+     "16": 0.0037,
+     "24": 0.0037,
+     "32": 0.0037,
+     "48": 0.0,
+     "aucune": 0.9033
+    },
+    "period_median_bars": 4,
+    "repeat_at_lag": {
+     "2": 0.1875,
+     "4": 0.3582,
+     "8": 0.3137,
+     "16": 0.2987,
+     "32": 0.2429
+    },
+    "section_label_repeat": 0.2596
+   },
+   "qualities": {
+    "by_class": {
+     "maj": 0.5813,
+     "maj7": 0.0092,
+     "min": 0.2888,
+     "min7": 0.0268,
+     "minmaj7": 0.0003,
+     "dom": 0.085,
+     "dim": 0.0032,
+     "hdim": 0.0,
+     "aug": 0.0004,
+     "sus": 0.0044,
+     "power": 0.0006
+    },
+    "seventh_share": 0.1213,
+    "triad_or_sixth_share": 0.8787
+   },
+   "degrees": {
+    "I": 0.2869,
+    "bII": 0.0044,
+    "II": 0.0699,
+    "bIII": 0.0322,
+    "III": 0.0289,
+    "IV": 0.1856,
+    "bV": 0.0032,
+    "V": 0.2217,
+    "bVI": 0.0384,
+    "VI": 0.0727,
+    "bVII": 0.0539,
+    "VII": 0.0021
+   },
+   "degree_quality": {
+    "I": 0.1695,
+    "V": 0.1449,
+    "IV": 0.1258,
+    "Im": 0.1049,
+    "VIm": 0.0604,
+    "IVm": 0.057,
+    "V7": 0.0501,
+    "bVII": 0.05,
+    "IIm": 0.0478,
+    "bVI": 0.0365,
+    "bIII": 0.0302,
+    "Vm": 0.0234,
+    "IIIm": 0.0191,
+    "II": 0.0155,
+    "I7": 0.0121,
+    "VI": 0.0086,
+    "III7": 0.0049,
+    "III": 0.0042,
+    "II7": 0.004,
+    "bVII7": 0.0039,
+    "VI7": 0.0034,
+    "Vsus": 0.003,
+    "IV7": 0.0025,
+    "bII": 0.0022
+   },
+   "harmony": {
+    "dominant_chord_share": 0.086,
+    "secondary_dominant_share": 0.0215,
+    "tritone_substitution_share": 0.0028,
+    "ii_V_share_of_dominants": 0.1768,
+    "chromatic_root_share": 0.0306,
+    "borrowed_major_mode": {
+     "bIII": 0.0037,
+     "bVI": 0.003,
+     "bVII": 0.0232,
+     "iv_mineur": 0.0125
+    },
+    "borrowed_minor_mode": {
+     "IV_majeur": 0.0202,
+     "V_majeur": 0.1676
+    },
+    "definition": "dominante secondaire = accord de dominante (qualité dom) hors degré V suivi d'un accord une quinte plus bas (I7 → IV7 du blues compris) ; emprunt = iv mineur, bVII, bVI, bIII en mode majeur (part du temps) ; en mineur, V majeur et IV majeur ; racines hors gamme = majeure, ou mineure naturelle + sensible"
+   },
+   "progressions": {
+    "note": "suites de 2 à 4 accords (degrés + famille de qualité, accords adjacents distincts), vues dans ≥ 2 pièces ; frequency = part moyenne par pièce parmi ses suites de même longueur",
+    "2": [
+     {
+      "chords": "V-I",
+      "piece_share": 0.4721,
+      "frequency": 0.0614
+     },
+     {
+      "chords": "IV-V",
+      "piece_share": 0.3866,
+      "frequency": 0.0503
+     },
+     {
+      "chords": "IV-I",
+      "piece_share": 0.3829,
+      "frequency": 0.0389
+     },
+     {
+      "chords": "I-IV",
+      "piece_share": 0.368,
+      "frequency": 0.0385
+     },
+     {
+      "chords": "I-V",
+      "piece_share": 0.3048,
+      "frequency": 0.0331
+     },
+     {
+      "chords": "V-Im",
+      "piece_share": 0.1822,
+      "frequency": 0.0287
+     },
+     {
+      "chords": "Im-IVm",
+      "piece_share": 0.2565,
+      "frequency": 0.0281
+     },
+     {
+      "chords": "I-VIm",
+      "piece_share": 0.2677,
+      "frequency": 0.0262
+     },
+     {
+      "chords": "VIm-IV",
+      "piece_share": 0.2454,
+      "frequency": 0.0255
+     },
+     {
+      "chords": "V7-Im",
+      "piece_share": 0.1487,
+      "frequency": 0.0223
+     }
+    ],
+    "3": [
+     {
+      "chords": "IV-V-I",
+      "piece_share": 0.3271,
+      "frequency": 0.0335
+     },
+     {
+      "chords": "VIm-IV-V",
+      "piece_share": 0.171,
+      "frequency": 0.0163
+     },
+     {
+      "chords": "V-I-VIm",
+      "piece_share": 0.1673,
+      "frequency": 0.0154
+     },
+     {
+      "chords": "V-I-IV",
+      "piece_share": 0.197,
+      "frequency": 0.0148
+     },
+     {
+      "chords": "I-IV-V",
+      "piece_share": 0.1747,
+      "frequency": 0.0142
+     },
+     {
+      "chords": "V-I-V",
+      "piece_share": 0.2082,
+      "frequency": 0.0131
+     },
+     {
+      "chords": "I-VIm-IV",
+      "piece_share": 0.1301,
+      "frequency": 0.0127
+     },
+     {
+      "chords": "I-IV-I",
+      "piece_share": 0.197,
+      "frequency": 0.0124
+     },
+     {
+      "chords": "IV-I-V",
+      "piece_share": 0.1524,
+      "frequency": 0.0116
+     },
+     {
+      "chords": "I-V-I",
+      "piece_share": 0.1227,
+      "frequency": 0.0112
+     }
+    ],
+    "4": [
+     {
+      "chords": "VIm-IV-V-I",
+      "piece_share": 0.1524,
+      "frequency": 0.0127
+     },
+     {
+      "chords": "I-VIm-IV-V",
+      "piece_share": 0.1078,
+      "frequency": 0.0107
+     },
+     {
+      "chords": "IV-V-I-VIm",
+      "piece_share": 0.1264,
+      "frequency": 0.0099
+     },
+     {
+      "chords": "V-I-VIm-IV",
+      "piece_share": 0.1004,
+      "frequency": 0.0097
+     },
+     {
+      "chords": "I-IV-V-I",
+      "piece_share": 0.1301,
+      "frequency": 0.009
+     },
+     {
+      "chords": "V-I-IV-V",
+      "piece_share": 0.1115,
+      "frequency": 0.0086
+     },
+     {
+      "chords": "IV-V-I-IV",
+      "piece_share": 0.1152,
+      "frequency": 0.0083
+     },
+     {
+      "chords": "IV-V-I-V",
+      "piece_share": 0.1301,
+      "frequency": 0.0065
+     },
+     {
+      "chords": "I-V-VIm-IV",
+      "piece_share": 0.0595,
+      "frequency": 0.0064
+     },
+     {
+      "chords": "IV-I-V-I",
+      "piece_share": 0.0781,
+      "frequency": 0.0059
+     }
+    ]
+   },
+   "source": "chordonomicon",
+   "group": "tag:salsa",
+   "role": "proxy",
+   "label_reliability": "tags Spotify **de l'artiste** (pas de la chanson) ou genre principal du jeu de données : faible à moyenne",
+   "license": "CC-BY-NC-4.0 (Hugging Face ailsntua/Chordonomicon ; accords d'amateurs, statistiques seules)",
+   "songs_available": 269
+  },
+  "chordonomicon:tag:son cubano": {
+   "kind": "events",
+   "pieces": 32,
+   "distinct_grids": 32,
+   "performers": 4,
+   "bars": 1561,
+   "chords_inferred_share": 0.0,
+   "reliability": "juste",
+   "mode": {
+    "major": 0.625,
+    "minor": 0.375,
+    "key_score_median": 1.0443
+   },
+   "rhythm": {
+    "unit": "événements d'accord",
+    "note": "durée d'un accord non écrite dans cette source : aucun rythme harmonique"
+   },
+   "distinct_chords": {
+    "per_16": {
+     "n": 31,
+     "p10": 2.67,
+     "p25": 3.7,
+     "p50": 5.0,
+     "p75": 6.5,
+     "p90": 8.25,
+     "mean": 5.1439
+    },
+    "per_32": {
+     "n": 22,
+     "p10": 3.0,
+     "p25": 3.62,
+     "p50": 5.0,
+     "p75": 8.38,
+     "p90": 11.25,
+     "mean": 6.1136
+    },
+    "unit": "événements d'accord"
+   },
+   "vamp": {
+    "definition": "fenêtre de 8 événements d'accord avec ≤ 2 accords distincts",
+    "window_share": 0.1443,
+    "pieces_half_or_more": 0.1562,
+    "pieces_with_vamp": 0.2188,
+    "pieces": 32
+   },
+   "sections": {
+    "pattern_pieces": 25,
+    "pattern": {
+     "sans_vamp": 0.72,
+     "corps_puis_vamp": 0.0,
+     "vamp_puis_corps": 0.04,
+     "alterne": 0.16,
+     "tout_vamp": 0.08
+    },
+    "tail_vamp_bars": null,
+    "body_before_tail_bars": null,
+    "period": {
+     "constant": 0.0,
+     "2": 0.0938,
+     "3": 0.0312,
+     "4": 0.0312,
+     "6": 0.0312,
+     "8": 0.0,
+     "12": 0.0,
+     "16": 0.0312,
+     "24": 0.0,
+     "32": 0.0,
+     "48": 0.0,
+     "aucune": 0.7812
+    },
+    "period_median_bars": 3,
+    "repeat_at_lag": {
+     "2": 0.3605,
+     "4": 0.3931,
+     "8": 0.3676,
+     "16": 0.3613,
+     "32": 0.4243
+    },
+    "section_label_repeat": 0.5643
+   },
+   "qualities": {
+    "by_class": {
+     "maj": 0.47,
+     "maj7": 0.0029,
+     "min": 0.2509,
+     "min7": 0.0088,
+     "minmaj7": 0.0,
+     "dom": 0.2552,
+     "dim": 0.0122,
+     "hdim": 0.0,
+     "aug": 0.0,
+     "sus": 0.0,
+     "power": 0.0
+    },
+    "seventh_share": 0.2669,
+    "triad_or_sixth_share": 0.7331
+   },
+   "degrees": {
+    "I": 0.3739,
+    "bII": 0.0099,
+    "II": 0.0615,
+    "bIII": 0.0269,
+    "III": 0.0156,
+    "IV": 0.1571,
+    "bV": 0.006,
+    "V": 0.2569,
+    "bVI": 0.02,
+    "VI": 0.0379,
+    "bVII": 0.0329,
+    "VII": 0.0015
+   },
+   "degree_quality": {
+    "I": 0.2065,
+    "V7": 0.1709,
+    "Im": 0.1259,
+    "IV": 0.0935,
+    "V": 0.0738,
+    "IVm": 0.0632,
+    "I7": 0.0405,
+    "IIm": 0.0394,
+    "bVII": 0.029,
+    "bIII": 0.0258,
+    "VI7": 0.0216,
+    "bVI": 0.0191,
+    "VIm": 0.0145,
+    "Vm": 0.0123,
+    "II7": 0.0117,
+    "II": 0.0104,
+    "bII": 0.0084,
+    "III7": 0.0065,
+    "bV°": 0.006,
+    "III": 0.0036,
+    "IIIm": 0.0029,
+    "bVII7": 0.0028,
+    "III°": 0.0026,
+    "VI": 0.0018
+   },
+   "harmony": {
+    "dominant_chord_share": 0.2557,
+    "secondary_dominant_share": 0.0751,
+    "tritone_substitution_share": 0.0009,
+    "ii_V_share_of_dominants": 0.0607,
+    "chromatic_root_share": 0.0328,
+    "borrowed_major_mode": {
+     "bIII": 0.0056,
+     "bVI": 0.0032,
+     "bVII": 0.0149,
+     "iv_mineur": 0.0344
+    },
+    "borrowed_minor_mode": {
+     "IV_majeur": 0.0278,
+     "V_majeur": 0.3123
+    },
+    "definition": "dominante secondaire = accord de dominante (qualité dom) hors degré V suivi d'un accord une quinte plus bas (I7 → IV7 du blues compris) ; emprunt = iv mineur, bVII, bVI, bIII en mode majeur (part du temps) ; en mineur, V majeur et IV majeur ; racines hors gamme = majeure, ou mineure naturelle + sensible"
+   },
+   "progressions": {
+    "note": "suites de 2 à 4 accords (degrés + famille de qualité, accords adjacents distincts), vues dans ≥ 2 pièces ; frequency = part moyenne par pièce parmi ses suites de même longueur",
+    "2": [
+     {
+      "chords": "V7-I",
+      "piece_share": 0.4375,
+      "frequency": 0.0934
+     },
+     {
+      "chords": "I-V7",
+      "piece_share": 0.375,
+      "frequency": 0.0699
+     },
+     {
+      "chords": "V7-Im",
+      "piece_share": 0.3125,
+      "frequency": 0.0611
+     },
+     {
+      "chords": "V-Im",
+      "piece_share": 0.1875,
+      "frequency": 0.0397
+     },
+     {
+      "chords": "IV-I",
+      "piece_share": 0.2812,
+      "frequency": 0.0392
+     },
+     {
+      "chords": "I-IV",
+      "piece_share": 0.2188,
+      "frequency": 0.0347
+     },
+     {
+      "chords": "Im-V7",
+      "piece_share": 0.1875,
+      "frequency": 0.0329
+     },
+     {
+      "chords": "I7-IV",
+      "piece_share": 0.3125,
+      "frequency": 0.0312
+     },
+     {
+      "chords": "Im-V",
+      "piece_share": 0.125,
+      "frequency": 0.0288
+     },
+     {
+      "chords": "Im-IVm",
+      "piece_share": 0.2188,
+      "frequency": 0.024
+     }
+    ],
+    "3": [
+     {
+      "chords": "I-V7-I",
+      "piece_share": 0.375,
+      "frequency": 0.0663
+     },
+     {
+      "chords": "V7-I-V7",
+      "piece_share": 0.3125,
+      "frequency": 0.0389
+     },
+     {
+      "chords": "I-IV-I",
+      "piece_share": 0.1562,
+      "frequency": 0.0263
+     },
+     {
+      "chords": "Im-V-Im",
+      "piece_share": 0.125,
+      "frequency": 0.0263
+     },
+     {
+      "chords": "Im-V7-Im",
+      "piece_share": 0.1562,
+      "frequency": 0.0257
+     },
+     {
+      "chords": "V7-Im-V7",
+      "piece_share": 0.1562,
+      "frequency": 0.0231
+     },
+     {
+      "chords": "V-Im-V",
+      "piece_share": 0.125,
+      "frequency": 0.0214
+     },
+     {
+      "chords": "IVm-V7-Im",
+      "piece_share": 0.1562,
+      "frequency": 0.0199
+     },
+     {
+      "chords": "IV-I-IV",
+      "piece_share": 0.125,
+      "frequency": 0.0195
+     },
+     {
+      "chords": "I-I7-IV",
+      "piece_share": 0.2188,
+      "frequency": 0.0175
+     }
+    ],
+    "4": [
+     {
+      "chords": "V7-I-V7-I",
+      "piece_share": 0.3125,
+      "frequency": 0.0381
+     },
+     {
+      "chords": "I-V7-I-V7",
+      "piece_share": 0.2812,
+      "frequency": 0.0279
+     },
+     {
+      "chords": "V7-Im-V7-Im",
+      "piece_share": 0.125,
+      "frequency": 0.0189
+     },
+     {
+      "chords": "I-IV-I-IV",
+      "piece_share": 0.0938,
+      "frequency": 0.0185
+     },
+     {
+      "chords": "V-Im-V-Im",
+      "piece_share": 0.125,
+      "frequency": 0.0183
+     },
+     {
+      "chords": "Im-V7-Im-V7",
+      "piece_share": 0.0625,
+      "frequency": 0.0167
+     },
+     {
+      "chords": "IV-I-IV-I",
+      "piece_share": 0.0625,
+      "frequency": 0.0163
+     },
+     {
+      "chords": "V7-I-I7-IV",
+      "piece_share": 0.1562,
+      "frequency": 0.0155
+     },
+     {
+      "chords": "Im-V-Im-V",
+      "piece_share": 0.0938,
+      "frequency": 0.0154
+     },
+     {
+      "chords": "Im-IVm-V7-Im",
+      "piece_share": 0.125,
+      "frequency": 0.0149
+     }
+    ]
+   },
+   "source": "chordonomicon",
+   "group": "tag:son cubano",
+   "role": "reference",
+   "label_reliability": "tags Spotify **de l'artiste** (pas de la chanson) ou genre principal du jeu de données : faible à moyenne",
+   "license": "CC-BY-NC-4.0 (Hugging Face ailsntua/Chordonomicon ; accords d'amateurs, statistiques seules)",
+   "songs_available": 32
+  },
+  "chordonomicon:tag:son cubano clasico": {
+   "kind": "events",
+   "pieces": 7,
+   "distinct_grids": 7,
+   "performers": 3,
+   "bars": 541,
+   "chords_inferred_share": 0.0,
+   "reliability": "juste",
+   "mode": {
+    "major": 0.2857,
+    "minor": 0.7143,
+    "key_score_median": 0.9074
+   },
+   "rhythm": {
+    "unit": "événements d'accord",
+    "note": "durée d'un accord non écrite dans cette source : aucun rythme harmonique"
+   },
+   "distinct_chords": {
+    "per_16": {
+     "n": 7,
+     "p10": 2.67,
+     "p25": 3.2,
+     "p50": 4.0,
+     "p75": 5.94,
+     "p90": 7.8,
+     "mean": 4.7774
+    },
+    "per_32": {
+     "n": 7,
+     "p10": 2.73,
+     "p25": 3.0,
+     "p50": 5.0,
+     "p75": 7.5,
+     "p90": 9.4,
+     "mean": 5.4762
+    },
+    "unit": "événements d'accord"
+   },
+   "vamp": {
+    "definition": "fenêtre de 8 événements d'accord avec ≤ 2 accords distincts",
+    "window_share": 0.231,
+    "pieces_half_or_more": 0.2857,
+    "pieces_with_vamp": 0.4286,
+    "pieces": 7
+   },
+   "sections": {
+    "pattern_pieces": 7,
+    "pattern": {
+     "sans_vamp": 0.5714,
+     "corps_puis_vamp": 0.1429,
+     "vamp_puis_corps": 0.1429,
+     "alterne": 0.1429,
+     "tout_vamp": 0.0
+    },
+    "tail_vamp_bars": {
+     "n": 1,
+     "p10": 16.0,
+     "p25": 16.0,
+     "p50": 16.0,
+     "p75": 16.0,
+     "p90": 16.0,
+     "mean": 16.0
+    },
+    "body_before_tail_bars": {
+     "n": 1,
+     "p10": 16.0,
+     "p25": 16.0,
+     "p50": 16.0,
+     "p75": 16.0,
+     "p90": 16.0,
+     "mean": 16.0
+    },
+    "period": {
+     "constant": 0.0,
+     "2": 0.1429,
+     "3": 0.1429,
+     "4": 0.0,
+     "6": 0.0,
+     "8": 0.0,
+     "12": 0.0,
+     "16": 0.0,
+     "24": 0.0,
+     "32": 0.0,
+     "48": 0.0,
+     "aucune": 0.7143
+    },
+    "period_median_bars": 3,
+    "repeat_at_lag": {
+     "2": 0.3817,
+     "4": 0.41,
+     "8": 0.3263,
+     "16": 0.3913,
+     "32": 0.2607
+    },
+    "section_label_repeat": 0.7048
+   },
+   "qualities": {
+    "by_class": {
+     "maj": 0.3659,
+     "maj7": 0.0133,
+     "min": 0.3845,
+     "min7": 0.0,
+     "minmaj7": 0.0,
+     "dom": 0.2363,
+     "dim": 0.0,
+     "hdim": 0.0,
+     "aug": 0.0,
+     "sus": 0.0,
+     "power": 0.0
+    },
+    "seventh_share": 0.2496,
+    "triad_or_sixth_share": 0.7504
+   },
+   "degrees": {
+    "I": 0.3593,
+    "bII": 0.0,
+    "II": 0.0322,
+    "bIII": 0.0145,
+    "III": 0.01,
+    "IV": 0.1254,
+    "bV": 0.0,
+    "V": 0.3313,
+    "bVI": 0.0535,
+    "VI": 0.0256,
+    "bVII": 0.0465,
+    "VII": 0.0017
+   },
+   "degree_quality": {
+    "Im": 0.2372,
+    "V7": 0.1975,
+    "V": 0.1338,
+    "IVm": 0.1068,
+    "I": 0.1036,
+    "bVI": 0.0535,
+    "bVII": 0.0335,
+    "IIm": 0.0289,
+    "IV": 0.0186,
+    "I7": 0.0185,
+    "bIII": 0.0145,
+    "bVII7": 0.013,
+    "III": 0.01,
+    "VIm": 0.01,
+    "VI": 0.0083,
+    "VI7": 0.0073,
+    "II": 0.0033,
+    "VIIm": 0.0017
+   },
+   "harmony": {
+    "dominant_chord_share": 0.2368,
+    "secondary_dominant_share": 0.034,
+    "tritone_substitution_share": 0.0,
+    "ii_V_share_of_dominants": 0.0211,
+    "chromatic_root_share": 0.0,
+    "borrowed_major_mode": {},
+    "borrowed_minor_mode": {
+     "V_majeur": 0.3399
+    },
+    "definition": "dominante secondaire = accord de dominante (qualité dom) hors degré V suivi d'un accord une quinte plus bas (I7 → IV7 du blues compris) ; emprunt = iv mineur, bVII, bVI, bIII en mode majeur (part du temps) ; en mineur, V majeur et IV majeur ; racines hors gamme = majeure, ou mineure naturelle + sensible"
+   },
+   "progressions": {
+    "note": "suites de 2 à 4 accords (degrés + famille de qualité, accords adjacents distincts), vues dans ≥ 2 pièces ; frequency = part moyenne par pièce parmi ses suites de même longueur",
+    "2": [
+     {
+      "chords": "V7-Im",
+      "piece_share": 0.4286,
+      "frequency": 0.136
+     },
+     {
+      "chords": "V-Im",
+      "piece_share": 0.2857,
+      "frequency": 0.0828
+     },
+     {
+      "chords": "Im-V7",
+      "piece_share": 0.2857,
+      "frequency": 0.0745
+     },
+     {
+      "chords": "Im-IVm",
+      "piece_share": 0.5714,
+      "frequency": 0.0688
+     },
+     {
+      "chords": "IVm-V7",
+      "piece_share": 0.2857,
+      "frequency": 0.0532
+     },
+     {
+      "chords": "bVI-V",
+      "piece_share": 0.4286,
+      "frequency": 0.0363
+     },
+     {
+      "chords": "Im-bVII",
+      "piece_share": 0.2857,
+      "frequency": 0.024
+     },
+     {
+      "chords": "I-I7",
+      "piece_share": 0.4286,
+      "frequency": 0.0193
+     },
+     {
+      "chords": "bVI-IVm",
+      "piece_share": 0.2857,
+      "frequency": 0.0179
+     },
+     {
+      "chords": "IVm-Im",
+      "piece_share": 0.4286,
+      "frequency": 0.0172
+     }
+    ],
+    "3": [
+     {
+      "chords": "Im-V7-Im",
+      "piece_share": 0.2857,
+      "frequency": 0.0753
+     },
+     {
+      "chords": "V7-Im-IVm",
+      "piece_share": 0.4286,
+      "frequency": 0.0605
+     },
+     {
+      "chords": "Im-IVm-V7",
+      "piece_share": 0.2857,
+      "frequency": 0.0523
+     },
+     {
+      "chords": "IVm-V7-Im",
+      "piece_share": 0.2857,
+      "frequency": 0.0508
+     },
+     {
+      "chords": "bVI-V-Im",
+      "piece_share": 0.2857,
+      "frequency": 0.0248
+     },
+     {
+      "chords": "IVm-Im-V7",
+      "piece_share": 0.2857,
+      "frequency": 0.0097
+     },
+     {
+      "chords": "I-I7-IV",
+      "piece_share": 0.2857,
+      "frequency": 0.0075
+     },
+     {
+      "chords": "Im-IVm-Im",
+      "piece_share": 0.2857,
+      "frequency": 0.0063
+     }
+    ],
+    "4": [
+     {
+      "chords": "V7-Im-IVm-V7",
+      "piece_share": 0.2857,
+      "frequency": 0.0514
+     },
+     {
+      "chords": "Im-IVm-V7-Im",
+      "piece_share": 0.2857,
+      "frequency": 0.0498
+     },
+     {
+      "chords": "IVm-V7-Im-IVm",
+      "piece_share": 0.2857,
+      "frequency": 0.0479
+     },
+     {
+      "chords": "IVm-Im-V7-Im",
+      "piece_share": 0.2857,
+      "frequency": 0.0099
+     },
+     {
+      "chords": "Im-V7-Im-IVm",
+      "piece_share": 0.2857,
+      "frequency": 0.0099
+     },
+     {
+      "chords": "Im-IVm-Im-V7",
+      "piece_share": 0.2857,
+      "frequency": 0.0064
+     },
+     {
+      "chords": "V7-Im-IVm-Im",
+      "piece_share": 0.2857,
+      "frequency": 0.0064
+     }
+    ]
+   },
+   "source": "chordonomicon",
+   "group": "tag:son cubano clasico",
+   "role": "reference",
+   "label_reliability": "tags Spotify **de l'artiste** (pas de la chanson) ou genre principal du jeu de données : faible à moyenne",
+   "license": "CC-BY-NC-4.0 (Hugging Face ailsntua/Chordonomicon ; accords d'amateurs, statistiques seules)",
+   "songs_available": 7
+  },
+  "groove2groove": {
+   "kind": "timed",
+   "pieces": 20,
+   "distinct_grids": 20,
+   "performers": 1,
+   "bars": 5021,
+   "chords_inferred_share": 0.0,
+   "reliability": "juste",
+   "mode": {
+    "major": 0.95,
+    "minor": 0.05,
+    "key_score_median": 1.0436
+   },
+   "rhythm": {
+    "unit": "mesures",
+    "changes_per_bar": {
+     "n": 20,
+     "p10": 1.31,
+     "p25": 1.34,
+     "p50": 1.37,
+     "p75": 1.43,
+     "p90": 1.48,
+     "mean": 1.3832
+    },
+    "bars_per_chord_mean": 0.7255,
+    "chord_length_bars": {
+     "demi_mesure": 0.6524,
+     "1": 0.2875,
+     "2": 0.0492,
+     "4": 0.0107,
+     "8": 0.0001,
+     "16_et_plus": 0.0
+    },
+    "share_of_time_in_chords_ge_4_bars": 0.0524
+   },
+   "distinct_chords": {
+    "per_16": {
+     "n": 20,
+     "p10": 9.78,
+     "p25": 9.87,
+     "p50": 10.2,
+     "p75": 10.62,
+     "p90": 10.69,
+     "mean": 10.24
+    },
+    "per_32": {
+     "n": 20,
+     "p10": 15.51,
+     "p25": 15.71,
+     "p50": 16.57,
+     "p75": 16.89,
+     "p90": 17.46,
+     "mean": 16.4571
+    },
+    "unit": "mesures"
+   },
+   "vamp": {
+    "definition": "fenêtre de 8 mesures avec ≤ 2 accords distincts",
+    "window_share": 0.0032,
+    "pieces_half_or_more": 0.0,
+    "pieces_with_vamp": 0.1,
+    "pieces": 20
+   },
+   "sections": {
+    "pattern_pieces": 20,
+    "pattern": {
+     "sans_vamp": 0.9,
+     "corps_puis_vamp": 0.0,
+     "vamp_puis_corps": 0.0,
+     "alterne": 0.1,
+     "tout_vamp": 0.0
+    },
+    "tail_vamp_bars": null,
+    "body_before_tail_bars": null,
+    "period": {
+     "constant": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "6": 0.0,
+     "8": 0.0,
+     "12": 0.0,
+     "16": 0.0,
+     "24": 0.0,
+     "32": 0.0,
+     "48": 0.0,
+     "aucune": 1.0
+    },
+    "period_median_bars": null,
+    "repeat_at_lag": {
+     "2": 0.0909,
+     "4": 0.0768,
+     "8": 0.0729,
+     "16": 0.0657,
+     "32": 0.0793
+    },
+    "section_label_repeat": null
+   },
+   "qualities": {
+    "by_class": {
+     "maj": 0.0852,
+     "maj7": 0.1715,
+     "min": 0.0293,
+     "min7": 0.2216,
+     "minmaj7": 0.0088,
+     "dom": 0.3747,
+     "dim": 0.0271,
+     "hdim": 0.0356,
+     "aug": 0.0206,
+     "sus": 0.0256,
+     "power": 0.0
+    },
+    "seventh_share": 0.7766,
+    "triad_or_sixth_share": 0.1878
+   },
+   "degrees": {
+    "I": 0.2333,
+    "bII": 0.0293,
+    "II": 0.1489,
+    "bIII": 0.0375,
+    "III": 0.0736,
+    "IV": 0.0845,
+    "bV": 0.0315,
+    "V": 0.1462,
+    "bVI": 0.0384,
+    "VI": 0.096,
+    "bVII": 0.0466,
+    "VII": 0.0343
+   },
+   "degree_quality": {
+    "I": 0.1598,
+    "V7": 0.1045,
+    "IIm": 0.0937,
+    "VI7": 0.0487,
+    "I7": 0.0449,
+    "II7": 0.0402,
+    "VIm": 0.0374,
+    "IIIm": 0.0343,
+    "IV": 0.0328,
+    "bVII7": 0.0254,
+    "IVm": 0.0233,
+    "IV7": 0.0226,
+    "Im": 0.0222,
+    "III7": 0.0215,
+    "bVI7": 0.0182,
+    "Vm": 0.0162,
+    "VII7": 0.0143,
+    "bII7": 0.0128,
+    "bIII7": 0.0113,
+    "bVI": 0.0108,
+    "Vsus": 0.0107,
+    "bV7": 0.0104,
+    "bIII°": 0.01,
+    "bVII": 0.0094
+   },
+   "harmony": {
+    "dominant_chord_share": 0.3883,
+    "secondary_dominant_share": 0.114,
+    "tritone_substitution_share": 0.0414,
+    "ii_V_share_of_dominants": 0.4049,
+    "chromatic_root_share": 0.1743,
+    "borrowed_major_mode": {
+     "bIII": 0.017,
+     "bVI": 0.0266,
+     "bVII": 0.0353,
+     "iv_mineur": 0.0217
+    },
+    "borrowed_minor_mode": {
+     "IV_majeur": 0.0317,
+     "V_majeur": 0.0744
+    },
+    "definition": "dominante secondaire = accord de dominante (qualité dom) hors degré V suivi d'un accord une quinte plus bas (I7 → IV7 du blues compris) ; emprunt = iv mineur, bVII, bVI, bIII en mode majeur (part du temps) ; en mineur, V majeur et IV majeur ; racines hors gamme = majeure, ou mineure naturelle + sensible"
+   },
+   "progressions": {
+    "note": "suites de 2 à 4 accords (degrés + famille de qualité, accords adjacents distincts), vues dans ≥ 2 pièces ; frequency = part moyenne par pièce parmi ses suites de même longueur",
+    "2": [
+     {
+      "chords": "IIm-V7",
+      "piece_share": 1.0,
+      "frequency": 0.0739
+     },
+     {
+      "chords": "V7-I",
+      "piece_share": 0.95,
+      "frequency": 0.0706
+     },
+     {
+      "chords": "VI7-IIm",
+      "piece_share": 1.0,
+      "frequency": 0.028
+     },
+     {
+      "chords": "IIIm-VI7",
+      "piece_share": 0.95,
+      "frequency": 0.0171
+     },
+     {
+      "chords": "I-IIm",
+      "piece_share": 0.95,
+      "frequency": 0.0158
+     },
+     {
+      "chords": "I7-IV",
+      "piece_share": 0.95,
+      "frequency": 0.0155
+     },
+     {
+      "chords": "I-VIm",
+      "piece_share": 0.95,
+      "frequency": 0.0123
+     },
+     {
+      "chords": "VIm-IIm",
+      "piece_share": 0.95,
+      "frequency": 0.0118
+     },
+     {
+      "chords": "Vm-I7",
+      "piece_share": 1.0,
+      "frequency": 0.0112
+     },
+     {
+      "chords": "I-VI7",
+      "piece_share": 0.95,
+      "frequency": 0.0111
+     }
+    ],
+    "3": [
+     {
+      "chords": "IIm-V7-I",
+      "piece_share": 0.95,
+      "frequency": 0.0473
+     },
+     {
+      "chords": "VI7-IIm-V7",
+      "piece_share": 0.95,
+      "frequency": 0.0209
+     },
+     {
+      "chords": "I-IIm-V7",
+      "piece_share": 0.95,
+      "frequency": 0.0118
+     },
+     {
+      "chords": "V7-I-IIm",
+      "piece_share": 0.95,
+      "frequency": 0.0102
+     },
+     {
+      "chords": "VIm-IIm-V7",
+      "piece_share": 0.95,
+      "frequency": 0.0096
+     },
+     {
+      "chords": "IIIm-VI7-IIm",
+      "piece_share": 0.9,
+      "frequency": 0.0092
+     },
+     {
+      "chords": "V7-I-VIm",
+      "piece_share": 0.9,
+      "frequency": 0.0074
+     },
+     {
+      "chords": "I-VI7-IIm",
+      "piece_share": 0.9,
+      "frequency": 0.0067
+     },
+     {
+      "chords": "II7-IIm-V7",
+      "piece_share": 0.85,
+      "frequency": 0.0062
+     },
+     {
+      "chords": "V7-I-VI7",
+      "piece_share": 0.9,
+      "frequency": 0.0062
+     }
+    ],
+    "4": [
+     {
+      "chords": "VI7-IIm-V7-I",
+      "piece_share": 0.95,
+      "frequency": 0.0144
+     },
+     {
+      "chords": "I-IIm-V7-I",
+      "piece_share": 0.95,
+      "frequency": 0.0082
+     },
+     {
+      "chords": "V7-I-IIm-V7",
+      "piece_share": 0.85,
+      "frequency": 0.008
+     },
+     {
+      "chords": "IIm-V7-I-IIm",
+      "piece_share": 0.95,
+      "frequency": 0.0072
+     },
+     {
+      "chords": "IIIm-VI7-IIm-V7",
+      "piece_share": 0.9,
+      "frequency": 0.0071
+     },
+     {
+      "chords": "VIm-IIm-V7-I",
+      "piece_share": 0.9,
+      "frequency": 0.0055
+     },
+     {
+      "chords": "I-VI7-IIm-V7",
+      "piece_share": 0.85,
+      "frequency": 0.0053
+     },
+     {
+      "chords": "IIm-V7-I-VIm",
+      "piece_share": 0.8,
+      "frequency": 0.0049
+     },
+     {
+      "chords": "IIm-V7-I-VI7",
+      "piece_share": 0.75,
+      "frequency": 0.0041
+     },
+     {
+      "chords": "IIm-V7-IIm-V7",
+      "piece_share": 0.7,
+      "frequency": 0.004
+     }
+    ]
+   },
+   "source": "groove2groove",
+   "group": null,
+   "role": "control",
+   "label_reliability": "nom de style Band-in-a-Box, mais **grilles tirées au hasard** (4 par style en `train`, 60 en `val`/`test`/`itest`, chaque grille jouée dans ~5 styles) : aucune information d'harmonie propre au style",
+   "license": "CC-BY-NC-4.0 (README de l'archive ; Zenodo 3958000)"
+  },
+  "lmd:salsa": {
+   "kind": "timed",
+   "pieces": 2,
+   "distinct_grids": 2,
+   "performers": null,
+   "bars": 375,
+   "chords_inferred_share": 1.0,
+   "reliability": "peu",
+   "mode": {
+    "major": 0.0,
+    "minor": 1.0,
+    "key_score_median": 1.1624
+   },
+   "rhythm": {
+    "unit": "mesures",
+    "changes_per_bar": {
+     "n": 2,
+     "p10": 0.88,
+     "p25": 0.98,
+     "p50": 1.14,
+     "p75": 1.3,
+     "p90": 1.4,
+     "mean": 1.1395
+    },
+    "bars_per_chord_mean": 0.9557,
+    "chord_length_bars": {
+     "demi_mesure": 0.7308,
+     "1": 0.1739,
+     "2": 0.0704,
+     "4": 0.0228,
+     "8": 0.0021,
+     "16_et_plus": 0.0
+    },
+    "share_of_time_in_chords_ge_4_bars": 0.1362
+   },
+   "distinct_chords": {
+    "per_16": {
+     "n": 2,
+     "p10": 5.02,
+     "p25": 5.04,
+     "p50": 5.09,
+     "p75": 5.13,
+     "p90": 5.16,
+     "mean": 5.0882
+    },
+    "per_32": {
+     "n": 2,
+     "p10": 5.8,
+     "p25": 6.0,
+     "p50": 6.33,
+     "p75": 6.67,
+     "p90": 6.87,
+     "mean": 6.3333
+    },
+    "unit": "mesures"
+   },
+   "vamp": {
+    "definition": "fenêtre de 8 mesures avec ≤ 2 accords distincts",
+    "window_share": 0.2819,
+    "pieces_half_or_more": 0.0,
+    "pieces_with_vamp": 1.0,
+    "pieces": 2
+   },
+   "sections": {
+    "pattern_pieces": 2,
+    "pattern": {
+     "sans_vamp": 0.0,
+     "corps_puis_vamp": 0.0,
+     "vamp_puis_corps": 0.0,
+     "alterne": 1.0,
+     "tout_vamp": 0.0
+    },
+    "tail_vamp_bars": null,
+    "body_before_tail_bars": null,
+    "period": {
+     "constant": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "6": 0.0,
+     "8": 0.0,
+     "12": 0.0,
+     "16": 0.0,
+     "24": 0.0,
+     "32": 0.0,
+     "48": 0.0,
+     "aucune": 1.0
+    },
+    "period_median_bars": null,
+    "repeat_at_lag": {
+     "2": 0.29,
+     "4": 0.3164,
+     "8": 0.3935,
+     "16": 0.2912,
+     "32": 0.3194
+    },
+    "section_label_repeat": null
+   },
+   "qualities": {
+    "by_class": {
+     "maj": 0.2286,
+     "maj7": 0.0575,
+     "min": 0.3865,
+     "min7": 0.1016,
+     "minmaj7": 0.0,
+     "dom": 0.1345,
+     "dim": 0.0766,
+     "hdim": 0.0,
+     "aug": 0.0,
+     "sus": 0.0147,
+     "power": 0.0
+    },
+    "seventh_share": 0.2936,
+    "triad_or_sixth_share": 0.7064
+   },
+   "degrees": {
+    "I": 0.3665,
+    "bII": 0.0009,
+    "II": 0.0249,
+    "bIII": 0.0553,
+    "III": 0.0018,
+    "IV": 0.1161,
+    "bV": 0.0102,
+    "V": 0.2694,
+    "bVI": 0.0443,
+    "VI": 0.012,
+    "bVII": 0.0443,
+    "VII": 0.0543
+   },
+   "degree_quality": {
+    "Im": 0.3471,
+    "V": 0.1404,
+    "V7": 0.1179,
+    "IVm": 0.1097,
+    "bIII": 0.0534,
+    "VII°": 0.0534,
+    "bVII": 0.0434,
+    "bVI": 0.0406,
+    "IIm": 0.0249,
+    "VI°": 0.012,
+    "I7": 0.0102,
+    "bV°": 0.0102,
+    "Vsus": 0.0101,
+    "I": 0.0055,
+    "IV7": 0.0037,
+    "Isus": 0.0037,
+    "IV": 0.0028,
+    "bIIIm": 0.0018,
+    "bVIm": 0.0018,
+    "IIIm": 0.0009,
+    "bVI7": 0.0009,
+    "Vm": 0.0009,
+    "III7": 0.0009,
+    "VIIm": 0.0009
+   },
+   "harmony": {
+    "dominant_chord_share": 0.1603,
+    "secondary_dominant_share": 0.0,
+    "tritone_substitution_share": 0.0,
+    "ii_V_share_of_dominants": 0.0275,
+    "chromatic_root_share": 0.025,
+    "borrowed_major_mode": null,
+    "borrowed_minor_mode": {
+     "IV_majeur": 0.0064,
+     "V_majeur": 0.2583
+    },
+    "definition": "dominante secondaire = accord de dominante (qualité dom) hors degré V suivi d'un accord une quinte plus bas (I7 → IV7 du blues compris) ; emprunt = iv mineur, bVII, bVI, bIII en mode majeur (part du temps) ; en mineur, V majeur et IV majeur ; racines hors gamme = majeure, ou mineure naturelle + sensible"
+   },
+   "progressions": {
+    "note": "suites de 2 à 4 accords (degrés + famille de qualité, accords adjacents distincts), vues dans ≥ 2 pièces ; frequency = part moyenne par pièce parmi ses suites de même longueur",
+    "2": [
+     {
+      "chords": "V-Im",
+      "piece_share": 1.0,
+      "frequency": 0.0868
+     },
+     {
+      "chords": "Im-V",
+      "piece_share": 1.0,
+      "frequency": 0.0269
+     },
+     {
+      "chords": "bVII-bIII",
+      "piece_share": 1.0,
+      "frequency": 0.0147
+     },
+     {
+      "chords": "Im-VI°",
+      "piece_share": 1.0,
+      "frequency": 0.0074
+     }
+    ],
+    "3": [],
+    "4": []
+   },
+   "source": "lmd",
+   "group": "salsa",
+   "role": "proxy",
+   "label_reliability": "règle de vote `bank/rules.json` sur tags Last.fm et titres : moyenne",
+   "license": "CC-BY-4.0 (compilation ; droits des œuvres non garantis)"
+  },
+  "lmd_clean:salsa": {
+   "kind": "timed",
+   "pieces": 1,
+   "distinct_grids": 1,
+   "performers": null,
+   "bars": 123,
+   "chords_inferred_share": 1.0,
+   "reliability": "peu",
+   "mode": {
+    "major": 0.0,
+    "minor": 1.0,
+    "key_score_median": 1.0095
+   },
+   "rhythm": {
+    "unit": "mesures",
+    "changes_per_bar": {
+     "n": 1,
+     "p10": 1.46,
+     "p25": 1.46,
+     "p50": 1.46,
+     "p75": 1.46,
+     "p90": 1.46,
+     "mean": 1.4634
+    },
+    "bars_per_chord_mean": 0.6833,
+    "chord_length_bars": {
+     "demi_mesure": 0.9222,
+     "1": 0.0611,
+     "2": 0.0,
+     "4": 0.0111,
+     "8": 0.0,
+     "16_et_plus": 0.0056
+    },
+    "share_of_time_in_chords_ge_4_bars": 0.2134
+   },
+   "distinct_chords": {
+    "per_16": {
+     "n": 1,
+     "p10": 3.14,
+     "p25": 3.14,
+     "p50": 3.14,
+     "p75": 3.14,
+     "p90": 3.14,
+     "mean": 3.1429
+    },
+    "per_32": {
+     "n": 1,
+     "p10": 4.0,
+     "p25": 4.0,
+     "p50": 4.0,
+     "p75": 4.0,
+     "p90": 4.0,
+     "mean": 4.0
+    },
+    "unit": "mesures"
+   },
+   "vamp": {
+    "definition": "fenêtre de 8 mesures avec ≤ 2 accords distincts",
+    "window_share": 0.4,
+    "pieces_half_or_more": 0.0,
+    "pieces_with_vamp": 1.0,
+    "pieces": 1
+   },
+   "sections": {
+    "pattern_pieces": 1,
+    "pattern": {
+     "sans_vamp": 0.0,
+     "corps_puis_vamp": 0.0,
+     "vamp_puis_corps": 0.0,
+     "alterne": 1.0,
+     "tout_vamp": 0.0
+    },
+    "tail_vamp_bars": null,
+    "body_before_tail_bars": null,
+    "period": {
+     "constant": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "6": 0.0,
+     "8": 0.0,
+     "12": 0.0,
+     "16": 0.0,
+     "24": 0.0,
+     "32": 0.0,
+     "48": 0.0,
+     "aucune": 1.0
+    },
+    "period_median_bars": null,
+    "repeat_at_lag": {
+     "2": 0.5983,
+     "4": 0.6087,
+     "8": 0.4685,
+     "16": 0.4175,
+     "32": 0.4023
+    },
+    "section_label_repeat": null
+   },
+   "qualities": {
+    "by_class": {
+     "maj": 0.3933,
+     "maj7": 0.0,
+     "min": 0.0,
+     "min7": 0.4895,
+     "minmaj7": 0.0,
+     "dom": 0.0628,
+     "dim": 0.0,
+     "hdim": 0.0,
+     "aug": 0.0,
+     "sus": 0.0544,
+     "power": 0.0
+    },
+    "seventh_share": 0.5523,
+    "triad_or_sixth_share": 0.4477
+   },
+   "degrees": {
+    "I": 0.1883,
+    "bII": 0.0,
+    "II": 0.0,
+    "bIII": 0.1046,
+    "III": 0.0,
+    "IV": 0.3096,
+    "bV": 0.0,
+    "V": 0.0,
+    "bVI": 0.3096,
+    "VI": 0.0,
+    "bVII": 0.0879,
+    "VII": 0.0
+   },
+   "degree_quality": {
+    "bVI": 0.3096,
+    "IVm": 0.3013,
+    "Im": 0.1883,
+    "bVII7": 0.0628,
+    "bIII": 0.0586,
+    "bIIIsus": 0.046,
+    "bVII": 0.0251,
+    "IVsus": 0.0084
+   },
+   "harmony": {
+    "dominant_chord_share": 0.0833,
+    "secondary_dominant_share": 0.0,
+    "tritone_substitution_share": 0.0,
+    "ii_V_share_of_dominants": 0.0,
+    "chromatic_root_share": 0.0,
+    "borrowed_major_mode": null,
+    "borrowed_minor_mode": {},
+    "definition": "dominante secondaire = accord de dominante (qualité dom) hors degré V suivi d'un accord une quinte plus bas (I7 → IV7 du blues compris) ; emprunt = iv mineur, bVII, bVI, bIII en mode majeur (part du temps) ; en mineur, V majeur et IV majeur ; racines hors gamme = majeure, ou mineure naturelle + sensible"
+   },
+   "progressions": {
+    "note": "suites de 2 à 4 accords (degrés + famille de qualité, accords adjacents distincts), vues dans ≥ 2 pièces ; frequency = part moyenne par pièce parmi ses suites de même longueur",
+    "2": [],
+    "3": [],
+    "4": []
+   },
+   "source": "lmd_clean",
+   "group": "salsa",
+   "role": "proxy",
+   "label_reliability": "titre : moyenne",
+   "license": "CC-BY-4.0 (compilation ; droits des œuvres non garantis)"
+  },
+  "midi_archives:salsa": {
+   "kind": "timed",
+   "pieces": 7,
+   "distinct_grids": 6,
+   "performers": null,
+   "bars": 680,
+   "chords_inferred_share": 1.0,
+   "reliability": "juste",
+   "mode": {
+    "major": 0.7143,
+    "minor": 0.2857,
+    "key_score_median": 0.8768
+   },
+   "rhythm": {
+    "unit": "mesures",
+    "changes_per_bar": {
+     "n": 7,
+     "p10": 0.86,
+     "p25": 1.14,
+     "p50": 1.42,
+     "p75": 1.5,
+     "p90": 1.61,
+     "mean": 1.3128
+    },
+    "bars_per_chord_mean": 0.8155,
+    "chord_length_bars": {
+     "demi_mesure": 0.5505,
+     "1": 0.3805,
+     "2": 0.0567,
+     "4": 0.0099,
+     "8": 0.0,
+     "16_et_plus": 0.0025
+    },
+    "share_of_time_in_chords_ge_4_bars": 0.1029
+   },
+   "distinct_chords": {
+    "per_16": {
+     "n": 7,
+     "p10": 6.8,
+     "p25": 7.0,
+     "p50": 8.0,
+     "p75": 8.43,
+     "p90": 9.22,
+     "mean": 7.9084
+    },
+    "per_32": {
+     "n": 7,
+     "p10": 8.8,
+     "p25": 10.0,
+     "p50": 11.5,
+     "p75": 13.25,
+     "p90": 14.4,
+     "mean": 11.5714
+    },
+    "unit": "mesures"
+   },
+   "vamp": {
+    "definition": "fenêtre de 8 mesures avec ≤ 2 accords distincts",
+    "window_share": 0.1056,
+    "pieces_half_or_more": 0.0,
+    "pieces_with_vamp": 0.5714,
+    "pieces": 7
+   },
+   "sections": {
+    "pattern_pieces": 7,
+    "pattern": {
+     "sans_vamp": 0.4286,
+     "corps_puis_vamp": 0.5714,
+     "vamp_puis_corps": 0.0,
+     "alterne": 0.0,
+     "tout_vamp": 0.0
+    },
+    "tail_vamp_bars": {
+     "n": 4,
+     "p10": 10.4,
+     "p25": 14.0,
+     "p50": 16.0,
+     "p75": 20.0,
+     "p90": 27.2,
+     "mean": 18.0
+    },
+    "body_before_tail_bars": {
+     "n": 4,
+     "p10": 48.0,
+     "p25": 48.0,
+     "p50": 64.0,
+     "p75": 106.0,
+     "p90": 152.8,
+     "mean": 90.0
+    },
+    "period": {
+     "constant": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "6": 0.0,
+     "8": 0.0,
+     "12": 0.0,
+     "16": 0.0,
+     "24": 0.0,
+     "32": 0.0,
+     "48": 0.0,
+     "aucune": 1.0
+    },
+    "period_median_bars": null,
+    "repeat_at_lag": {
+     "2": 0.1832,
+     "4": 0.3092,
+     "8": 0.3185,
+     "16": 0.2001,
+     "32": 0.2849
+    },
+    "section_label_repeat": null
+   },
+   "qualities": {
+    "by_class": {
+     "maj": 0.1447,
+     "maj7": 0.1562,
+     "min": 0.0915,
+     "min7": 0.1844,
+     "minmaj7": 0.0,
+     "dom": 0.1785,
+     "dim": 0.0297,
+     "hdim": 0.0,
+     "aug": 0.0,
+     "sus": 0.215,
+     "power": 0.0
+    },
+    "seventh_share": 0.5191,
+    "triad_or_sixth_share": 0.4809
+   },
+   "degrees": {
+    "I": 0.2292,
+    "bII": 0.0154,
+    "II": 0.0805,
+    "bIII": 0.0518,
+    "III": 0.0666,
+    "IV": 0.1972,
+    "bV": 0.0066,
+    "V": 0.1974,
+    "bVI": 0.0505,
+    "VI": 0.0552,
+    "bVII": 0.0329,
+    "VII": 0.0166
+   },
+   "degree_quality": {
+    "I": 0.0894,
+    "IVsus": 0.0833,
+    "V7": 0.0714,
+    "Vm": 0.0687,
+    "IV": 0.0617,
+    "Im": 0.0613,
+    "VIm": 0.0435,
+    "IVm": 0.041,
+    "Isus": 0.0379,
+    "bVI": 0.0373,
+    "Vsus": 0.0371,
+    "bIII": 0.0344,
+    "IIsus": 0.0324,
+    "I7": 0.0321,
+    "II7": 0.0293,
+    "III": 0.0241,
+    "bVII": 0.0201,
+    "V": 0.018,
+    "III7": 0.0179,
+    "IIm": 0.0168,
+    "IIIm": 0.0162,
+    "IV7": 0.0112,
+    "bII": 0.0108,
+    "VII°": 0.0107
+   },
+   "harmony": {
+    "dominant_chord_share": 0.1998,
+    "secondary_dominant_share": 0.0347,
+    "tritone_substitution_share": 0.0011,
+    "ii_V_share_of_dominants": 0.0841,
+    "chromatic_root_share": 0.1186,
+    "borrowed_major_mode": {
+     "bIII": 0.0345,
+     "bVI": 0.029,
+     "bVII": 0.0211,
+     "iv_mineur": 0.0157
+    },
+    "borrowed_minor_mode": {
+     "IV_majeur": 0.0183,
+     "V_majeur": 0.125
+    },
+    "definition": "dominante secondaire = accord de dominante (qualité dom) hors degré V suivi d'un accord une quinte plus bas (I7 → IV7 du blues compris) ; emprunt = iv mineur, bVII, bVI, bIII en mode majeur (part du temps) ; en mineur, V majeur et IV majeur ; racines hors gamme = majeure, ou mineure naturelle + sensible"
+   },
+   "progressions": {
+    "note": "suites de 2 à 4 accords (degrés + famille de qualité, accords adjacents distincts), vues dans ≥ 2 pièces ; frequency = part moyenne par pièce parmi ses suites de même longueur",
+    "2": [
+     {
+      "chords": "Im-Vsus",
+      "piece_share": 0.5714,
+      "frequency": 0.0232
+     },
+     {
+      "chords": "IIsus-bVI",
+      "piece_share": 0.4286,
+      "frequency": 0.0153
+     },
+     {
+      "chords": "IIsus-II7",
+      "piece_share": 0.5714,
+      "frequency": 0.0146
+     },
+     {
+      "chords": "V7-Isus",
+      "piece_share": 0.7143,
+      "frequency": 0.0146
+     },
+     {
+      "chords": "I-Vm",
+      "piece_share": 0.4286,
+      "frequency": 0.0139
+     },
+     {
+      "chords": "Vm-I7",
+      "piece_share": 0.4286,
+      "frequency": 0.0139
+     },
+     {
+      "chords": "Vsus-V7",
+      "piece_share": 0.4286,
+      "frequency": 0.0139
+     },
+     {
+      "chords": "VIm-IV",
+      "piece_share": 0.4286,
+      "frequency": 0.0132
+     },
+     {
+      "chords": "VIm-V7",
+      "piece_share": 0.2857,
+      "frequency": 0.0127
+     },
+     {
+      "chords": "I7-Vm",
+      "piece_share": 0.2857,
+      "frequency": 0.0123
+     }
+    ],
+    "3": [
+     {
+      "chords": "I-Vm-IVsus",
+      "piece_share": 0.2857,
+      "frequency": 0.0124
+     },
+     {
+      "chords": "I7-Vm-I",
+      "piece_share": 0.2857,
+      "frequency": 0.0124
+     },
+     {
+      "chords": "I7-Vsus-I7",
+      "piece_share": 0.2857,
+      "frequency": 0.0124
+     },
+     {
+      "chords": "II7-I°-Vm",
+      "piece_share": 0.2857,
+      "frequency": 0.0124
+     },
+     {
+      "chords": "IIsus-II7-I°",
+      "piece_share": 0.2857,
+      "frequency": 0.0124
+     },
+     {
+      "chords": "IV7-IIsus-II7",
+      "piece_share": 0.2857,
+      "frequency": 0.0124
+     },
+     {
+      "chords": "Im-Vsus-V7",
+      "piece_share": 0.2857,
+      "frequency": 0.0124
+     },
+     {
+      "chords": "I°-Vm-I7",
+      "piece_share": 0.2857,
+      "frequency": 0.0124
+     },
+     {
+      "chords": "Vm-I-Vm",
+      "piece_share": 0.2857,
+      "frequency": 0.0124
+     },
+     {
+      "chords": "Vm-I7-Vsus",
+      "piece_share": 0.2857,
+      "frequency": 0.0124
+     }
+    ],
+    "4": [
+     {
+      "chords": "I7-Vm-I-Vm",
+      "piece_share": 0.2857,
+      "frequency": 0.0126
+     },
+     {
+      "chords": "I7-Vsus-I7-Vm",
+      "piece_share": 0.2857,
+      "frequency": 0.0126
+     },
+     {
+      "chords": "II7-I°-Vm-I7",
+      "piece_share": 0.2857,
+      "frequency": 0.0126
+     },
+     {
+      "chords": "IIsus-II7-I°-Vm",
+      "piece_share": 0.2857,
+      "frequency": 0.0126
+     },
+     {
+      "chords": "IV7-IIsus-II7-I°",
+      "piece_share": 0.2857,
+      "frequency": 0.0126
+     },
+     {
+      "chords": "I°-Vm-I7-Vsus",
+      "piece_share": 0.2857,
+      "frequency": 0.0126
+     },
+     {
+      "chords": "Vm-I-Vm-IVsus",
+      "piece_share": 0.2857,
+      "frequency": 0.0126
+     },
+     {
+      "chords": "Vm-I7-Vsus-I7",
+      "piece_share": 0.2857,
+      "frequency": 0.0126
+     },
+     {
+      "chords": "Vsus-I7-Vm-I",
+      "piece_share": 0.2857,
+      "frequency": 0.0126
+     },
+     {
+      "chords": "I-Vm-IVsus-Im",
+      "piece_share": 0.2857,
+      "frequency": 0.0094
+     }
+    ]
+   },
+   "source": "midi_archives",
+   "group": "salsa",
+   "role": "proxy",
+   "label_reliability": "titre : moyenne",
+   "license": "inconnue (statistiques seules)"
+  }
+ },
+ "limits": [
+  "rythme harmonique : aucune source directe temporelle assez fiable ; les valeurs de durée ne sont pas une cible"
+ ]
+}

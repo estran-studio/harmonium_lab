@@ -18,7 +18,7 @@ import json
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 
 from ..backing.corpus_cache import ROOT, fetch, open_verified, write_json, write_jsonl, write_version
 from ..trad.download import Fetcher
@@ -435,7 +435,10 @@ def lmd_labels() -> tuple[dict, dict, dict]:
     return best, tags, titles
 
 
-def classify_pool() -> tuple[dict[tuple[str, str, str | None], Bucket], list[dict[str, Any]], dict[str, Counter]]:
+def classify_pool(
+    observer: Callable[[tuple[str, str, str | None], Piece], None] | None = None,
+) -> tuple[dict[tuple[str, str, str | None], Bucket], list[dict[str, Any]], dict[str, Counter]]:
+    """Classe tout le pool (règle L1). `observer((sous-style, source, proxy), pièce)` voit chaque pièce acceptée (accords prêts)."""
     buckets: dict[tuple[str, str, str | None], Bucket] = defaultdict(Bucket)
     rows: list[dict[str, Any]] = []
     stats: dict[str, Counter] = defaultdict(Counter)
@@ -498,6 +501,8 @@ def classify_pool() -> tuple[dict[tuple[str, str, str | None], Bucket], list[dic
             sub = decision.sub_style or PROXY_SOURCES[decision.proxy]  # type: ignore[index]
             proxy = decision.proxy
             buckets[(sub, source, proxy)].add(piece, decision.tier, cand.hints)
+            if observer is not None:
+                observer((sub, source, proxy), piece)
     for sub, proxy, piece in latin_pool.gmd_pieces(raw("gmd") / s1.SOURCES["gmd"]["archive"]):
         prepare(piece, infer=False)
         buckets[(sub, "gmd", proxy)].add(piece, None, ())

@@ -84,6 +84,11 @@ FIELDS: dict[str, list[tuple[str, str]]] = {
     "timing.comp_snare_p50": TIMING_TRACK("Chords") + TIMING_TRACK("PercussionHigh"),
     "timing.comp_snare_sd": TIMING_TRACK("Chords") + TIMING_TRACK("PercussionHigh"),
 }
+# Harmonie : la grille par défaut du profil (boucles, accords, durées) et ce que la session et l'arc y ajoutent.
+HARMONY = [("profile.toml", "harmony"), ("profile.toml", "harmony.parts.Grille"), ("session.toml", "variants[group=harmonie]")]
+for _key in ("changes_per_bar", "chord_length", "distinct_16", "distinct_32", "vamp_share", "repeat_8", "repeat_16", "qualities", "dominant_share",
+             "secondary_dominant", "degrees", "chromatic", "minor"):
+    FIELDS[f"harmony.{_key}"] = HARMONY
 for _role in ("kick", "snare", "sidestick", "hat_closed", "hat_pedal", "hat_open", "ride", "ride_bell", "crash", "tom"):
     FIELDS[f"drums.hits_{_role}"] = DRUM_FIGURES
 for _role in ("kick", "snare", "hat_closed", "hat_pedal", "hat_open", "ride"):

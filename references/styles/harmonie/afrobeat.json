@@ -1,0 +1,344 @@
+{
+ "style": "afrobeat",
+ "version": "H1-1",
+ "reliability_rule": {
+  "assez": "≥ 8 grilles distinctes, ≥ 3 interprètes (ou interprète inconnu), ≥ 300 mesures",
+  "juste": "≥ 3 grilles distinctes et ≥ 60 mesures",
+  "peu": "en dessous"
+ },
+ "sources": {
+  "lmd": {
+   "kind": "timed",
+   "pieces": 2,
+   "distinct_grids": 2,
+   "performers": null,
+   "bars": 109,
+   "chords_inferred_share": 1.0,
+   "reliability": "peu",
+   "mode": {
+    "major": 0.5,
+    "minor": 0.5,
+    "key_score_median": 1.0654
+   },
+   "rhythm": {
+    "unit": "mesures",
+    "changes_per_bar": {
+     "n": 2,
+     "p10": 0.89,
+     "p25": 0.9,
+     "p50": 0.91,
+     "p75": 0.93,
+     "p90": 0.94,
+     "mean": 0.9131
+    },
+    "bars_per_chord_mean": 1.0967,
+    "chord_length_bars": {
+     "demi_mesure": 0.2475,
+     "1": 0.6634,
+     "2": 0.0792,
+     "4": 0.0,
+     "8": 0.0099,
+     "16_et_plus": 0.0
+    },
+    "share_of_time_in_chords_ge_4_bars": 0.05
+   },
+   "distinct_chords": {
+    "per_16": {
+     "n": 2,
+     "p10": 3.98,
+     "p25": 4.31,
+     "p50": 4.88,
+     "p75": 5.44,
+     "p90": 5.78,
+     "mean": 4.875
+    },
+    "per_32": {
+     "n": 2,
+     "p10": 4.2,
+     "p25": 4.5,
+     "p50": 5.0,
+     "p75": 5.5,
+     "p90": 5.8,
+     "mean": 5.0
+    },
+    "unit": "mesures"
+   },
+   "vamp": {
+    "definition": "fenêtre de 8 mesures avec ≤ 2 accords distincts",
+    "window_share": 0.0556,
+    "pieces_half_or_more": 0.0,
+    "pieces_with_vamp": 0.5,
+    "pieces": 2
+   },
+   "sections": {
+    "pattern_pieces": 2,
+    "pattern": {
+     "sans_vamp": 0.5,
+     "corps_puis_vamp": 0.0,
+     "vamp_puis_corps": 0.5,
+     "alterne": 0.0,
+     "tout_vamp": 0.0
+    },
+    "tail_vamp_bars": null,
+    "body_before_tail_bars": null,
+    "period": {
+     "constant": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "6": 0.0,
+     "8": 0.5,
+     "12": 0.0,
+     "16": 0.5,
+     "24": 0.0,
+     "32": 0.0,
+     "48": 0.0,
+     "aucune": 0.0
+    },
+    "period_median_bars": 16,
+    "repeat_at_lag": {
+     "2": 0.0956,
+     "4": 0.3674,
+     "8": 0.75,
+     "16": 0.9722,
+     "32": 0.9211
+    },
+    "section_label_repeat": null
+   },
+   "qualities": {
+    "by_class": {
+     "maj": 0.6791,
+     "maj7": 0.0,
+     "min": 0.2308,
+     "min7": 0.0758,
+     "minmaj7": 0.0,
+     "dom": 0.0143,
+     "dim": 0.0,
+     "hdim": 0.0,
+     "aug": 0.0,
+     "sus": 0.0,
+     "power": 0.0
+    },
+    "seventh_share": 0.0901,
+    "triad_or_sixth_share": 0.9099
+   },
+   "degrees": {
+    "I": 0.2835,
+    "bII": 0.0,
+    "II": 0.1,
+    "bIII": 0.0615,
+    "III": 0.0,
+    "IV": 0.1516,
+    "bV": 0.0,
+    "V": 0.2659,
+    "bVI": 0.0615,
+    "VI": 0.0143,
+    "bVII": 0.0615,
+    "VII": 0.0
+   },
+   "degree_quality": {
+    "V": 0.2659,
+    "I": 0.2,
+    "IVm": 0.1231,
+    "IIm": 0.1,
+    "Im": 0.0692,
+    "bVII": 0.0615,
+    "bIII": 0.0615,
+    "bVI": 0.0615,
+    "IV": 0.0286,
+    "I7": 0.0143,
+    "VIm": 0.0143
+   },
+   "harmony": {
+    "dominant_chord_share": 0.0278,
+    "secondary_dominant_share": 0.0278,
+    "tritone_substitution_share": 0.0,
+    "ii_V_share_of_dominants": 0.0,
+    "chromatic_root_share": 0.0,
+    "borrowed_major_mode": {},
+    "borrowed_minor_mode": {
+     "V_majeur": 0.2462
+    },
+    "definition": "dominante secondaire = accord de dominante (qualité dom) hors degré V suivi d'un accord une quinte plus bas (I7 → IV7 du blues compris) ; emprunt = iv mineur, bVII, bVI, bIII en mode majeur (part du temps) ; en mineur, V majeur et IV majeur ; racines hors gamme = majeure, ou mineure naturelle + sensible"
+   },
+   "progressions": {
+    "note": "suites de 2 à 4 accords (degrés + famille de qualité, accords adjacents distincts), vues dans ≥ 2 pièces ; frequency = part moyenne par pièce parmi ses suites de même longueur",
+    "2": [],
+    "3": [],
+    "4": []
+   },
+   "source": "lmd",
+   "group": null,
+   "role": "reference",
+   "label_reliability": "règle de vote `bank/rules.json` sur tags Last.fm et titres : moyenne",
+   "license": "CC-BY-4.0 (compilation ; droits des œuvres non garantis)"
+  },
+  "pdmx": {
+   "kind": "timed",
+   "pieces": 1,
+   "distinct_grids": 1,
+   "performers": null,
+   "bars": 32,
+   "chords_inferred_share": 1.0,
+   "reliability": "peu",
+   "mode": {
+    "major": 0.0,
+    "minor": 1.0,
+    "key_score_median": 0.9836
+   },
+   "rhythm": {
+    "unit": "mesures",
+    "changes_per_bar": {
+     "n": 1,
+     "p10": 2.06,
+     "p25": 2.06,
+     "p50": 2.06,
+     "p75": 2.06,
+     "p90": 2.06,
+     "mean": 2.0625
+    },
+    "bars_per_chord_mean": 0.4848,
+    "chord_length_bars": {
+     "demi_mesure": 0.9091,
+     "1": 0.0758,
+     "2": 0.0152,
+     "4": 0.0,
+     "8": 0.0,
+     "16_et_plus": 0.0
+    },
+    "share_of_time_in_chords_ge_4_bars": 0.0
+   },
+   "distinct_chords": {
+    "per_16": {
+     "n": 1,
+     "p10": 4.5,
+     "p25": 4.5,
+     "p50": 4.5,
+     "p75": 4.5,
+     "p90": 4.5,
+     "mean": 4.5
+    },
+    "per_32": {
+     "n": 1,
+     "p10": 5.0,
+     "p25": 5.0,
+     "p50": 5.0,
+     "p75": 5.0,
+     "p90": 5.0,
+     "mean": 5.0
+    },
+    "unit": "mesures"
+   },
+   "vamp": {
+    "definition": "fenêtre de 8 mesures avec ≤ 2 accords distincts",
+    "window_share": 0.0,
+    "pieces_half_or_more": 0.0,
+    "pieces_with_vamp": 0.0,
+    "pieces": 1
+   },
+   "sections": {
+    "pattern_pieces": 1,
+    "pattern": {
+     "sans_vamp": 1.0,
+     "corps_puis_vamp": 0.0,
+     "vamp_puis_corps": 0.0,
+     "alterne": 0.0,
+     "tout_vamp": 0.0
+    },
+    "tail_vamp_bars": null,
+    "body_before_tail_bars": null,
+    "period": {
+     "constant": 0.0,
+     "2": 0.0,
+     "3": 0.0,
+     "4": 0.0,
+     "6": 0.0,
+     "8": 0.0,
+     "12": 0.0,
+     "16": 0.0,
+     "24": 0.0,
+     "32": 0.0,
+     "48": 0.0,
+     "aucune": 1.0
+    },
+    "period_median_bars": null,
+    "repeat_at_lag": {
+     "2": 0.5333,
+     "4": 0.6786,
+     "8": 0.5,
+     "16": 0.25,
+     "32": null
+    },
+    "section_label_repeat": null
+   },
+   "qualities": {
+    "by_class": {
+     "maj": 0.1644,
+     "maj7": 0.2055,
+     "min": 0.1507,
+     "min7": 0.2603,
+     "minmaj7": 0.0,
+     "dom": 0.137,
+     "dim": 0.0,
+     "hdim": 0.0,
+     "aug": 0.0,
+     "sus": 0.0822,
+     "power": 0.0
+    },
+    "seventh_share": 0.6028,
+    "triad_or_sixth_share": 0.3973
+   },
+   "degrees": {
+    "I": 0.3288,
+    "bII": 0.0274,
+    "II": 0.0,
+    "bIII": 0.0274,
+    "III": 0.0,
+    "IV": 0.1096,
+    "bV": 0.0,
+    "V": 0.137,
+    "bVI": 0.2329,
+    "VI": 0.0,
+    "bVII": 0.137,
+    "VII": 0.0
+   },
+   "degree_quality": {
+    "Im": 0.3014,
+    "bVI": 0.2329,
+    "bVII7": 0.137,
+    "IVm": 0.1096,
+    "V": 0.0822,
+    "Vsus": 0.0548,
+    "bII": 0.0274,
+    "bIII": 0.0274,
+    "Isus": 0.0274
+   },
+   "harmony": {
+    "dominant_chord_share": 0.1212,
+    "secondary_dominant_share": 0.0,
+    "tritone_substitution_share": 0.0,
+    "ii_V_share_of_dominants": 0.0,
+    "chromatic_root_share": 0.0274,
+    "borrowed_major_mode": null,
+    "borrowed_minor_mode": {
+     "V_majeur": 0.0822
+    },
+    "definition": "dominante secondaire = accord de dominante (qualité dom) hors degré V suivi d'un accord une quinte plus bas (I7 → IV7 du blues compris) ; emprunt = iv mineur, bVII, bVI, bIII en mode majeur (part du temps) ; en mineur, V majeur et IV majeur ; racines hors gamme = majeure, ou mineure naturelle + sensible"
+   },
+   "progressions": {
+    "note": "suites de 2 à 4 accords (degrés + famille de qualité, accords adjacents distincts), vues dans ≥ 2 pièces ; frequency = part moyenne par pièce parmi ses suites de même longueur",
+    "2": [],
+    "3": [],
+    "4": []
+   },
+   "source": "pdmx",
+   "group": null,
+   "role": "reference",
+   "label_reliability": "genre de la partition (MuseScore) : faible",
+   "license": "CC0 / CC-BY-4.0 selon partition (sous-ensemble sans conflit de licence)"
+  }
+ },
+ "limits": [
+  "rythme harmonique : aucune source directe temporelle assez fiable ; les valeurs de durée ne sont pas une cible"
+ ]
+}

@@ -24,6 +24,7 @@ import mido
 
 from ..backing.chords import Chord, ChordParseError, from_engine
 from .core import ChordSpan, Note, Piece, attacks, detect_feel
+from .harmony_stats import HarmonyAcc, grid_from_piece
 from .measure import BassAcc, CompAcc, DrumAcc, SyncAcc, drum_role
 
 # Canaux MIDI écrits par l'export du moteur : 0 mélodie, 1 accords (comping), 2 basse, 9 batterie GM.
@@ -170,12 +171,15 @@ def piece_from_run(run: Run, style: str) -> tuple[Piece, dict[str, Any]]:
 class Measured:
     """Accumulateurs S1 d'un jeu de graines (un profil sous une grille donnée)."""
 
-    def __init__(self) -> None:
+    def __init__(self, harmony: bool = True) -> None:
         self.bass, self.comp, self.drums, self.sync = BassAcc(), CompAcc(), DrumAcc(), SyncAcc()
+        self.harmony = HarmonyAcc() if harmony else None   # sous une grille utilisateur, la grille est celle de l'utilisateur : rien à mesurer
         self.infos: list[dict[str, Any]] = []
 
     def add(self, piece: Piece, info: dict[str, Any]) -> None:
         self.infos.append(info)
+        if self.harmony is not None and (grid := grid_from_piece(piece, "engine")) is not None:
+            self.harmony.add(grid)
         if piece.bass:
             self.bass.add(piece)
         if piece.comp:
@@ -194,6 +198,8 @@ class Measured:
                 out[name] = acc.summary()
         if self.sync.pieces:
             out["sync"] = self.sync.summary()
+        if self.harmony is not None and (h := self.harmony.summary()) is not None:
+            out["harmony"] = h
         return out
 
 
@@ -207,8 +213,8 @@ class Measured:
         }
 
 
-def measure_runs(runs: list[Run], style: str) -> Measured:
-    measured = Measured()
+def measure_runs(runs: list[Run], style: str, harmony: bool = True) -> Measured:
+    measured = Measured(harmony)
     for run in runs:
         piece, info = piece_from_run(run, style)
         measured.add(piece, info)
