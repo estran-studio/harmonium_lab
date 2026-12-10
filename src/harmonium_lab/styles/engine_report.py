@@ -144,7 +144,7 @@ def measure_job(args: tuple) -> tuple[str, Variants, str, dict[str, Any]]:
     engine_bin, engine_dir, work, profile_dir = Path(engine_bin), Path(engine_dir), Path(work), Path(profile_dir)
     tag = f"{profile}{'__' + variant_name(variants) if variants else ''}_{grid}"
     if grid == "user":
-        dst = work / "usergrid" / profile
+        dst = work / "usergrid" / tag   # un dossier par tâche : des tâches parallèles du même profil ne se réécrivent pas
         usergrid.make_profile(profile_dir, dst)
         profile_dir = dst
     key = cache_key(engine_bin, profile_dir, grid, seeds, bars, variants)

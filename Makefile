@@ -491,7 +491,7 @@ BASE_REF ?= main
 
 style-check: setup ## Règle d'acceptation contre main : PROFILE=id [VARIANTS="groupe=nom …"|ALL_EXPOSED=1] ENGINE_DIR=… ENGINE_BIN=… [BASE_ENGINE_BIN=…]
 	@test -n "$(PROFILE)" || (echo "Usage: make style-check PROFILE=<id> [VARIANTS=\"sous_style=mambo …\"|ALL_EXPOSED=1] ENGINE_DIR=<moteur> ENGINE_BIN=<harmonium-cli> [BASE_ENGINE_BIN=<harmonium-cli>]"; exit 2)
-	$(PYTHON) -m harmonium_lab.stylecheck $(foreach p,$(PROFILE),--profile "$(p)") $(foreach v,$(VARIANTS),--variant "$(v)") \
+	@$(PYTHON) -m harmonium_lab.stylecheck $(foreach p,$(PROFILE),--profile "$(p)") $(foreach v,$(VARIANTS),--variant "$(v)") \
 		$(if $(ALL_EXPOSED),--all-exposed,) --engine-dir "$(ENGINE_DIR)" $(if $(ENGINE_BIN),--engine-bin "$(ENGINE_BIN)",) \
 		$(if $(PROFILES_DIR),--profiles-dir "$(PROFILES_DIR)",) --base-ref "$(BASE_REF)" \
 		$(if $(BASE_ENGINE_DIR),--base-engine-dir "$(BASE_ENGINE_DIR)",) $(if $(BASE_ENGINE_BIN),--base-engine-bin "$(BASE_ENGINE_BIN)",) \

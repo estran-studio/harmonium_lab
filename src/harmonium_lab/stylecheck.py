@@ -8,8 +8,9 @@ Pour un profil (et ses sous-styles imposés par `--force-variant`), le script re
 (par défaut `main` du moteur, compilé dans un répertoire de build dédié du cache), compare, et applique la règle de
 `specs/021-sous-styles/boucle-evaluation.md` §4 :
 
-* L3 — pour chaque (sous-style, grille, couche) et pour la moyenne des couches : échec si la distance au corpus
-  **augmente** de plus de `L3_TOLERANCE` (0,05) entre la base et le candidat ;
+* L3 — pour chaque (sous-style, grille, couche) : échec si la distance au corpus **augmente** de plus de `L3_TOLERANCE`
+  (0,05) entre la base et le candidat (la moyenne des couches est donnée à titre indicatif : elle ne peut dégrader de plus
+  de 0,05 sans qu'une couche l'ait fait) ;
 * L4 — pour chaque cible du profil dont le verdict du juge est concluant **des deux côtés** : échec si P(cible) moyenne
   du candidat tombe **sous** l'intervalle à 90 % (bootstrap sur les graines) de la moyenne de la base ;
   « non concluant » ne bloque jamais (les références elles-mêmes ne sont pas reconnues : rien à conclure) ;
@@ -364,6 +365,8 @@ def compare_l3(base: dict[str, Any], cand: dict[str, Any], tol: float = L3_TOLER
                         rows.append(row("L3", scope, grid, metric, before, None, "échoue", blocking=True, note="couche non mesurable avec le candidat"))
                     elif before is None:
                         rows.append(row("L3", scope, grid, metric, None, after, "sans base", blocking=False, note="couche absente de la base"))
+                    elif metric == MEAN:  # indicatif : une moyenne qui dégrade de plus de `tol` implique une couche qui l'a fait
+                        rows.append(row("L3", scope, grid, metric, before, after, "indicatif", blocking=False))
                     else:
                         bad = round(after - before, 4) > tol + EPS
                         rows.append(row("L3", scope, grid, metric, before, after, "échoue" if bad else "passe", blocking=bad))
@@ -389,11 +392,11 @@ def compare_l4(base: dict[str, Any], cand: dict[str, Any]) -> list[dict[str, Any
             if "non concluant" in judge:
                 which = "base" if judge[0] == "non concluant" else "candidat"
                 rows.append(row("L4", key, "—", "P(cible)", b["p_mean"], c["p_mean"], "non concluant", blocking=False, interval=(lo, hi),
-                                note=f"verdict du juge non concluant ({which}) : {(b if which == 'base' else c)['why'].split(' ; ')[0]}", extra={"judge": judge}))
+                                note=f"{which} : {(b if which == 'base' else c)['why'].split(' ; ')[0]}", extra={"judge": judge}))
                 continue
             bad = c["p_mean"] < lo - EPS
             rows.append(row("L4", key, "—", "P(cible)", b["p_mean"], c["p_mean"], "échoue" if bad else "passe", blocking=bad, interval=(lo, hi),
-                            note=f"sous l'intervalle de la base [{lo:.4f} ; {hi:.4f}]" if bad else "", extra={"judge": judge}))
+                            note=f"sous l'intervalle à 90 % de la base [{pct(lo)} ; {pct(hi)}]" if bad else "", extra={"judge": judge}))
     return rows
 
 
@@ -417,6 +420,11 @@ def pct(x: float | None, signed: bool = False) -> str:
     digits = 1 if abs(x) >= 0.001 else 2
     s = f"{100 * x:+.{digits}f}" if signed else f"{100 * x:.{digits}f}"
     return s.replace(".", ",") + " %"
+
+
+def points(x: float | None) -> str:
+    """Écart de probabilité en points de pourcentage."""
+    return "—" if x is None else f"{100 * x:+.2f}".replace(".", ",") + " pt"
 
 
 def layer_name(metric: str) -> str:
@@ -475,8 +483,8 @@ def render(plan: Plan, result: dict[str, Any], meta: dict[str, Any], cand_l3: di
             b, a = r.get("judge", (None, None))
             judge = f"{b or '—'} → {a or '—'}"
             verdict = f"**{r['verdict']}**" if r["verdict"] == "échoue" else r["verdict"]
-            note = f" ({r['note']})" if r["note"] else ""
-            w(f"| `{r['scope']}` | {pct(r['before'])}{ci} | {pct(r['after'])} | {pct(r['delta'], True)} | {judge} | {verdict}{note} |")
+            note = f" ({r['note']})" if r["note"] and r["verdict"] != "échoue" else ""   # l'intervalle est déjà dans la colonne et dans « Échecs »
+            w(f"| `{r['scope']}` | {pct(r['before'])}{ci} | {pct(r['after'])} | {points(r['delta'])} | {judge} | {verdict}{note} |")
         w("")
     else:
         w("Aucune cible du juge pour cette sélection (le profil sans variante n'en a pas ; `--variant` / `--all-exposed` ajoute celles des sous-styles).\n")

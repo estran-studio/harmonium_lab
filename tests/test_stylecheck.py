@@ -53,7 +53,7 @@ def test_identical_reports_pass() -> None:
     rep = report(l3(afrocuban=l3_scope(LAYERS, LAYERS)), {"gmd_afrocuban:son": l4_target(SEEDS)})
     result = sc.compare(rep, rep)
     assert result["ok"]
-    assert {r["verdict"] for r in result["rows"]} == {"passe"}
+    assert {r["verdict"] for r in result["rows"]} == {"passe", "indicatif"}
     assert all(r["delta"] == 0 for r in result["rows"])
 
 
@@ -64,6 +64,15 @@ def test_l3_degradation_beyond_tolerance_fails_one_layer() -> None:
     assert not result["ok"]
     assert verdicts(result, metric="drums") == ["échoue"]
     assert verdicts(result, metric="bass") == ["passe"]
+
+
+def test_l3_mean_is_informative_only() -> None:
+    base = report(l3(afrocuban=l3_scope(LAYERS)))
+    # quatre couches à +0,05 : la moyenne bouge de 0,05, aucune couche ne dépasse la tolérance
+    cand = report(l3(afrocuban=l3_scope({k: v + 0.05 for k, v in LAYERS.items()})))
+    result = sc.compare(base, cand)
+    assert result["ok"]
+    assert verdicts(result, metric="mean") == ["indicatif"]
 
 
 def test_l3_degradation_of_exactly_the_tolerance_passes() -> None:
