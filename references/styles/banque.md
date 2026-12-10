@@ -304,3 +304,7 @@ make styles-measures                 # = python -m harmonium_lab.styles.build --
 python -m harmonium_lab.styles.bank.report            # bank/tables.md
 python -m harmonium_lab.styles.bank.audit lmd 6       # tirage pour le contrôle manuel (/tmp, non versionné)
 ```
+
+## Sous-groupe transversal `train_beat` (country, 021/P4)
+
+`references/styles/country_train_beat_straight.json` : styles Band-in-a-Box dont le **nom long** dit « train beat » (`C_VINCE`, `C_VINCE2`) et que L2 a acceptés dans `country_bluegrass` : 2 styles, 8 pièces, un seul éditeur, jeu aux balais séquencé (caisse claire en croches ou doubles croches, vélocité ≈ 45, aucune grosse caisse). Groupe transversal : ces styles restent aussi dans leur groupe de genre (`classic`), dont la référence ne change pas. `NR_DIRK+` (« Train-Beat Nashville Rock ») est classé `rock` par L2 : exclu. Le groupe `boom_chick` (Chet Atkins, Judds, « Contemporary Country Brushes ») garde son fichier mais n'est plus associé au profil (`profile` et `engine_variants` retirés : ce n'est pas un train beat). Règle dans `country_build.OVERLAYS` ; motifs vus dans ≥ 1 style (`MIN_STYLES`).
