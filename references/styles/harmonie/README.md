@@ -41,7 +41,7 @@ Moteur mesuré : commit `04e1a5f`, `TUNING_VERSION` 39, 16 graines × 48 mesures
 | wjazzd | annotés (au temps) | native : `rhythmfeel` du solo (SWING, BALLAD, LATIN, FUNK) et mètre 3/4 : bonne | ODbL-1.0+DbCL-1.0 | référence / proxy |
 | xmidi | inférés des notes (gabarits par demi-mesure) | genre du jeu de données (6 genres) : faible | licence non publiée (statistiques seules) | référence / proxy |
 
-Non retenues : **forum iReal Pro** (`robots.txt` : `Disallow` pour `ClaudeBot`, `anthropic-ai`, `Claude-Web` et signal de contenu `ai-train=no` ; même règle que Full Partituras en L1 : pas de contournement), **ChoCo** (standards et corpus de pop sans étiquette de style : rien que WJazzD n'apporte déjà), **MidiCaps** (résumé d'accords sans ordre : la légende ne porte pas la grille ; la source reste ici pour ses MIDI inférés), **JTD** (aucun accord).
+Non retenues : **forum iReal Pro** (`robots.txt` : `Disallow` pour `ClaudeBot`, `anthropic-ai`, `Claude-Web` et signal de contenu `ai-train=no` ; même règle que Full Partituras en L1 : pas de contournement), **ChoCo** (standards et corpus de pop sans étiquette de style : rien que WJazzD n'apporte déjà), **MidiCaps** (résumé d'accords sans ordre : la légende ne porte pas la grille ; la source reste ici pour ses MIDI inférés), **JTD** (aucun accord), **Wikifonia** (service fermé : aucune copie libre trouvée), **Chordonomicon** est retenu mais ses chansons sont des grilles d'amateurs (Ultimate Guitar) étiquetées par l'artiste (Spotify) : pas de durée, pas de fiabilité `assez`.
 
 ### Témoins : ce que « n'importe quel style » donne
 

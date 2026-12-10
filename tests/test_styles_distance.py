@@ -227,3 +227,47 @@ def test_unparsed_chords_fail_the_report(tmp_path: Path) -> None:
         assert "zz9" in str(exc) and "q (user)" in str(exc)
     else:
         raise AssertionError("des accords non analysés doivent faire échouer le rapport")
+
+
+# ── Couche « harmonie » (021/H1) ───────────────────────────────────────────────────────────────
+
+def test_measured_summary_has_a_harmony_layer_only_under_the_default_grid(tmp_path: Path) -> None:
+    summary = ec.measure_runs([_write_run(tmp_path)], "x").summary()
+    assert summary["harmony"]["rhythm"]["changes_per_bar"]["p50"] == 0.5        # un accord sur deux mesures
+    assert summary["harmony"]["distinct_chords"]["per_16"]["n"] == 0            # pièce trop courte pour une fenêtre de 16 mesures
+    assert "harmony" not in ec.measure_runs([_write_run(tmp_path)], "x", harmony=False).summary()   # grille utilisateur : rien à mesurer
+
+
+def test_attach_harmony_uses_the_reference_tier_and_never_a_control(tmp_path: Path) -> None:
+    def src(role: str, inferred: float, kind: str = "timed", group: str | None = None) -> dict:
+        return {"role": role, "kind": kind, "reliability": "assez", "chords_inferred_share": inferred, "source": "s", "group": group, "license": "l"}
+
+    harmony = {"sources": {"wjazzd": src("reference", 0.0), "lmd": src("reference", 1.0), "guitarset": src("control", 0.0),
+                           "chordonomicon:tag:x": src("reference", 0.0, "events")}}
+    ref = {"profile": "p", "sources": {"wjazzd": {"bass": {"reliability": "assez"}}}}
+    er.attach_harmony(ref, harmony)
+    assert set(ref["sources"]) == {"wjazzd"}                       # annoté direct : ni l'inféré, ni le témoin, ni les événements
+    assert "bass" in ref["sources"]["wjazzd"] and ref["sources"]["wjazzd"]["harmony"]["reliability"] == "assez"
+    proxy_only = {"sources": {"wjazzd:latin_jazz": src("proxy", 0.0, group="latin_jazz")}}
+    ref2 = {"profile": "p", "sources": {}}
+    er.attach_harmony(ref2, proxy_only)
+    assert ref2["sources"]["wjazzd:latin_jazz"]["proxy"] == "latin_jazz"   # une source créée garde son statut de proxy
+
+
+def test_harmony_layer_distance_between_identical_summaries_is_zero() -> None:
+    from harmonium_lab.styles import engine_distance as ed
+
+    def summary(changes: float) -> dict:
+        return {"reliability": "assez", "rhythm": {"changes_per_bar": {"p50": changes}, "chord_length_bars": {"1": 0.6, "2": 0.4}},
+                "distinct_chords": {"per_16": {"p50": 5.0}, "per_32": {"p50": 7.0}}, "vamp": {"window_share": 0.1},
+                "sections": {"repeat_at_lag": {"8": 0.3, "16": 0.4}}, "qualities": {"by_class": {"maj": 0.6, "dom": 0.4}},
+                "harmony": {"dominant_chord_share": 0.3, "secondary_dominant_share": 0.1, "chromatic_root_share": 0.02},
+                "degrees": {"I": 0.5, "V": 0.5}, "mode": {"minor": 0.2}}
+
+    refs = [{"sources": {"a": {"harmony": summary(c)}}} for c in (0.5, 1.0, 1.5, 2.0)]
+    scales = ed.compute_scales(refs)
+    same = ed.compare_style(refs[1], {"harmony": summary(1.0)}, {"tempos": []}, scales, ed.pair_value)
+    off = ed.compare_style(refs[1], {"harmony": summary(2.0)}, {"tempos": []}, scales, ed.pair_value)
+    assert same["layers"]["harmony"]["distance"] == 0.0
+    assert off["layers"]["harmony"]["distance"] > 0.0
+    assert same["layers"]["bass"]["distance"] is None                  # les autres couches ne sont pas inventées

@@ -41,7 +41,9 @@ VERSION = "H1-1"
 DEFAULT_CACHE = Path(os.environ.get("HARMONY_CACHE", Path.home() / "orca" / "harmonium-cache" / "harmony"))
 # Sources lues par `styles.build` (S1) : le style de chaque pièce vient de la banque (`Piece.styles`).
 S1_SOURCES = ("wjazzd", "guitarset", "pop909", "filobass", "dubroom", "rwc", "mckenzie", "pdmx", "xmidi", "midicaps", "lmd")
-CHORDONOMICON = Path.home() / "orca" / "harmonium-cache" / "chordonomicon" / "chordonomicon_v2.csv"
+CHORDONOMICON = ROOT / "corpus" / "chordonomicon" / "raw" / "chordonomicon_v2.csv"   # lien vers ~/orca/harmonium-cache/chordonomicon/
+CHORDONOMICON_URL = "https://huggingface.co/datasets/ailsntua/Chordonomicon/resolve/main/chordonomicon_v2.csv"
+CHORDONOMICON_SHA256 = "9d2f4ccdc876a4e816712f128e4772b2af558c2a2923cce5be3a0364fbad9a8d"
 CHORDONOMICON_CAP = 2500   # chansons par (style, groupe), tirées par empreinte de l'identifiant (déterministe)
 
 
@@ -265,6 +267,10 @@ def collect_chordonomicon(cache: Path, force: bool) -> int | None:
     out = cache / "chordonomicon.jsonl"
     if out.is_file() and not force:
         return None
+    if not CHORDONOMICON.is_file():
+        raise SystemExit(f"Chordonomicon absent : télécharger {CHORDONOMICON_URL} (264 Mo, CC-BY-NC-4.0) dans {CHORDONOMICON.parent}/ (lien vers le cache)")
+    if hashlib.sha256(CHORDONOMICON.read_bytes()).hexdigest() != CHORDONOMICON_SHA256:
+        raise SystemExit(f"Chordonomicon : SHA256 différent de l'épinglé ({CHORDONOMICON_SHA256}) : {CHORDONOMICON}")
     csv.field_size_limit(10**9)
     chosen: dict[tuple[str, str], list[tuple[str, dict[str, Any]]]] = {}
     with CHORDONOMICON.open(encoding="utf-8", newline="") as f:

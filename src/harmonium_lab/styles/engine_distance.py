@@ -13,7 +13,8 @@ donc dire « aussi loin que deux styles différents de la banque l'un de l'autre
 couverture et les parts de graines n'ont pas de variante entre styles : échelle fixe (`FIXED_SCALE`).
 
 **Couches** : basse, comping, batterie, mise en place (tempo, swing, écart à la grille, basse−grosse
-caisse, comping−caisse claire). Distance d'une couche à une source = moyenne des familles de métriques
+caisse, comping−caisse claire), harmonie (rythme harmonique, accords distincts, vamp, répétition, qualités, dominantes, degrés,
+mode : `harmony_stats`, 021/H1 ; sources temporelles seules, accords annotés avant inférés). Distance d'une couche à une source = moyenne des familles de métriques
 (chaque famille = moyenne de ses métriques), pour que dix rôles de batterie ne pèsent pas dix fois le
 registre. Distance d'une couche à un style = moyenne, sur les sources admises, de la distance à
 chaque source (les sources ne sont jamais mélangées dans un même agrégat statistique).
@@ -33,8 +34,8 @@ from typing import Any, Callable
 GAP_CAP = 4.0
 FIXED_SCALE = {"share": 0.25}
 SCALE_FLOOR = 0.1
-LAYERS = ("bass", "comp", "drums", "timing")
-LAYER_LABELS = {"bass": "basse", "comp": "comping", "drums": "batterie", "timing": "mise en place, tempo, swing"}
+LAYERS = ("bass", "comp", "drums", "timing", "harmony")
+LAYER_LABELS = {"bass": "basse", "comp": "comping", "drums": "batterie", "timing": "mise en place, tempo, swing", "harmony": "harmonie"}
 DEGREE_CLASSES = ("root", "third", "fifth", "seventh", "other_chord_tone", "scale_step", "chromatic")
 ROLES = ("kick", "snare", "sidestick", "hat_closed", "hat_pedal", "hat_open", "ride", "ride_bell", "crash", "tom")
 STEP_ROLES = ("kick", "snare", "hat_closed", "hat_pedal", "hat_open", "ride")
@@ -308,6 +309,22 @@ def build_metrics() -> list[Metric]:
         _m("timing.bass_kick_sd", "timing", "synchro", "basse − grosse caisse, écart type", "scalar", sync_stat("bass_minus_kick_ms.sd"), "ms"),
         _m("timing.comp_snare_p50", "timing", "synchro", "comping − caisse claire, médiane", "scalar", sync_stat("comp_minus_snare_ms.p50"), "ms"),
         _m("timing.comp_snare_sd", "timing", "synchro", "comping − caisse claire, écart type", "scalar", sync_stat("comp_minus_snare_ms.sd"), "ms"),
+    ]
+    # Harmonie (021/H1) : grille d'accords relative à la tonique ; le résumé est celui de `harmony_stats.HarmonyAcc` (sources temporelles seules).
+    M += [
+        _m("harmony.changes_per_bar", "harmony", "rythme harmonique", "changements d'accord par mesure (médiane)", "scalar", scalar("rhythm.changes_per_bar.p50"), "changements"),
+        _m("harmony.chord_length", "harmony", "rythme harmonique", "durée des accords (mesures par accord)", "dist", dist("rhythm.chord_length_bars")),
+        _m("harmony.distinct_16", "harmony", "variété", "accords distincts sur 16 mesures (médiane)", "scalar", scalar("distinct_chords.per_16.p50"), "accords"),
+        _m("harmony.distinct_32", "harmony", "variété", "accords distincts sur 32 mesures (médiane)", "scalar", scalar("distinct_chords.per_32.p50"), "accords"),
+        _m("harmony.vamp_share", "harmony", "variété", "fenêtres de 8 mesures sur ≤ 2 accords", "scalar", scalar("vamp.window_share"), "part"),
+        _m("harmony.repeat_8", "harmony", "variété", "répétition de l'accord à 8 mesures", "scalar", scalar("sections.repeat_at_lag.8"), "part"),
+        _m("harmony.repeat_16", "harmony", "variété", "répétition de l'accord à 16 mesures", "scalar", scalar("sections.repeat_at_lag.16"), "part"),
+        _m("harmony.qualities", "harmony", "accords", "qualités d'accord (part du temps)", "dist", dist("qualities.by_class")),
+        _m("harmony.dominant_share", "harmony", "accords", "part d'accords de dominante", "scalar", scalar("harmony.dominant_chord_share"), "part"),
+        _m("harmony.secondary_dominant", "harmony", "accords", "part de dominantes secondaires", "scalar", scalar("harmony.secondary_dominant_share"), "part"),
+        _m("harmony.degrees", "harmony", "tonalité", "degrés des accords (part du temps)", "dist", dist("degrees")),
+        _m("harmony.chromatic", "harmony", "tonalité", "part du temps sur des racines hors gamme", "scalar", scalar("harmony.chromatic_root_share"), "part"),
+        _m("harmony.minor", "harmony", "tonalité", "part de pièces en mode mineur", "scalar", scalar("mode.minor"), "part"),
     ]
     return M
 

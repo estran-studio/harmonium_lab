@@ -31,7 +31,7 @@ from . import engine_compare as ec
 from .build import EXTRA_PROFILES, SOURCES, STYLE_PROFILE
 from .engine_report import SUB_STYLE_GROUPS, engine_meta
 from .harmony_sources import DEFAULT_CACHE, read_grids
-from .harmony_stats import RELIABILITY_RULE, Grid, HarmonyAcc, grid_from_piece, to_events
+from .harmony_stats import RELIABILITY_RULE, Grid, HarmonyAcc, grid_from_piece, reference_keys, to_events
 
 OUT = ROOT / "references" / "styles" / "harmonie"
 VERSION = "H1-1"
@@ -214,25 +214,14 @@ def measure_engine(engine_dir: Path, engine_bin: Path, out: Path, seeds: int, ba
 # ── Comparaison ─────────────────────────────────────────────────────────────────────────────────
 
 def reference_value(data: dict[str, Any], path: str, kind: str = "timed") -> tuple[float | None, int]:
-    """Médiane, sur les sources du premier palier non vide, de la valeur ; nombre de sources. Paliers (la règle de S1 : le direct avant le proxy,
-    et ici l'accord annoté avant l'accord inféré, biaisé) : direct annoté, direct inféré, proxy annoté, proxy inféré ; fiabilité assez ou juste."""
-    for role in ("reference", "proxy"):
-        for inferred in (False, True):
-            vals = [v for s in data["sources"].values()
-                    if s["role"] == role and s["kind"] == kind and s["reliability"] in ("assez", "juste")
-                    and bool(s["chords_inferred_share"]) == inferred and (v := dig(s, path)) is not None]
-            if vals:
-                return statistics.median(vals), len(vals)
-    return None, 0
+    """Médiane, sur les sources du palier de référence (`harmony_stats.reference_keys`), de la valeur ; nombre de sources."""
+    keys, _ = reference_keys(data, kind)
+    vals = [v for k in keys if (v := dig(data["sources"][k], path)) is not None]
+    return (statistics.median(vals), len(vals)) if vals else (None, 0)
 
 
 def reference_tier(data: dict[str, Any], kind: str = "timed") -> str:
-    for role in ("reference", "proxy"):
-        for inferred in (False, True):
-            if any(s["role"] == role and s["kind"] == kind and s["reliability"] in ("assez", "juste") and bool(s["chords_inferred_share"]) == inferred
-                   for s in data["sources"].values()):
-                return f"{'direct' if role == 'reference' else 'proxy'}, {'inférés' if inferred else 'annotés'}"
-    return "—"
+    return reference_keys(data, kind)[1]
 
 
 def fmt(x: Any) -> str:
@@ -439,7 +428,7 @@ def render_readme(out: Path) -> str:
         w(f"| {name} | {nature.get(name, 'inférés des notes (gabarits par demi-mesure)')} | {LABEL[name]} | {LICENSE.get(name, '')} | {role} |")
     w("\nNon retenues : **forum iReal Pro** (`robots.txt` : `Disallow` pour `ClaudeBot`, `anthropic-ai`, `Claude-Web` et signal de contenu `ai-train=no` ; même règle que Full Partituras en L1 : "
       "pas de contournement), **ChoCo** (standards et corpus de pop sans étiquette de style : rien que WJazzD n'apporte déjà), **MidiCaps** (résumé d'accords sans ordre : la légende ne porte pas la grille ; "
-      "la source reste ici pour ses MIDI inférés), **JTD** (aucun accord).\n")
+      "la source reste ici pour ses MIDI inférés), **JTD** (aucun accord), **Wikifonia** (service fermé : aucune copie libre trouvée), **Chordonomicon** est retenu mais ses chansons sont des grilles d'amateurs (Ultimate Guitar) étiquetées par l'artiste (Spotify) : pas de durée, pas de fiabilité `assez`.\n")
     if witness:
         w("### Témoins : ce que « n'importe quel style » donne\n")
         w("Les grilles de Groove2Groove (`charts/`, 2 400 grilles ; chaque style Band-in-a-Box en reçoit 4 ou 60 **tirées au hasard**, une grille jouée dans ~5 styles) et les trois progressions de GuitarSet (jouées dans les cinq styles) "

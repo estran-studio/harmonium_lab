@@ -9,7 +9,8 @@ ajouté ensuite à la banque est repris), le script :
 1. rend `--seeds` graines × `--bars` mesures du profil par le CLI du moteur, hors ligne et sans audio
    (`--record-midi`, `--record-truth`), sous la grille par défaut du profil puis sous la grille
    utilisateur de training (`usergrid.py`, 8 mesures) ;
-2. mesure ces graines avec les accumulateurs S1 (`engine_compare`) ;
+2. mesure ces graines avec les accumulateurs S1 (`engine_compare`) et, sous la grille par défaut seulement (sous une grille utilisateur la grille est
+   celle de l'utilisateur), l'harmonie (`harmony_stats`, couche « harmonie » : les JSON de `<refs>/harmonie/` sont versés dans les sources de la référence) ;
 3. compare, couche par couche, à chaque source admise de la référence (`engine_distance`) ;
 4. écrit `<out>/<profil>.json` (un fichier par profil ; `<profil>__<style>.json` si plusieurs références
    de base visent le même profil) et `<out>/README.md` (synthèse, tableaux, écarts, champs du profil).
@@ -39,7 +40,7 @@ from .. import usergrid
 from ..backing import chords as backing_chords
 from . import engine_compare as ec
 from . import engine_distance as ed
-from . import engine_fields, measure
+from . import engine_fields, harmony_stats, measure
 
 GRIDS = ("default", "user")
 GRID_LABELS = {"default": "grille par défaut du profil", "user": "grille utilisateur de training (8 mesures)"}
@@ -63,13 +64,28 @@ def bin_label(metric_key: str, index: int) -> str:
 
 # ── Entrées ────────────────────────────────────────────────────────────────────────────────────
 
+def attach_harmony(ref: dict[str, Any], harmony: dict[str, Any]) -> None:
+    """Verse dans `ref["sources"][source]["harmony"]` le résumé d'harmonie des sources de référence de `harmonie/<style>.json`
+    (palier choisi par `harmony_stats.reference_keys` : accords annotés avant inférés, direct avant proxy ; jamais un témoin ni une source sans
+    durée d'accord). Une source absente de la banque S1 est créée avec sa seule couche « harmonie » (sa fiabilité et son proxy viennent d'elle)."""
+    keys, _ = harmony_stats.reference_keys(harmony)
+    for key in keys:
+        h = harmony["sources"][key]
+        src = ref["sources"].setdefault(key, {"source": h["source"], "proxy": h["group"] if h["role"] == "proxy" else None, "license": h.get("license")})
+        src["harmony"] = h
+
+
 def load_refs(refs_dir: Path) -> dict[str, dict[str, Any]]:
-    """Références de la banque : `{nom de fichier sans .json: json}` pour chaque fichier qui nomme un profil et des sources."""
+    """Références de la banque : `{nom de fichier sans .json: json}` pour chaque fichier qui nomme un profil et des sources ;
+    la couche « harmonie » vient de `<refs_dir>/harmonie/<même nom>.json` quand il existe (021/H1)."""
     refs = {}
     for path in sorted(refs_dir.glob("*.json")):
         data = json.loads(path.read_text(encoding="utf-8"))
         if isinstance(data, dict) and "profile" in data and "sources" in data:
             data.setdefault("style", path.stem)
+            harmony = refs_dir / "harmonie" / path.name
+            if harmony.is_file():
+                attach_harmony(data, json.loads(harmony.read_text(encoding="utf-8")))
             refs[path.stem] = data
     if not refs:
         raise SystemExit(f"aucune référence (JSON avec `profile` et `sources`) dans {refs_dir}")
@@ -129,7 +145,7 @@ def cache_key(engine_bin: Path, profile_dir: Path, grid: str, seeds: int, bars: 
     for path in sorted(p for p in profile_dir.rglob("*") if p.is_file()):
         h.update(str(path.relative_to(profile_dir)).encode())
         h.update(path.read_bytes())
-    for module in (ec, usergrid, measure, backing_chords):
+    for module in (ec, usergrid, measure, backing_chords, harmony_stats):
         h.update(Path(module.__file__).read_bytes())
     h.update(f"{grid}:{seeds}:{bars}:{variants!r}".encode())
     return h.hexdigest()[:16]
@@ -158,7 +174,7 @@ def measure_job(args: tuple) -> tuple[str, Variants, str, dict[str, Any]]:
         if not variants:
             raise
         return profile, variants, grid, {"error": str(exc)}
-    measured = ec.measure_runs(runs, style)
+    measured = ec.measure_runs(runs, style, harmony=grid == "default")
     extra = measured.extra()
     extra["counters"] = {k: dict(v) for k, v in extra["counters"].items()}
     result = {"summary": measured.summary(), "extra": extra, "infos": measured.infos}

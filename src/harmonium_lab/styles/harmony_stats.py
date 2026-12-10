@@ -579,5 +579,16 @@ class HarmonyAcc:
         return out
 
 
-def merge_summaries_note() -> str:
-    return "sources séparées, jamais sommées"
+def reference_keys(data: dict[str, Any], kind: str = "timed") -> tuple[list[str], str]:
+    """Sources d'un JSON de `references/styles/harmonie/` qui servent de référence, et leur palier.
+
+    Paliers (la règle de S1 — le direct avant le proxy — et, ici, l'accord annoté avant l'accord inféré, biaisé) : direct annoté, direct inféré,
+    proxy annoté, proxy inféré ; fiabilité `assez` ou `juste` ; jamais un témoin (grille indépendante du style). Le premier palier non vide l'emporte."""
+    for role in ("reference", "proxy"):
+        for inferred in (False, True):
+            keys = [k for k, s in data["sources"].items()
+                    if s["role"] == role and s["kind"] == kind and s["reliability"] in ("assez", "juste") and bool(s["chords_inferred_share"]) == inferred]
+            if keys:
+                return keys, f"{'direct' if role == 'reference' else 'proxy'}, {'inférés' if inferred else 'annotés'}"
+    return [], "—"
+

@@ -457,6 +457,7 @@ harmony-measures: setup ## 021/H1 : harmonie par style et sous-style (banque et 
 #   agrandie : tout JSON de STYLES_REFS avec `profile` et `sources` est repris. STYLES_DIST_ONLY="funk swing" pour une partie.
 #   Sous-styles (021) : une référence avec `engine_variants` (ou `sub_style` connu de engine_report.SUB_STYLE_GROUPS) est comparée à des
 #   graines rendues avec `--force-variant groupe=nom` ; viser un moteur qui le connaît (ENGINE_DIR/ENGINE_BIN du worktree 021).
+#   Couche « harmonie » (021/H1) : lue dans STYLES_REFS/harmonie/<style>.json (make harmony-measures), grille par défaut seulement.
 #   STYLES_DIST_ONLY prend des noms de fichier sans .json (ex. "afrocuban afrocuban_son afrocuban_mambo").
 STYLES_REFS ?= references/styles
 STYLES_DIST_OUT ?= references/styles-distance
