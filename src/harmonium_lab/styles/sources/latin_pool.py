@@ -28,6 +28,7 @@ from ...backing import drums as gmd_drums
 from ..afrocuban import normalize, tag_labels, title_labels
 from ..bank.rules import Decision
 from ..core import Piece, meter_of, read_midi
+from ..harmony import chart_spans
 from . import lmd
 
 
@@ -227,6 +228,26 @@ MAX_SMALL_SPLIT_FILES = 16
 """Plafond de fichiers (16 mesures chacun) pris pour un style absent de `train` : 256 mesures, l'ordre de `train`."""
 
 
+def _chart_member(split: str, chart: str) -> str:
+    """Grille ABC d'un MIDI : `itest` est généré depuis les grilles de `test`."""
+    return f"{G2G_ROOT}/charts/{'test' if split == 'itest' else split}/abc/{chart}.abc"
+
+
+def _g2g_charts(archive: Path, members: set[str]) -> dict[str, str]:
+    """Texte des grilles d'accords ABC demandées (un seul passage sur l'archive)."""
+    out: dict[str, str] = {}
+    with tarfile.open(archive, "r|gz") as tar:
+        for member in tar:
+            if member.isfile() and member.name in members:
+                out[member.name] = tar.extractfile(member).read().decode("utf-8")  # type: ignore[union-attr]
+                if len(out) == len(members):
+                    break
+    missing = members - set(out)
+    if missing:
+        raise ValueError(f"grille d'accords absente de l'archive Groove2Groove : {sorted(missing)[:3]}")
+    return out
+
+
 def groove2groove(archive: Path, styles: dict[str, dict[str, str]]) -> Iterator[Candidate]:
     """Fichiers `fixed/` des styles dont le nom long désigne un sous-style (`decide` le tranche ensuite).
 
@@ -256,6 +277,7 @@ def groove2groove(archive: Path, styles: dict[str, dict[str, str]]) -> Iterator[
             small.setdefault(m.group(3), []).append(n)
     for files in small.values():
         allowed.update(files[:MAX_SMALL_SPLIT_FILES])
+    charts = _g2g_charts(archive, {_chart_member(pattern.match(n).group(1), pattern.match(n).group(2)) for n in allowed})  # type: ignore[union-attr]
     with tarfile.open(archive, "r|gz") as tar:
         for member in tar:
             if not member.isfile() or member.name not in allowed:
@@ -274,4 +296,8 @@ def groove2groove(archive: Path, styles: dict[str, dict[str, str]]) -> Iterator[
                 piece.performer = "Band-in-a-Box"
                 piece.notes["biab_style"] = style
                 piece.quantized = True
+                spans, unparsed = chart_spans(charts[_chart_member(split, chart)])
+                piece.chords, piece.chords_inferred = spans, False  # accords de la grille : connus, pas inférés
+                if unparsed:
+                    piece.notes["chart_unparsed"] = str(unparsed)
             yield Candidate("groove2groove", pid, (row["Long Name"],), None, piece, sha, (f"style:{style}", f"substyle:{sub}", f"split:{split}"))
