@@ -57,11 +57,14 @@ def engine_info(engine_dir: Path, engine_bin: Path) -> dict:
 
 
 def export_midi(engine_bin: Path, engine_dir: Path, profile: str, variant: tuple[str, str] | None, seed: int, bars: int,
-                *, wav: Path | None = None, soundfont: Path | None = None) -> bytes:
-    """MIDI d'une session du moteur (`--export --record-midi`), plus le WAV natif du moteur si `wav` est donné."""
+                *, wav: Path | None = None, soundfont: Path | None = None, profile_dir: Path | None = None) -> bytes:
+    """MIDI d'une session du moteur (`--export --record-midi`), plus le WAV natif du moteur si `wav` est donné.
+
+    `profile_dir` : dossier de profils externe (`<profile_dir>/<profile>`, `--profile`) au lieu du profil embarqué (`--style`)."""
     with tempfile.TemporaryDirectory(prefix="l4-") as tmp:
         out = Path(tmp) / "out.mid"
-        cmd = [str(engine_bin), "--export", "--bars", str(bars), "--style", profile, "--seed", str(seed), "--record-midi", str(out)]
+        which = ["--profile", str(profile_dir / profile)] if profile_dir else ["--style", profile]
+        cmd = [str(engine_bin), "--export", "--bars", str(bars), *which, "--seed", str(seed), "--record-midi", str(out)]
         if variant:
             cmd += ["--force-variant", f"{variant[0]}={variant[1]}"]
         if wav is not None:

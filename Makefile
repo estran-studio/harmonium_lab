@@ -9,7 +9,7 @@ TRAD_DIR := corpus/trad
 
 .PHONY: setup corpus profiles trad-corpus trad-render trad-profiles trad-ornaments check-cells profile-draft test lab-export suite gate clean help trad-sf2 feet-preview fiddle-samples fiddle-sf2 fiddle-compare engine-tunes engine-reels
 .PHONY: style-distance seed-variety p2-extract p2-enrich styles-distance
-.PHONY: backing-fetch backing-measures backing-values backing-validate judge judge-run judge-report
+.PHONY: backing-fetch backing-measures backing-values backing-validate judge judge-run judge-report style-check
 
 help: ## Show this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | \
@@ -473,3 +473,26 @@ judge-report: ## Mesures, verdicts, JSON par style et README.md depuis les clips
 	$(PYTHON) -m harmonium_lab.judge report --out "$(JUDGE_OUT)"
 
 judge: judge-run judge-report ## Juge externe : rendu, classement, rapport (voir plus haut)
+
+# ── Règle d'acceptation d'un changement de profil (phase 021, L5) ──
+# make style-check PROFILE=gmd_afrocuban [VARIANTS="sous_style=mambo sous_style=son" | ALL_EXPOSED=1] \
+#      ENGINE_DIR=<worktree du candidat> ENGINE_BIN=<harmonium-cli du candidat> [BASE_ENGINE_BIN=<harmonium-cli de main>]
+#   Rejoue L3 (styles-distance, sous-styles par --force-variant) et L4 (judge, cibles du profil) pour le candidat ET pour la base
+#   (défaut : `main` du moteur, extrait et compilé dans ~/orca/harmonium-cache/style-check ; BASE_REF=autre-ref ; BASE_ENGINE_DIR
+#   et BASE_ENGINE_BIN pour un binaire déjà compilé — ses profils sont ceux de BASE_ENGINE_DIR). Règle (boucle-evaluation.md §4) :
+#   échec (code 1) si une distance L3 (sous-style × grille × couche) augmente de plus de 0,05, ou si P(cible) du juge tombe sous
+#   l'intervalle à 90 % de la base ; « non concluant » et « sans base » ne bloquent pas. Tableau avant/après/delta/verdict sur
+#   stdout et dans target/style-check/<profil>/README.md. PROFILE accepte plusieurs profils séparés par des espaces.
+#   Sans VARIANTS ni ALL_EXPOSED : le profil sans variante seulement (les cibles du juge des sous-styles demandent la variante).
+#   PROFILES_DIR : profils du candidat si ce n'est pas <ENGINE_DIR>/profiles. Caches réutilisés (mesures L3, clips du juge,
+#   rapport de chaque côté par empreinte binaire+profil) : relancer sans changement est immédiat. Mêmes prérequis que `make judge`.
+STYLE_CHECK_OUT ?= target/style-check
+BASE_REF ?= main
+
+style-check: setup ## Règle d'acceptation contre main : PROFILE=id [VARIANTS="groupe=nom …"|ALL_EXPOSED=1] ENGINE_DIR=… ENGINE_BIN=… [BASE_ENGINE_BIN=…]
+	@test -n "$(PROFILE)" || (echo "Usage: make style-check PROFILE=<id> [VARIANTS=\"sous_style=mambo …\"|ALL_EXPOSED=1] ENGINE_DIR=<moteur> ENGINE_BIN=<harmonium-cli> [BASE_ENGINE_BIN=<harmonium-cli>]"; exit 2)
+	$(PYTHON) -m harmonium_lab.stylecheck $(foreach p,$(PROFILE),--profile "$(p)") $(foreach v,$(VARIANTS),--variant "$(v)") \
+		$(if $(ALL_EXPOSED),--all-exposed,) --engine-dir "$(ENGINE_DIR)" $(if $(ENGINE_BIN),--engine-bin "$(ENGINE_BIN)",) \
+		$(if $(PROFILES_DIR),--profiles-dir "$(PROFILES_DIR)",) --base-ref "$(BASE_REF)" \
+		$(if $(BASE_ENGINE_DIR),--base-engine-dir "$(BASE_ENGINE_DIR)",) $(if $(BASE_ENGINE_BIN),--base-engine-bin "$(BASE_ENGINE_BIN)",) \
+		--out "$(STYLE_CHECK_OUT)"
