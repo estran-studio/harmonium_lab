@@ -336,10 +336,12 @@ class Bucket:
     def add(self, piece: Piece, tier: str | None, hints: tuple[str, ...]) -> None:
         self.pieces += 1
         if piece.bpm:
-            self.tempos.append(piece.bpm)
+            self.tempos.append(piece.bpm * piece.tempo_scale)
         style = piece.notes.get("biab_style")
         if style:
-            row = self.vendor_styles.setdefault(style, {"files": 0, "tempo": piece.bpm})
+            row = self.vendor_styles.setdefault(style, {"files": 0, "tempo": piece.bpm * piece.tempo_scale if piece.bpm else None})
+            if piece.tempo_scale != 1.0 and "tempo_editor" not in row:
+                row["tempo_editor"] = piece.bpm
             row["files"] += 1
         if tier:
             self.tiers[tier] += 1
@@ -463,6 +465,10 @@ def classify_pool() -> tuple[dict[tuple[str, str, str | None], Bucket], list[dic
             )
             stats[source][decision.rule] += 1
             clave = detect_clave(piece.drums, piece.beats_per_bar)
+            if clave is not None and source == "groove2groove":
+                # Styles Band-in-a-Box dont la clave tient en une mesure : l'éditeur compte au double du tempo (L1 § 3) ; les
+                # MIDI d'amateurs n'ont pas cette convention (un « 1 mesure » y est un artefact du détecteur : 366 BPM).
+                piece.tempo_scale = 2.0 / clave.bars_per_cycle
             rows.append(
                 {
                     "source": source,
@@ -479,6 +485,7 @@ def classify_pool() -> tuple[dict[tuple[str, str, str | None], Bucket], list[dic
                     "roles": [r_ for r_, present in (("bass", piece.bass), ("comp", piece.comp), ("drums", piece.drums)) if present],
                     "clave": clave.key if clave else None,
                     "hints": list(cand.hints),
+                    **({"tempo_scale": piece.tempo_scale} if piece.tempo_scale != 1.0 else {}),
                 }
             )
             if decision.sub_style is None and decision.proxy is None:

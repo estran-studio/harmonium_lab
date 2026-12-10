@@ -102,8 +102,13 @@ AMBIGUOUS_TITLE = {"rumba": rf"{_NONLETTER_BEFORE}rumba{_NONLETTER_AFTER}"}
 
 EXCLUDED_TOKENS = re.compile(
     r"ravel|chocobo|pokemon|final fantasy|ff[0-9]+|national anthem|anthem|mozambique (?:channel|strait)"
+    r"|mambo n(?:o|um\w*)? ?5|lou bega|mucho mambo|mambo chillum|mambo house|paparizou"
 )
-"""Mots qui annulent la désignation : Boléro de Ravel, musique de jeu vidéo, hymne national."""
+"""Mots qui annulent la désignation : Boléro de Ravel, musique de jeu vidéo, hymne national ; et, pour « mambo » (021/P3), les
+œuvres de variété ou de danse qui portent le mot sans être un mambo : « Mambo No. 5 » et les titres de Lou Bega (1999 : pop ; l'œuvre et
+ses reprises faisaient six pièces de LMD, de LMD clean et des archives), « (Mucho Mambo) Sway » (Shaft : remix dance), « Mambo »
+(Helena Paparizou : pop grecque), « mambo house » (house), « Mambo Chillum » (nom d'artiste, titre « Intro »). Règle de métier :
+le titre seul ne dit pas le genre d'un titre de variété ; chaque exclusion est un titre ou un nom précis, pas un genre."""
 
 TAG_RULES = {
     "cha cha": "cha_cha",
