@@ -162,7 +162,7 @@ class _Common:
         else:
             self.unknown_performer += 1
         if piece.bpm:
-            self.tempos.append(piece.bpm)
+            self.tempos.append(piece.bpm * piece.tempo_scale)  # convention du moteur ; les écarts en ms restent ceux du fichier
         self.grids[grid.label] += 1
         if piece.chords:
             if piece.chords_inferred:

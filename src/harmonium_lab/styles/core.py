@@ -58,6 +58,7 @@ class Piece:
         None  # "straight" | "ternary", calculé par `detect_feel` si absent
     )
     n_bars: int | None = None
+    tempo_scale: float = 1.0  # facteur du tempo du fichier vers la convention du moteur (cycle de clave = 8 noires) : 2 si la clave tient en une mesure
     notes: dict[str, str] = field(default_factory=dict)
     groups: list[str] = field(
         default_factory=list
