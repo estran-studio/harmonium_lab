@@ -446,6 +446,8 @@ harmony-measures: setup ## 021/H1 : harmonie par style et sous-style (banque et 
 	$(PYTHON) -m harmonium_lab.styles.harmony_sources --cache "$(HARMONY_CACHE)" $(if $(HARMONY_FORCE),--force,)
 	$(PYTHON) -m harmonium_lab.styles.harmony_report reference --cache "$(HARMONY_CACHE)"
 	$(PYTHON) -m harmonium_lab.styles.harmony_report engine --engine-dir "$(ENGINE_DIR)" --engine-bin "$(HARMONY_BIN)"
+	$(PYTHON) -m harmonium_lab.styles.harmony_report bias
+	$(PYTHON) -m harmonium_lab.styles.harmony_proposals
 	$(PYTHON) -m harmonium_lab.styles.harmony_report readme
 
 # ── Distance du généré à la banque de référence S1 (phase 021, L3) ──

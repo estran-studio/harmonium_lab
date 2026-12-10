@@ -1,0 +1,2024 @@
+{
+ "version": "H1-1",
+ "bars_per_loop": 16,
+ "beats_per_bar": 4,
+ "conventions": "degrés relatifs à la tonique du mode (mineur : tonique mineure) ; qualité au vocabulaire du moteur ; `part` : cuerpo, montuno, ou cuerpo (8 mesures) puis montuno (8 mesures) ; une boucle tirée à chaque chorus selon son poids",
+ "sub_styles": {
+  "bolero": {
+   "basis": [
+    "Chordonomicon `bolero` (1 518 chansons) et `bolero mexicano` (612) : V7→I dans 53–69 % des chansons, IIm-V7-I 29–44 %, I-I7-IV (V7/IV) 23–31 %, I-V7-I-V7 16–25 %, mineur 22–29 %, dominantes secondaires 8,5–10 % des accords, dominantes 28–34 %, iv mineur 3 %, 6 accords distincts sur 16 changements, quasi aucun vamp (3 %)",
+    "MIDI d'amateurs (4 pièces `lmd`, 4 `midi_archives`) : accords inférés, biaisés : ordre de grandeur seulement",
+    "[INFERENCE] un accord par mesure (boléro lent, 68–100) avec ii-V en demi-mesures aux cadences ; aucune source temporelle ne le prouve"
+   ],
+   "mode_weights": {
+    "major": 0.75,
+    "minor": 0.25
+   },
+   "part_weights": {
+    "cuerpo": 1.0,
+    "cuerpo+montuno": 0,
+    "montuno": 0
+   },
+   "loops": [
+    {
+     "id": "bolero_maj_iiV",
+     "mode": "major",
+     "part": "cuerpo",
+     "weight": 0.35,
+     "bars": 16,
+     "chords": [
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "VI",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "II",
+       "quality": "m7",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "VI",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "II",
+       "quality": "m7",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "II",
+       "quality": "m7",
+       "bars": 0.5
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 0.5
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      }
+     ]
+    },
+    {
+     "id": "bolero_maj_shuttle",
+     "mode": "major",
+     "part": "cuerpo",
+     "weight": 0.25,
+     "bars": 16,
+     "chords": [
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "VI",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "II",
+       "quality": "m7",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      }
+     ]
+    },
+    {
+     "id": "bolero_maj_II7",
+     "mode": "major",
+     "part": "cuerpo",
+     "weight": 0.15,
+     "bars": 16,
+     "chords": [
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "II",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "VI",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "II",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      }
+     ]
+    },
+    {
+     "id": "bolero_min",
+     "mode": "minor",
+     "part": "cuerpo",
+     "weight": 0.25,
+     "bars": 16,
+     "chords": [
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "bVI",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "II",
+       "quality": "m7b5",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      }
+     ]
+    }
+   ],
+   "measured": {
+    "changes_per_bar": 1.0,
+    "distinct_16": 7.0,
+    "distinct_32": 7.0,
+    "vamp_share": 0.0,
+    "seventh_share": 0.4062,
+    "dominant_share": 0.3537,
+    "secondary_dominant": 0.0818,
+    "chromatic_roots": 0.0,
+    "minor_mode": 0.25,
+    "repeat_8": 0.4313,
+    "repeat_16": 1.0,
+    "sections": {
+     "sans_vamp": 1.0,
+     "corps_puis_vamp": 0.0,
+     "vamp_puis_corps": 0.0,
+     "alterne": 0.0,
+     "tout_vamp": 0.0
+    }
+   }
+  },
+  "son": {
+   "basis": [
+    "Chordonomicon `son cubano` (32) et `son cubano clasico` (7) : V7-I 44 %, I-V7 38 %, I-V7-I 38 %, V7-I-V7-I 31 %, V7-Im 31 %, Im-IVm 57 % (clásico), mineur 37 % (clásico 71 %), dominantes 24–26 %, vamp 14–23 % des fenêtres de 8 événements ; `salsa` (269, proxy) : IV-V-I 33 %, I-IV-V 17 %, mineur 36 %",
+    "MIDI `salsa` des archives (7, accords inférés) : 4 pièces sur 7 finissent sur un vamp (corps puis vamp), 8 accords distincts sur 16 mesures (inférence bruitée)",
+    "[INFERENCE] montuno = alternance I–V7 ou I–IV–V7–IV à une mesure par accord (métier ; la banque ne l'écrit pas en grille) ; part de montuno fixée au-dessus du mesuré (~0,3 de fenêtres en vamp contre 0,14–0,23) parce qu'une grille d'amateur abrège le montuno ; à trancher à l'écoute"
+   ],
+   "mode_weights": {
+    "major": 0.6,
+    "minor": 0.4
+   },
+   "part_weights": {
+    "cuerpo": 0.52,
+    "cuerpo+montuno": 0.34,
+    "montuno": 0.14
+   },
+   "loops": [
+    {
+     "id": "son_maj_cuerpo",
+     "mode": "major",
+     "part": "cuerpo",
+     "weight": 0.32,
+     "bars": 16,
+     "chords": [
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "VI",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "II",
+       "quality": "m7",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      }
+     ]
+    },
+    {
+     "id": "son_maj_cuerpo_montuno",
+     "mode": "major",
+     "part": "cuerpo+montuno",
+     "weight": 0.2,
+     "bars": 16,
+     "chords": [
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      }
+     ]
+    },
+    {
+     "id": "son_maj_montuno",
+     "mode": "major",
+     "part": "montuno",
+     "weight": 0.08,
+     "bars": 16,
+     "chords": [
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      }
+     ]
+    },
+    {
+     "id": "son_min_cuerpo",
+     "mode": "minor",
+     "part": "cuerpo",
+     "weight": 0.2,
+     "bars": 16,
+     "chords": [
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "bVI",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "II",
+       "quality": "m7b5",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      }
+     ]
+    },
+    {
+     "id": "son_min_cuerpo_montuno",
+     "mode": "minor",
+     "part": "cuerpo+montuno",
+     "weight": 0.14,
+     "bars": 16,
+     "chords": [
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "bVI",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      }
+     ]
+    },
+    {
+     "id": "son_min_montuno",
+     "mode": "minor",
+     "part": "montuno",
+     "weight": 0.06,
+     "bars": 16,
+     "chords": [
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      }
+     ]
+    }
+   ],
+   "measured": {
+    "changes_per_bar": 0.96,
+    "distinct_16": 5.0,
+    "distinct_32": 5.0,
+    "vamp_share": 0.06,
+    "seventh_share": 0.3713,
+    "dominant_share": 0.3654,
+    "secondary_dominant": 0.0621,
+    "chromatic_roots": 0.0,
+    "minor_mode": 0.34,
+    "repeat_8": 0.565,
+    "repeat_16": 1.0,
+    "sections": {
+     "sans_vamp": 0.94,
+     "corps_puis_vamp": 0.0,
+     "vamp_puis_corps": 0.0,
+     "alterne": 0.0,
+     "tout_vamp": 0.06
+    }
+   }
+  },
+  "cha_cha": {
+   "basis": [
+    "Chordonomicon `cha-cha-cha` (7 chansons : `peu`) : Im-V7-Im 43 %, IVm-V7-Im 43 %, Im-I7-IVm 43 %, mineur 43 % ; MIDI `midi_archives` (10 pièces, inférés) : Im-IV7-Im-IV7 30 % (vamp dorien), mineur 40 %, 19 % de fenêtres en vamp, forme de 32 mesures dans 20 % des pièces",
+    "[INFERENCE] la banque majeure n'a aucune source propre (la mesure ne dit rien du cha-cha majeur) : boléro léger, gardée à 60 % de poids ; à écouter"
+   ],
+   "mode_weights": {
+    "major": 0.6,
+    "minor": 0.4
+   },
+   "part_weights": {
+    "cuerpo": 0.57,
+    "cuerpo+montuno": 0.35,
+    "montuno": 0.08
+   },
+   "loops": [
+    {
+     "id": "cha_min_cuerpo",
+     "mode": "minor",
+     "part": "cuerpo",
+     "weight": 0.22,
+     "bars": 16,
+     "chords": [
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      }
+     ]
+    },
+    {
+     "id": "cha_min_montuno_dorien",
+     "mode": "minor",
+     "part": "montuno",
+     "weight": 0.08,
+     "bars": 16,
+     "chords": [
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "7",
+       "bars": 1.0
+      }
+     ]
+    },
+    {
+     "id": "cha_min_cuerpo_montuno",
+     "mode": "minor",
+     "part": "cuerpo+montuno",
+     "weight": 0.1,
+     "bars": 16,
+     "chords": [
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "7",
+       "bars": 1.0
+      }
+     ]
+    },
+    {
+     "id": "cha_maj_cuerpo",
+     "mode": "major",
+     "part": "cuerpo",
+     "weight": 0.35,
+     "bars": 16,
+     "chords": [
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "VI",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "II",
+       "quality": "m7",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      }
+     ]
+    },
+    {
+     "id": "cha_maj_cuerpo_montuno",
+     "mode": "major",
+     "part": "cuerpo+montuno",
+     "weight": 0.25,
+     "bars": 16,
+     "chords": [
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "VI",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "II",
+       "quality": "m7",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      }
+     ]
+    }
+   ],
+   "measured": {
+    "changes_per_bar": 0.94,
+    "distinct_16": 6.0,
+    "distinct_32": 6.0,
+    "vamp_share": 0.13,
+    "seventh_share": 0.3775,
+    "dominant_share": 0.3661,
+    "secondary_dominant": 0.0625,
+    "chromatic_roots": 0.0,
+    "minor_mode": 0.4,
+    "repeat_8": 0.37,
+    "repeat_16": 1.0,
+    "sections": {
+     "sans_vamp": 0.82,
+     "corps_puis_vamp": 0.0,
+     "vamp_puis_corps": 0.0,
+     "alterne": 0.1,
+     "tout_vamp": 0.08
+    }
+   }
+  },
+  "mambo": {
+   "basis": [
+    "Chordonomicon `mambo` (31 chansons) : mineur 45 %, V-Im 23 %, Im-bVII 29 %, V7-I 32 %, Im-IVm 32 %, Im-bVII-Im et bVII-bVI-V-Im (cadence andalouse) 6–10 %, vamp 10 % des fenêtres de 8 événements",
+    "MIDI `midi_archives` (6 pièces, accords inférés) : 83 % de pièces qui alternent corps et vamp, 34 % de fenêtres en vamp, mineur 33 %, IVm-bVII7 et bVI-Isus fréquents",
+    "[INFERENCE] vamps à deux accords (Im–bVII, I–IV) : le mambo d'orchestre répète un riff sur deux accords entre les chorus de cuivres"
+   ],
+   "mode_weights": {
+    "major": 0.55,
+    "minor": 0.45
+   },
+   "part_weights": {
+    "cuerpo": 0.45,
+    "cuerpo+montuno": 0.3,
+    "montuno": 0.25
+   },
+   "loops": [
+    {
+     "id": "mambo_min_cuerpo",
+     "mode": "minor",
+     "part": "cuerpo",
+     "weight": 0.2,
+     "bars": 16,
+     "chords": [
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 2.0
+      },
+      {
+       "degree": "bVII",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "bVI",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 2.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 2.0
+      },
+      {
+       "degree": "IV",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "bVII",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "bVI",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      }
+     ]
+    },
+    {
+     "id": "mambo_min_montuno",
+     "mode": "minor",
+     "part": "montuno",
+     "weight": 0.15,
+     "bars": 16,
+     "chords": [
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "bVII",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "bVII",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "bVII",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "bVII",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "bVII",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "bVII",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "bVII",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "bVII",
+       "quality": "",
+       "bars": 1.0
+      }
+     ]
+    },
+    {
+     "id": "mambo_min_cuerpo_montuno",
+     "mode": "minor",
+     "part": "cuerpo+montuno",
+     "weight": 0.1,
+     "bars": 16,
+     "chords": [
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "bVII",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "bVI",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "bVII",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "bVII",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "bVII",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "bVII",
+       "quality": "",
+       "bars": 1.0
+      }
+     ]
+    },
+    {
+     "id": "mambo_maj_cuerpo",
+     "mode": "major",
+     "part": "cuerpo",
+     "weight": 0.25,
+     "bars": 16,
+     "chords": [
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "m",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "II",
+       "quality": "m7",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      }
+     ]
+    },
+    {
+     "id": "mambo_maj_montuno",
+     "mode": "major",
+     "part": "montuno",
+     "weight": 0.1,
+     "bars": 16,
+     "chords": [
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      }
+     ]
+    },
+    {
+     "id": "mambo_maj_cuerpo_montuno",
+     "mode": "major",
+     "part": "cuerpo+montuno",
+     "weight": 0.2,
+     "bars": 16,
+     "chords": [
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "I",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      },
+      {
+       "degree": "V",
+       "quality": "7",
+       "bars": 1.0
+      },
+      {
+       "degree": "IV",
+       "quality": "",
+       "bars": 1.0
+      }
+     ]
+    }
+   ],
+   "measured": {
+    "changes_per_bar": 0.96,
+    "distinct_16": 5.0,
+    "distinct_32": 5.0,
+    "vamp_share": 0.3,
+    "seventh_share": 0.2437,
+    "dominant_share": 0.2314,
+    "secondary_dominant": 0.0288,
+    "chromatic_roots": 0.0,
+    "minor_mode": 0.3,
+    "repeat_8": 0.45,
+    "repeat_16": 1.0,
+    "sections": {
+     "sans_vamp": 0.65,
+     "corps_puis_vamp": 0.0,
+     "vamp_puis_corps": 0.0,
+     "alterne": 0.1,
+     "tout_vamp": 0.25
+    }
+   }
+  },
+  "songo": {
+   "same_bank_as": "son",
+   "basis": [
+    "Aucune source d'harmonie propre au songo (Groove2Groove seul : grilles indépendantes du style) : banque du son, [INFERENCE]"
+   ]
+  }
+ }
+}

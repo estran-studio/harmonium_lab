@@ -104,3 +104,42 @@ def test_reliability_uses_distinct_grids_not_pieces() -> None:
         acc.add(grid([(0, "maj", 1), (5, "maj", 1)] * 16, pid=f"p{i}", performer=f"g{i % 6}"))
     s = acc.summary()
     assert s["pieces"] == 36 and s["distinct_grids"] == 1 and s["reliability"] == "peu"
+
+
+# ── Propositions de boucles et références ──────────────────────────────────────────────────────
+
+def test_proposals_are_16_bars_with_weights_summing_to_one() -> None:
+    from harmonium_lab.styles.harmony_proposals import LOOP_BARS, build, check
+
+    data = build()
+    for name, sub in data["sub_styles"].items():
+        if "same_bank_as" in sub:
+            assert sub["same_bank_as"] in data["sub_styles"]
+            continue
+        assert abs(sum(l["weight"] for l in sub["loops"]) - 1.0) < 1e-9
+        for loop in sub["loops"]:
+            assert sum(c["bars"] for c in loop["chords"]) == LOOP_BARS
+        measured = check(sub)
+        assert measured["rhythm"]["changes_per_bar"]["p50"] > 0.5   # la banque proposée bouge plus que les boucles de 2 mesures par accord du moteur
+
+
+def test_proposal_loops_with_wrong_length_are_refused() -> None:
+    import pytest
+
+    from harmonium_lab.styles.harmony_proposals import expand
+
+    with pytest.raises(ValueError, match="mesures"):
+        expand([("court", "major", "cuerpo", 1.0, "I:1 V7:1")])
+
+
+def test_reference_value_prefers_direct_annotated_chords_and_ignores_controls() -> None:
+    from harmonium_lab.styles.harmony_report import reference_value
+
+    def src(role: str, inferred: float, value: float, kind: str = "timed") -> dict:
+        return {"role": role, "kind": kind, "reliability": "assez", "chords_inferred_share": inferred, "rhythm": {"changes_per_bar": {"p50": value}}}
+
+    data = {"sources": {"annotee": src("reference", 0.0, 1.0), "inferee": src("reference", 1.0, 9.0), "temoin": src("control", 0.0, 5.0),
+                        "proxy": src("proxy", 0.0, 7.0), "evenements": src("reference", 0.0, 3.0, "events")}}
+    assert reference_value(data, "rhythm.changes_per_bar.p50") == (1.0, 1)
+    del data["sources"]["annotee"]
+    assert reference_value(data, "rhythm.changes_per_bar.p50") == (9.0, 1)   # direct inféré avant proxy annoté
