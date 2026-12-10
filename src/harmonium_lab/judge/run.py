@@ -29,7 +29,7 @@ def manifest_path(work: Path, key: str) -> Path:
 
 
 def run_target(t: Target, *, engine_bin: Path, engine_dir: Path, soundfont: Path, work: Path, cache: audio.ClipCache,
-               seeds: int, bars: int, abl_seeds: int, abl_refs: int, force: bool, log=print) -> dict:
+               seeds: int, bars: int, abl_seeds: int, abl_refs: int, force: bool, log=print, profile_dir: Path | None = None) -> dict:
     out = manifest_path(work, t.key)
     out.parent.mkdir(parents=True, exist_ok=True)
     if out.is_file() and not force:
@@ -43,7 +43,8 @@ def run_target(t: Target, *, engine_bin: Path, engine_dir: Path, soundfont: Path
     for seed in range(1, seeds + 1):
         with tempfile.TemporaryDirectory(prefix="l4-") as tmp:
             wav = Path(tmp) / "native.wav"
-            midi = audio.export_midi(engine_bin, engine_dir, t.profile, t.engine_variant, seed, bars, wav=wav, soundfont=soundfont)
+            midi = audio.export_midi(engine_bin, engine_dir, t.profile, t.engine_variant, seed, bars, wav=wav, soundfont=soundfont,
+                                     profile_dir=profile_dir)
             clip = cache.midi(midi)
             native = cache.native(wav)
         midi_by_seed[seed], full_by_seed[seed] = midi, clip
