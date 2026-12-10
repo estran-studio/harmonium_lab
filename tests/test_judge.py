@@ -51,6 +51,14 @@ def test_targets_cover_the_five_afrocuban_substyles_and_four_profiles():
     assert BY_KEY["gmd_afrocuban:songo"].engine_variant == ("sous_style", "songo")
 
 
+def test_country_train_beat_target_and_references():
+    t = BY_KEY["gmd_country:train_beat"]
+    assert t.engine_variant == ("sous_style", "train_beat")
+    rows = refs.candidates(t)
+    assert {r.detail for r in rows} == {"C_VINCE", "C_VINCE2"}  # styles dont le nom long dit « train beat », classés country par L2
+    assert len(rows) == 8 and len(refs.select(rows)) == 8
+
+
 def test_every_target_label_exists_in_the_model_when_cached():
     labels = model.labels_from_cache()
     if not labels:
