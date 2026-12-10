@@ -432,6 +432,22 @@ afrocuban-measures: setup ## 021/L1 : statistiques par sous-style afro-cubain [F
 country-measures: setup ## 021/N1 : statistiques par sous-groupe country
 	$(VENV)/bin/python -m harmonium_lab.styles.country_build
 
+# ── Phase 021, H1 : harmonie (grilles d'accords) par style et sous-style, banque et moteur (references/styles/harmonie/) ──
+# make harmony-measures [ENGINE_DIR=../harmonium] [ENGINE_BIN=…/harmonium-cli] [HARMONY_CACHE=~/orca/harmonium-cache/harmony]
+#   1. lit les grilles des sources (WJazzD, POP909, GuitarSet, FiloBass, MIDI d'amateurs classés, pool afro-cubain, Chordonomicon…) et les
+#      verse, reprenables et hors dépôt, dans HARMONY_CACHE (une source déjà écrite n'est pas relue : HARMONY_FORCE=1 pour refaire) ;
+#   2. écrit references/styles/harmonie/<style>.json (statistiques seules, sources séparées, témoins à part) ;
+#   3. mesure le moteur (16 graines × 48 mesures, sans grille utilisateur, `--force-variant` pour les sous-styles) par les MÊMES fonctions ;
+#   4. regénère references/styles/harmonie/README.md (tableaux moteur ↔ référence ; propositions dans propositions.md).
+HARMONY_CACHE ?= $(HOME)/orca/harmonium-cache/harmony
+HARMONY_BIN ?= $(or $(ENGINE_BIN),$(ENGINE_DIR)/target/release/harmonium-cli)
+.PHONY: harmony-measures
+harmony-measures: setup ## 021/H1 : harmonie par style et sous-style (banque et moteur) [ENGINE_DIR=…] [ENGINE_BIN=…]
+	$(PYTHON) -m harmonium_lab.styles.harmony_sources --cache "$(HARMONY_CACHE)" $(if $(HARMONY_FORCE),--force,)
+	$(PYTHON) -m harmonium_lab.styles.harmony_report reference --cache "$(HARMONY_CACHE)"
+	$(PYTHON) -m harmonium_lab.styles.harmony_report engine --engine-dir "$(ENGINE_DIR)" --engine-bin "$(HARMONY_BIN)"
+	$(PYTHON) -m harmonium_lab.styles.harmony_report readme
+
 # ── Distance du généré à la banque de référence S1 (phase 021, L3) ──
 # make styles-distance ENGINE_DIR=../harmonium ENGINE_BIN=../harmonium/target/release/harmonium-cli [STYLES_REFS=references/styles]
 #   16 graines × 48 mesures par profil (grille du profil, puis grille utilisateur de training), hors ligne et sans audio ;
