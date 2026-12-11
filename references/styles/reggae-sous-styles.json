@@ -1,0 +1,55 @@
+{
+  "non_separes": {
+    "dancehall": "aucune source symbolique ne l'étiquette (le dembow est un motif de grosse caisse et de caisse claire sur machine, absent des sources) ; GMD `latin/reggaeton` est un autre style de la banque",
+    "roots": "aucune source ne l'étiquette ; une pièce roots est un one drop ou un rockers à tempo lent, ce que le tempo et la grosse caisse ne tranchent pas"
+  },
+  "note": "sous-style lu dans la grosse caisse de chaque pièce (grille droite de 16 pas) ; `autre` : grosse caisse sur le seul temps 1, sur 2 et 4 ou absente",
+  "pieces_by_source": {
+    "dubroom": {
+      "autre": 21,
+      "one_drop": 10,
+      "rockers": 35,
+      "sans_batterie_ou_grille_ternaire": 8,
+      "steppers": 32
+    },
+    "gmd": {
+      "autre": 1,
+      "sans_batterie_ou_grille_ternaire": 1,
+      "steppers": 2
+    },
+    "groove2groove": {
+      "autre": 66,
+      "one_drop": 4,
+      "rockers": 88,
+      "sans_batterie_ou_grille_ternaire": 108,
+      "steppers": 6
+    },
+    "lmd": {
+      "autre": 20,
+      "one_drop": 2,
+      "rockers": 36,
+      "sans_batterie_ou_grille_ternaire": 52,
+      "steppers": 26
+    },
+    "midicaps": {
+      "autre": 1,
+      "one_drop": 2,
+      "rockers": 1,
+      "sans_batterie_ou_grille_ternaire": 3
+    },
+    "rwc": {
+      "one_drop": 1,
+      "rockers": 2
+    }
+  },
+  "rule": {
+    "one_drop": "grosse caisse < 0,5 sur les temps 1, 2 et 4 (pas 0, 4, 12) et (grosse caisse, caisse claire ou cross-stick) ≥ 0,5 sur le temps 3 (pas 8)",
+    "rockers": "grosse caisse ≥ 0,5 sur les temps 1 et 3 (pas 0 et 8), < 0,5 sur 2 et 4 (pas 4 et 12)",
+    "steppers": "grosse caisse ≥ 0,5 sur au moins trois temps (pas 0, 4, 8, 12) dont le 3"
+  },
+  "threshold": {
+    "beat_on": 0.5,
+    "min_non_empty_bars": 8
+  },
+  "version": "G4-021-1"
+}

@@ -432,6 +432,14 @@ afrocuban-measures: setup ## 021/L1 : statistiques par sous-style afro-cubain [F
 country-measures: setup ## 021/N1 : statistiques par sous-groupe country
 	$(VENV)/bin/python -m harmonium_lab.styles.country_build
 
+# ── Phase 021, G4 : références par sous-style reggae (references/styles/reggae_<sous_style>.json, reggae-sous-styles.json, reggae-motifs.json) ──
+# make reggae-measures [REGGAE_REFRESH=1]   classe chaque pièce `reggae` de la banque (Groove2Groove, Lakh, MidiCaps, Dubroom, RWC, GMD) par la grosse caisse
+#   (règle : src/harmonium_lab/styles/reggae_build.py : one_drop, rockers, steppers), mesure chaque sous-style (S1) et ses motifs d'une mesure.
+#   Lit les tranches de résultats de L2 (corpus/{lmd,groove2groove,midicaps}/raw/shards/) ; cache des pièces hors dépôt (~/orca/harmonium-cache/reggae).
+.PHONY: reggae-measures
+reggae-measures: setup ## 021/G4 : statistiques par sous-style reggae [REGGAE_REFRESH=1]
+	$(VENV)/bin/python -m harmonium_lab.styles.reggae_build $(if $(REGGAE_REFRESH),--refresh,)
+
 # ── Phase 021, H1 : harmonie (grilles d'accords) par style et sous-style, banque et moteur (references/styles/harmonie/) ──
 # make harmony-measures [ENGINE_DIR=../harmonium] [ENGINE_BIN=…/harmonium-cli] [HARMONY_CACHE=~/orca/harmonium-cache/harmony]
 #   1. lit les grilles des sources (WJazzD, POP909, GuitarSet, FiloBass, MIDI d'amateurs classés, pool afro-cubain, Chordonomicon…) et les
