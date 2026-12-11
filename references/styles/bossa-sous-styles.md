@@ -19,6 +19,10 @@ code : `src/harmonium_lab/styles/bossa_build.py`, test : `tests/test_bossa_build
 - **Le tempo est celui des styles d'éditeur** (« nominal ») : tous les fichiers de Groove2Groove sont rendus à 120 BPM, le tempo du style est un attribut de conception.
   Il recoupe GuitarSet (guitaristes, tempo joué), LMD, RWC et WJazzD pour la bossa (médiane 125–153) mais les sources du lent sont minces (LMD 4 pièces, McKenzie 1).
 
+**Grosse caisse GM 35 et tom GM 41 (reprise de G2, après `c59d2c4`).** Les mesures de ce dossier ont été refaites sur le `main` du labo corrigé (`make bossa-measures`, résultat
+identique : aucune différence dans `bossa_medium.json`, `bossa_slow.json`, `harmonie/`) ; la grosse caisse de Groove2Groove passe de 0,61 à 2,90 par mesure (médium 2,93,
+lent 2,87, motif `x.....x.x.....x.` aux pas 0, 6, 8, 14), LMD 3,13 / 3,71, PDMX 3,06, RWC 3,30. Les chiffres de batterie de ce compte rendu sont ceux d'après la correction.
+
 ## 2. Règle de classement (explicite)
 
 Une pièce de `bossa` — acceptée par la règle de vote de L2 (`corpus/<source>/classification.jsonl`), mètre 4/4 droit — entre dans un sous-style si et seulement si :
