@@ -1,0 +1,578 @@
+{
+  "g2g_cap_per_style": 16,
+  "g2g_dropped_files": {
+    "BosaLite": 44
+  },
+  "harmony_pieces": {
+    "bossa": {
+      "chordonomicon:tag:bossa nova": 419,
+      "guitarset": 36,
+      "lmd": 7,
+      "pdmx": 2,
+      "rwc": 3,
+      "wjazzd:latin_jazz": 22
+    },
+    "slow_bossa": {
+      "chordonomicon:tag:bossa nova": 419,
+      "lmd": 4,
+      "mckenzie": 1,
+      "wjazzd:latin_jazz": 1
+    }
+  },
+  "rule": "— une pièce de `bossa` entre dans un sous-style si et seulement si :\n\n1. *style d'éditeur Band-in-a-Box* (Groove2Groove : seule source avec une étiquette de sous-style) : `slow_bossa` si le nom long du\n   style contient « slow » ou si le tempo NOMINAL du style est ≤ `SLOW_MAX_BPM` (112, noires par minute) ; sinon `bossa` ;\n2. *toute autre source* (MIDI d'amateurs, partitions, GMD, GuitarSet, RWC, McKenzie, WJazzD) : le tempo seul décide, même seuil ;\n   un tempo absent classe en `bossa` (le défaut) ;\n3. Groove2Groove : un style qui n'est pas dans `train` (60 fichiers de 16 mesures pour BosaLite) est ramené à 16 fichiers au plus,\n   pris à pas régulier dans l'ordre des identifiants (même règle que L1) pour qu'un style n'écrase pas les autres.",
+  "slow_max_bpm": 112.0,
+  "sub_styles": {
+    "bossa": {
+      "file": "bossa_medium.json",
+      "sources": {
+        "gmd": {
+          "pieces": 2,
+          "reliability": {
+            "drums": "peu"
+          },
+          "tempo": {
+            "max": 127.0,
+            "min": 127.0,
+            "n": 2,
+            "p10": 127.0,
+            "p50": 127.0,
+            "p90": 127.0
+          }
+        },
+        "groove2groove": {
+          "pieces": 112,
+          "reliability": {
+            "bass": "juste",
+            "comp": "juste",
+            "drums": "juste"
+          },
+          "tempo": {
+            "max": 190.0,
+            "min": 120.0,
+            "n": 112,
+            "p10": 120.0,
+            "p50": 140.0,
+            "p90": 180.0
+          }
+        },
+        "guitarset": {
+          "pieces": 36,
+          "reliability": {
+            "comp": "assez"
+          },
+          "tempo": {
+            "max": 166.0,
+            "min": 119.0,
+            "n": 36,
+            "p10": 119.0,
+            "p50": 147.0,
+            "p90": 166.0
+          }
+        },
+        "lmd": {
+          "pieces": 7,
+          "reliability": {
+            "bass": "juste",
+            "comp": "juste",
+            "drums": "juste"
+          },
+          "tempo": {
+            "max": 191.0,
+            "min": 120.0,
+            "n": 15,
+            "p10": 120.0,
+            "p50": 129.0,
+            "p90": 178.0
+          }
+        },
+        "mckenzie": {
+          "pieces": 1,
+          "reliability": {
+            "bass": "peu",
+            "drums": "peu"
+          },
+          "tempo": {
+            "max": 175.0,
+            "min": 175.0,
+            "n": 1,
+            "p10": 175.0,
+            "p50": 175.0,
+            "p90": 175.0
+          }
+        },
+        "pdmx": {
+          "pieces": 5,
+          "reliability": {
+            "bass": "juste",
+            "comp": "peu",
+            "drums": "juste"
+          },
+          "tempo": {
+            "max": 160.0,
+            "min": 120.0,
+            "n": 5,
+            "p10": 120.0,
+            "p50": 140.0,
+            "p90": 160.0
+          }
+        },
+        "rwc": {
+          "pieces": 3,
+          "reliability": {
+            "bass": "juste",
+            "comp": "juste",
+            "drums": "peu"
+          },
+          "tempo": {
+            "max": 164.0,
+            "min": 116.0,
+            "n": 3,
+            "p10": 116.0,
+            "p50": 125.0,
+            "p90": 164.0
+          }
+        },
+        "wjazzd:latin_jazz": {
+          "pieces": 22,
+          "reliability": {
+            "bass": "assez"
+          },
+          "tempo": {
+            "max": 272.7,
+            "min": 127.7,
+            "n": 22,
+            "p10": 131.8,
+            "p50": 153.5,
+            "p90": 232.7
+          }
+        }
+      },
+      "vendor_styles": {
+        "BOSANUVO": {
+          "files": 4,
+          "genres": [
+            "Jazz",
+            "Latin",
+            "Bossa"
+          ],
+          "sub_style": "bossa",
+          "tempo_nominal": 150.0
+        },
+        "BOSSA2": {
+          "files": 4,
+          "genres": [
+            "Jazz",
+            "Latin",
+            "Bossa"
+          ],
+          "sub_style": "bossa",
+          "tempo_nominal": 130.0
+        },
+        "BosaNY": {
+          "files": 4,
+          "genres": [
+            "Jazz",
+            "Latin",
+            "Bossa"
+          ],
+          "sub_style": "bossa",
+          "tempo_nominal": 140.0
+        },
+        "Bossa33": {
+          "files": 4,
+          "genres": [
+            "Jazz",
+            "Latin",
+            "Bossa"
+          ],
+          "sub_style": "bossa",
+          "tempo_nominal": 140.0
+        },
+        "BossaSw": {
+          "files": 4,
+          "genres": [
+            "Jazz",
+            "Latin",
+            "Bossa"
+          ],
+          "sub_style": "bossa",
+          "tempo_nominal": 155.0
+        },
+        "GuitBosa": {
+          "files": 4,
+          "genres": [
+            "Jazz",
+            "Latin",
+            "Bossa"
+          ],
+          "sub_style": "bossa",
+          "tempo_nominal": 190.0
+        },
+        "HeldBosa": {
+          "files": 4,
+          "genres": [
+            "Jazz",
+            "Bossa"
+          ],
+          "sub_style": "bossa",
+          "tempo_nominal": 155.0
+        },
+        "Horace1": {
+          "files": 4,
+          "genres": [
+            "Jazz",
+            "Bossa"
+          ],
+          "sub_style": "bossa",
+          "tempo_nominal": 130.0
+        },
+        "J_CARIBE": {
+          "files": 4,
+          "genres": [
+            "Jazz",
+            "Latin",
+            "Bossa"
+          ],
+          "sub_style": "bossa",
+          "tempo_nominal": 165.0
+        },
+        "J_DOLFIN": {
+          "files": 4,
+          "genres": [
+            "Jazz",
+            "Jazz Swing",
+            "Latin",
+            "Bossa"
+          ],
+          "sub_style": "bossa",
+          "tempo_nominal": 145.0
+        },
+        "Joice1": {
+          "files": 4,
+          "genres": [
+            "Jazz",
+            "Latin",
+            "Bossa"
+          ],
+          "sub_style": "bossa",
+          "tempo_nominal": 130.0
+        },
+        "J~DOLFIN": {
+          "files": 4,
+          "genres": [
+            "Jazz",
+            "Jazz Swing",
+            "Latin",
+            "Bossa"
+          ],
+          "sub_style": "bossa",
+          "tempo_nominal": 145.0
+        },
+        "L_BOSMED": {
+          "files": 4,
+          "genres": [
+            "Jazz",
+            "Latin",
+            "Bossa",
+            "Smooth Jazz"
+          ],
+          "sub_style": "bossa",
+          "tempo_nominal": 145.0
+        },
+        "L_BOSPAR": {
+          "files": 4,
+          "genres": [
+            "Jazz",
+            "Latin",
+            "Bossa"
+          ],
+          "sub_style": "bossa",
+          "tempo_nominal": 185.0
+        },
+        "L_BOSROK": {
+          "files": 4,
+          "genres": [
+            "Jazz",
+            "Latin",
+            "Lite Pop",
+            "Bossa"
+          ],
+          "sub_style": "bossa",
+          "tempo_nominal": 140.0
+        },
+        "L_BOS_MC": {
+          "files": 4,
+          "genres": [
+            "Jazz",
+            "Latin",
+            "Bossa"
+          ],
+          "sub_style": "bossa",
+          "tempo_nominal": 180.0
+        },
+        "L_BosBrz": {
+          "files": 4,
+          "genres": [
+            "Jazz",
+            "Latin",
+            "Bossa"
+          ],
+          "sub_style": "bossa",
+          "tempo_nominal": 130.0
+        },
+        "L_Bos_ez": {
+          "files": 4,
+          "genres": [
+            "Jazz",
+            "Latin",
+            "Bossa"
+          ],
+          "sub_style": "bossa",
+          "tempo_nominal": 120.0
+        },
+        "L~BosBrz": {
+          "files": 4,
+          "genres": [
+            "Jazz",
+            "Latin",
+            "Bossa"
+          ],
+          "sub_style": "bossa",
+          "tempo_nominal": 140.0
+        },
+        "L~Bos_EZ": {
+          "files": 4,
+          "genres": [
+            "Jazz",
+            "Latin",
+            "Bossa"
+          ],
+          "sub_style": "bossa",
+          "tempo_nominal": 120.0
+        },
+        "L~JOBIM1": {
+          "files": 4,
+          "genres": [
+            "Jazz",
+            "Latin",
+            "Bossa"
+          ],
+          "sub_style": "bossa",
+          "tempo_nominal": 140.0
+        },
+        "L~JOBIM2": {
+          "files": 4,
+          "genres": [
+            "Jazz",
+            "Latin",
+            "Bossa"
+          ],
+          "sub_style": "bossa",
+          "tempo_nominal": 130.0
+        },
+        "R_BOSSA1": {
+          "files": 4,
+          "genres": [
+            "Jazz",
+            "Latin",
+            "Lite Pop",
+            "Bossa"
+          ],
+          "sub_style": "bossa",
+          "tempo_nominal": 120.0
+        },
+        "SergioM": {
+          "files": 4,
+          "genres": [
+            "Latin",
+            "Lite Pop",
+            "Bossa"
+          ],
+          "sub_style": "bossa",
+          "tempo_nominal": 140.0
+        },
+        "Z3BOSSA": {
+          "files": 4,
+          "genres": [
+            "Latin",
+            "Bossa"
+          ],
+          "sub_style": "bossa",
+          "tempo_nominal": 140.0
+        },
+        "Z4BOSSA": {
+          "files": 4,
+          "genres": [
+            "Latin",
+            "Bossa"
+          ],
+          "sub_style": "bossa",
+          "tempo_nominal": 130.0
+        },
+        "Z5BOSSA": {
+          "files": 4,
+          "genres": [
+            "Latin",
+            "Bossa"
+          ],
+          "sub_style": "bossa",
+          "tempo_nominal": 140.0
+        },
+        "ZZBOSSA": {
+          "files": 4,
+          "genres": [
+            "Latin",
+            "Bossa"
+          ],
+          "sub_style": "bossa",
+          "tempo_nominal": 140.0
+        }
+      }
+    },
+    "slow_bossa": {
+      "file": "bossa_slow.json",
+      "sources": {
+        "groove2groove": {
+          "pieces": 36,
+          "reliability": {
+            "bass": "juste",
+            "comp": "juste",
+            "drums": "juste"
+          },
+          "tempo": {
+            "max": 120.0,
+            "min": 85.0,
+            "n": 36,
+            "p10": 105.0,
+            "p50": 110.0,
+            "p90": 120.0
+          }
+        },
+        "lmd": {
+          "pieces": 4,
+          "reliability": {
+            "bass": "juste",
+            "comp": "juste",
+            "drums": "juste"
+          },
+          "tempo": {
+            "max": 105.0,
+            "min": 70.2,
+            "n": 7,
+            "p10": 75.3,
+            "p50": 92.0,
+            "p90": 100.0
+          }
+        },
+        "mckenzie": {
+          "pieces": 1,
+          "reliability": {
+            "bass": "peu",
+            "comp": "peu",
+            "drums": "peu"
+          },
+          "tempo": {
+            "max": 110.0,
+            "min": 110.0,
+            "n": 1,
+            "p10": 110.0,
+            "p50": 110.0,
+            "p90": 110.0
+          }
+        },
+        "pdmx": {
+          "pieces": 1,
+          "reliability": {
+            "comp": "peu"
+          },
+          "tempo": {
+            "max": 111.0,
+            "min": 111.0,
+            "n": 1,
+            "p10": 111.0,
+            "p50": 111.0,
+            "p90": 111.0
+          }
+        },
+        "wjazzd:latin_jazz": {
+          "pieces": 1,
+          "reliability": {
+            "bass": "peu"
+          },
+          "tempo": {
+            "max": 60.1,
+            "min": 60.1,
+            "n": 1,
+            "p10": 60.1,
+            "p50": 60.1,
+            "p90": 60.1
+          }
+        }
+      },
+      "vendor_styles": {
+        "BOSANEW": {
+          "files": 4,
+          "genres": [
+            "Jazz",
+            "Latin",
+            "Bossa"
+          ],
+          "sub_style": "slow_bossa",
+          "tempo_nominal": 110.0
+        },
+        "BosaLite": {
+          "files": 16,
+          "genres": [
+            "Jazz",
+            "Latin",
+            "Bossa"
+          ],
+          "sub_style": "slow_bossa",
+          "tempo_nominal": 110.0
+        },
+        "L_CANCAO": {
+          "files": 4,
+          "genres": [
+            "Jazz",
+            "Jazz Ballad",
+            "Latin",
+            "Lite Pop",
+            "Bossa"
+          ],
+          "sub_style": "slow_bossa",
+          "tempo_nominal": 85.0
+        },
+        "L_VOCE": {
+          "files": 4,
+          "genres": [
+            "Jazz",
+            "Latin",
+            "Lite Pop",
+            "Bossa"
+          ],
+          "sub_style": "slow_bossa",
+          "tempo_nominal": 110.0
+        },
+        "Latina1": {
+          "files": 4,
+          "genres": [
+            "Latin",
+            "Bossa"
+          ],
+          "sub_style": "slow_bossa",
+          "tempo_nominal": 120.0
+        },
+        "SlowLatn": {
+          "files": 4,
+          "genres": [
+            "Latin",
+            "Bossa"
+          ],
+          "sub_style": "slow_bossa",
+          "tempo_nominal": 105.0
+        }
+      }
+    }
+  },
+  "version": "G2-021-1"
+}
