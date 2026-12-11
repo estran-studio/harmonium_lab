@@ -509,6 +509,8 @@ judge: judge-run judge-report ## Juge externe : rendu, classement, rapport (voir
 #   l'intervalle à 90 % de la base ; « non concluant » et « sans base » ne bloquent pas. Tableau avant/après/delta/verdict sur
 #   stdout et dans target/style-check/<profil>/README.md. PROFILE accepte plusieurs profils séparés par des espaces.
 #   Sans VARIANTS ni ALL_EXPOSED : le profil sans variante seulement (les cibles du juge des sous-styles demandent la variante).
+#   L3_SEEDS (défaut 16) et L3_BARS (défaut 48) : taille de l'échantillon L3 ; deux profils de même loi de tirage s'écartent de ±0,08 par couche à 16 graines
+#   (021/G3), et 48 mesures ne couvrent que le premier chorus d'un arc de quatre : 64 graines × 176 mesures pour un profil à arc.
 #   PROFILES_DIR : profils du candidat si ce n'est pas <ENGINE_DIR>/profiles. Caches réutilisés (mesures L3, clips du juge,
 #   rapport de chaque côté par empreinte binaire+profil) : relancer sans changement est immédiat. Mêmes prérequis que `make judge`.
 STYLE_CHECK_OUT ?= target/style-check
@@ -520,4 +522,5 @@ style-check: setup ## Règle d'acceptation contre main : PROFILE=id [VARIANTS="g
 		$(if $(ALL_EXPOSED),--all-exposed,) --engine-dir "$(ENGINE_DIR)" $(if $(ENGINE_BIN),--engine-bin "$(ENGINE_BIN)",) \
 		$(if $(PROFILES_DIR),--profiles-dir "$(PROFILES_DIR)",) --base-ref "$(BASE_REF)" \
 		$(if $(BASE_ENGINE_DIR),--base-engine-dir "$(BASE_ENGINE_DIR)",) $(if $(BASE_ENGINE_BIN),--base-engine-bin "$(BASE_ENGINE_BIN)",) \
+		$(if $(L3_SEEDS),--l3-seeds "$(L3_SEEDS)",) $(if $(L3_BARS),--l3-bars "$(L3_BARS)",) \
 		--out "$(STYLE_CHECK_OUT)"
