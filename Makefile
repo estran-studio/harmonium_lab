@@ -450,6 +450,12 @@ harmony-measures: setup ## 021/H1 : harmonie par style et sous-style (banque et 
 	$(PYTHON) -m harmonium_lab.styles.harmony_proposals
 	$(PYTHON) -m harmonium_lab.styles.harmony_report readme
 
+# make harmony-formes : formes de blues de douze mesures (WJazzD « Blues », accords annotés) → references/styles/harmonie/formes_blues.json (021/G1)
+.PHONY: harmony-formes
+harmony-formes: setup ## 021/G1 : formes de blues de douze mesures mesurées sur WJazzD (traits de forme, accord par mesure)
+	$(PYTHON) -m harmonium_lab.styles.harmony_formes
+	$(PYTHON) -m harmonium_lab.styles.harmony_report readme
+
 # ── Distance du généré à la banque de référence S1 (phase 021, L3) ──
 # make styles-distance ENGINE_DIR=../harmonium ENGINE_BIN=../harmonium/target/release/harmonium-cli [STYLES_REFS=references/styles]
 #   16 graines × 48 mesures par profil (grille du profil, puis grille utilisateur de training), hors ligne et sans audio ;
