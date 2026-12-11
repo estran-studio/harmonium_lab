@@ -1,0 +1,908 @@
+{
+ "baseline": "son",
+ "failures": [],
+ "ignored": [
+  {
+   "profile": "gmd_afrocuban",
+   "style": "afrocuban_guajira",
+   "sub_style": "guajira"
+  },
+  {
+   "profile": "gmd_afrocuban",
+   "style": "afrocuban_guaracha",
+   "sub_style": "guaracha"
+  },
+  {
+   "profile": "gmd_afrocuban",
+   "style": "afrocuban_mozambique",
+   "sub_style": "mozambique"
+  },
+  {
+   "profile": "gmd_afrocuban",
+   "style": "afrocuban_rumba",
+   "sub_style": "rumba"
+  },
+  {
+   "profile": "gmd_afrocuban",
+   "style": "afrocuban_timba",
+   "sub_style": "timba"
+  }
+ ],
+ "meta": {
+  "bars": 48,
+  "engine": {
+   "binary": "/Users/wq/orca/harmonium-cache/cargo-target-r1/release/harmonium-cli",
+   "commit": "0d52986",
+   "tuning_version": 41,
+   "working_tree_dirty": false
+  },
+  "note": "**Correctif de mesure GM 35 / 41 (021/R1)** : la banque `references/styles` est remesurée avec `drum_role` corrigé (grosse caisse GM 35 et tom GM 41 comptés ; `c59d2c4`). Ce rapport est rejoué sur le moteur `main` ; seule la couche batterie (et la mise en place là où la basse est appariée à la grosse caisse) diffère de l'état d'avant. Avant / après et conséquences : [`LECTURE.md`](LECTURE.md) § « Correctif de mesure : grosse caisse GM 35 et tom GM 41 », [`../styles/correctif-batterie-gm.md`](../styles/correctif-batterie-gm.md).",
+  "ref_versions": {
+   "afrocuban": {
+    "version": "L2-021-1"
+   },
+   "afrocuban_bolero": {
+    "version": "L1-021-1"
+   },
+   "afrocuban_cha_cha": {
+    "version": "L1-021-1"
+   },
+   "afrocuban_guajira": {
+    "version": "L1-021-1"
+   },
+   "afrocuban_guaracha": {
+    "version": "L1-021-1"
+   },
+   "afrocuban_mambo": {
+    "version": "L1-021-1"
+   },
+   "afrocuban_mozambique": {
+    "version": "L1-021-1"
+   },
+   "afrocuban_rumba": {
+    "version": "L1-021-1"
+   },
+   "afrocuban_son": {
+    "version": "L1-021-1"
+   },
+   "afrocuban_songo": {
+    "version": "L1-021-1"
+   },
+   "afrocuban_timba": {
+    "version": "L1-021-1"
+   },
+   "baiao": {
+    "version": "L2-021-1"
+   },
+   "ballad": {
+    "version": "L2-021-1"
+   },
+   "blues_shuffle": {
+    "version": "L2-021-1"
+   },
+   "bossa": {
+    "version": "L2-021-1"
+   },
+   "country_ballad_straight": {
+    "version": "N1-021-1"
+   },
+   "country_bluegrass": {
+    "version": "L2-021-1"
+   },
+   "country_bluegrass_straight": {
+    "version": "N1-021-1"
+   },
+   "country_boom_chick_straight": {
+    "version": "N1-021-1"
+   },
+   "country_classic_straight": {
+    "version": "N1-021-1"
+   },
+   "country_contemporary_straight": {
+    "version": "N1-021-1"
+   },
+   "funk": {
+    "version": "L2-021-1"
+   },
+   "jazz_waltz": {
+    "version": "L2-021-1"
+   },
+   "pop": {
+    "version": "L2-021-1"
+   },
+   "reggae": {
+    "version": "L2-021-1"
+   },
+   "rock": {
+    "version": "L2-021-1"
+   },
+   "samba": {
+    "version": "L2-021-1"
+   },
+   "soul": {
+    "version": "L2-021-1"
+   },
+   "swing": {
+    "version": "L2-021-1"
+   }
+  },
+  "refs": "references/styles",
+  "scale_note": "échelles tirées des références de profil de la banque (voir `scales`)",
+  "seeds": 16
+ },
+ "profiles": {
+  "gmd_afrocuban": {
+   "columns": {
+    "bolero": "afrocuban_bolero",
+    "cha_cha": "afrocuban_cha_cha",
+    "mambo": "afrocuban_mambo",
+    "son": "afrocuban_son",
+    "songo": "afrocuban_songo"
+   },
+   "criterion": {
+    "bolero": {
+     "bass": {
+      "closer": false,
+      "own": 1.4316,
+      "son": 1.2029
+     },
+     "comp": {
+      "closer": false,
+      "own": 1.4212,
+      "son": 1.1177
+     },
+     "drums": {
+      "closer": true,
+      "own": 2.0619,
+      "son": 2.3733
+     },
+     "harmony": {
+      "closer": false,
+      "own": 1.9193,
+      "son": 1.8046
+     },
+     "mean": {
+      "closer": true,
+      "own": 1.5157,
+      "son": 1.6039
+     },
+     "timing": {
+      "closer": true,
+      "own": 0.7446,
+      "son": 1.5208
+     }
+    },
+    "cha_cha": {
+     "bass": {
+      "closer": false,
+      "own": 1.1842,
+      "son": 0.9595
+     },
+     "comp": {
+      "closer": false,
+      "own": 1.132,
+      "son": 1.0677
+     },
+     "drums": {
+      "closer": true,
+      "own": 2.0895,
+      "son": 2.3574
+     },
+     "harmony": {
+      "closer": true,
+      "own": 1.4873,
+      "son": 1.7003
+     },
+     "mean": {
+      "closer": true,
+      "own": 1.3003,
+      "son": 1.4162
+     },
+     "timing": {
+      "closer": true,
+      "own": 0.6087,
+      "son": 0.996
+     }
+    },
+    "mambo": {
+     "bass": {
+      "closer": false,
+      "own": 0.9593,
+      "son": 0.585
+     },
+     "comp": {
+      "closer": false,
+      "own": 1.208,
+      "son": 0.9743
+     },
+     "drums": {
+      "closer": true,
+      "own": 1.9168,
+      "son": 1.9623
+     },
+     "harmony": {
+      "closer": true,
+      "own": 1.1973,
+      "son": 1.6478
+     },
+     "mean": {
+      "closer": false,
+      "own": 1.3472,
+      "son": 1.334
+     },
+     "timing": {
+      "closer": true,
+      "own": 1.4544,
+      "son": 1.5004
+     }
+    },
+    "songo": {
+     "bass": {
+      "closer": false,
+      "own": 0.7812,
+      "son": 0.7669
+     },
+     "comp": {
+      "closer": true,
+      "own": 1.0528,
+      "son": 1.0863
+     },
+     "drums": {
+      "closer": true,
+      "own": 1.9774,
+      "son": 2.8369
+     },
+     "harmony": null,
+     "mean": {
+      "closer": true,
+      "own": 1.2353,
+      "son": 1.5639
+     },
+     "timing": {
+      "closer": true,
+      "own": 1.1298,
+      "son": 1.1936
+     }
+    }
+   },
+   "rows": {
+    "bolero": {
+     "bolero": {
+      "layers": {
+       "bass": 1.4316,
+       "comp": 1.4212,
+       "drums": 2.0619,
+       "harmony": 1.9193,
+       "timing": 0.7446
+      },
+      "mean": 1.5157
+     },
+     "cha_cha": {
+      "layers": {
+       "bass": 1.2068,
+       "comp": 1.4215,
+       "drums": 2.1278,
+       "harmony": 1.7209,
+       "timing": 1.2548
+      },
+      "mean": 1.5463
+     },
+     "mambo": {
+      "layers": {
+       "bass": 1.5426,
+       "comp": 1.4655,
+       "drums": 2.2512,
+       "harmony": 1.6643,
+       "timing": 1.5733
+      },
+      "mean": 1.6994
+     },
+     "son": {
+      "layers": {
+       "bass": 1.2029,
+       "comp": 1.1177,
+       "drums": 2.3733,
+       "harmony": 1.8046,
+       "timing": 1.5208
+      },
+      "mean": 1.6039
+     },
+     "songo": {
+      "layers": {
+       "bass": 1.3281,
+       "comp": 1.1262,
+       "drums": 1.9384,
+       "harmony": null,
+       "timing": 1.3902
+      },
+      "mean": 1.4457
+     }
+    },
+    "cha_cha": {
+     "bolero": {
+      "layers": {
+       "bass": 1.4119,
+       "comp": 1.4826,
+       "drums": 2.1672,
+       "harmony": 1.7301,
+       "timing": 1.4168
+      },
+      "mean": 1.6417
+     },
+     "cha_cha": {
+      "layers": {
+       "bass": 1.1842,
+       "comp": 1.132,
+       "drums": 2.0895,
+       "harmony": 1.4873,
+       "timing": 0.6087
+      },
+      "mean": 1.3003
+     },
+     "mambo": {
+      "layers": {
+       "bass": 1.47,
+       "comp": 1.4167,
+       "drums": 2.3381,
+       "harmony": 1.4759,
+       "timing": 1.1362
+      },
+      "mean": 1.5674
+     },
+     "son": {
+      "layers": {
+       "bass": 0.9595,
+       "comp": 1.0677,
+       "drums": 2.3574,
+       "harmony": 1.7003,
+       "timing": 0.996
+      },
+      "mean": 1.4162
+     },
+     "songo": {
+      "layers": {
+       "bass": 1.1624,
+       "comp": 1.1797,
+       "drums": 1.9383,
+       "harmony": null,
+       "timing": 1.0781
+      },
+      "mean": 1.3396
+     }
+    },
+    "défaut (sans variante)": {
+     "bolero": {
+      "layers": {
+       "bass": 1.3493,
+       "comp": 1.4288,
+       "drums": 2.3998,
+       "harmony": 1.7331,
+       "timing": 1.3459
+      },
+      "mean": 1.6514
+     },
+     "cha_cha": {
+      "layers": {
+       "bass": 1.0567,
+       "comp": 0.9098,
+       "drums": 2.3751,
+       "harmony": 1.5997,
+       "timing": 1.0321
+      },
+      "mean": 1.3947
+     },
+     "mambo": {
+      "layers": {
+       "bass": 1.2356,
+       "comp": 1.2776,
+       "drums": 2.5838,
+       "harmony": 1.4194,
+       "timing": 1.1765
+      },
+      "mean": 1.5386
+     },
+     "son": {
+      "layers": {
+       "bass": 0.791,
+       "comp": 1.0611,
+       "drums": 2.5171,
+       "harmony": 1.7956,
+       "timing": 1.0526
+      },
+      "mean": 1.4435
+     },
+     "songo": {
+      "layers": {
+       "bass": 0.8514,
+       "comp": 1.2007,
+       "drums": 1.8809,
+       "harmony": null,
+       "timing": 1.1903
+      },
+      "mean": 1.2808
+     }
+    },
+    "mambo": {
+     "bolero": {
+      "layers": {
+       "bass": 1.2795,
+       "comp": 1.3432,
+       "drums": 1.8702,
+       "harmony": 1.4293,
+       "timing": 2.2397
+      },
+      "mean": 1.6324
+     },
+     "cha_cha": {
+      "layers": {
+       "bass": 0.9809,
+       "comp": 1.3356,
+       "drums": 1.8821,
+       "harmony": 1.2487,
+       "timing": 1.5408
+      },
+      "mean": 1.3976
+     },
+     "mambo": {
+      "layers": {
+       "bass": 0.9593,
+       "comp": 1.208,
+       "drums": 1.9168,
+       "harmony": 1.1973,
+       "timing": 1.4544
+      },
+      "mean": 1.3472
+     },
+     "son": {
+      "layers": {
+       "bass": 0.585,
+       "comp": 0.9743,
+       "drums": 1.9623,
+       "harmony": 1.6478,
+       "timing": 1.5004
+      },
+      "mean": 1.334
+     },
+     "songo": {
+      "layers": {
+       "bass": 0.6616,
+       "comp": 1.0138,
+       "drums": 1.7361,
+       "harmony": null,
+       "timing": 1.3642
+      },
+      "mean": 1.1939
+     }
+    },
+    "son": {
+     "bolero": {
+      "layers": {
+       "bass": 1.3503,
+       "comp": 1.5535,
+       "drums": 2.5945,
+       "harmony": 1.8532,
+       "timing": 1.9707
+      },
+      "mean": 1.8644
+     },
+     "cha_cha": {
+      "layers": {
+       "bass": 1.084,
+       "comp": 0.9209,
+       "drums": 2.5823,
+       "harmony": 1.7537,
+       "timing": 1.8357
+      },
+      "mean": 1.6353
+     },
+     "mambo": {
+      "layers": {
+       "bass": 1.2441,
+       "comp": 1.343,
+       "drums": 2.7593,
+       "harmony": 1.5495,
+       "timing": 1.3701
+      },
+      "mean": 1.6532
+     },
+     "son": {
+      "layers": {
+       "bass": 0.8385,
+       "comp": 1.2493,
+       "drums": 2.5607,
+       "harmony": 1.9355,
+       "timing": 1.4261
+      },
+      "mean": 1.602
+     },
+     "songo": {
+      "layers": {
+       "bass": 0.9409,
+       "comp": 1.3176,
+       "drums": 1.9548,
+       "harmony": null,
+       "timing": 1.6949
+      },
+      "mean": 1.477
+     }
+    },
+    "songo": {
+     "bolero": {
+      "layers": {
+       "bass": 1.5649,
+       "comp": 1.6383,
+       "drums": 2.632,
+       "harmony": 1.8532,
+       "timing": 1.3495
+      },
+      "mean": 1.8076
+     },
+     "cha_cha": {
+      "layers": {
+       "bass": 1.3832,
+       "comp": 1.2697,
+       "drums": 2.8195,
+       "harmony": 1.7537,
+       "timing": 0.7863
+      },
+      "mean": 1.6025
+     },
+     "mambo": {
+      "layers": {
+       "bass": 1.4824,
+       "comp": 1.5027,
+       "drums": 2.8694,
+       "harmony": 1.5495,
+       "timing": 1.4284
+      },
+      "mean": 1.7665
+     },
+     "son": {
+      "layers": {
+       "bass": 0.7669,
+       "comp": 1.0863,
+       "drums": 2.8369,
+       "harmony": 1.9355,
+       "timing": 1.1936
+      },
+      "mean": 1.5639
+     },
+     "songo": {
+      "layers": {
+       "bass": 0.7812,
+       "comp": 1.0528,
+       "drums": 1.9774,
+       "harmony": null,
+       "timing": 1.1298
+      },
+      "mean": 1.2353
+     }
+    }
+   }
+  },
+  "gmd_country": {
+   "columns": {
+    "ballad": "country_ballad_straight",
+    "bluegrass": "country_bluegrass_straight",
+    "contemporary": "country_contemporary_straight",
+    "train_beat": "country_boom_chick_straight",
+    "two_step": "country_classic_straight"
+   },
+   "criterion": {},
+   "rows": {
+    "ballad": {
+     "ballad": {
+      "layers": {
+       "bass": 0.764,
+       "comp": 1.4123,
+       "drums": 0.9882,
+       "harmony": null,
+       "timing": 0.525
+      },
+      "mean": 0.9224
+     },
+     "bluegrass": {
+      "layers": {
+       "bass": 0.9405,
+       "comp": 1.4186,
+       "drums": 0.9247,
+       "harmony": null,
+       "timing": 0.9694
+      },
+      "mean": 1.0633
+     },
+     "contemporary": {
+      "layers": {
+       "bass": 1.0747,
+       "comp": 1.413,
+       "drums": 0.9369,
+       "harmony": null,
+       "timing": 0.4562
+      },
+      "mean": 0.9702
+     },
+     "train_beat": {
+      "layers": {
+       "bass": 0.9071,
+       "comp": 1.35,
+       "drums": 1.1334,
+       "harmony": null,
+       "timing": 1.223
+      },
+      "mean": 1.1534
+     },
+     "two_step": {
+      "layers": {
+       "bass": 0.951,
+       "comp": 1.3147,
+       "drums": 1.1203,
+       "harmony": null,
+       "timing": 1.4309
+      },
+      "mean": 1.2042
+     }
+    },
+    "bluegrass": {
+     "ballad": {
+      "layers": {
+       "bass": 0.769,
+       "comp": 1.5094,
+       "drums": 1.1454,
+       "harmony": null,
+       "timing": 0.8986
+      },
+      "mean": 1.0806
+     },
+     "bluegrass": {
+      "layers": {
+       "bass": 0.6575,
+       "comp": 1.1012,
+       "drums": 1.0723,
+       "harmony": null,
+       "timing": 0.9836
+      },
+      "mean": 0.9536
+     },
+     "contemporary": {
+      "layers": {
+       "bass": 0.843,
+       "comp": 1.3297,
+       "drums": 1.1653,
+       "harmony": null,
+       "timing": 0.4258
+      },
+      "mean": 0.9409
+     },
+     "train_beat": {
+      "layers": {
+       "bass": 0.6011,
+       "comp": 1.3875,
+       "drums": 1.1559,
+       "harmony": null,
+       "timing": 0.8194
+      },
+      "mean": 0.991
+     },
+     "two_step": {
+      "layers": {
+       "bass": 0.6334,
+       "comp": 1.3153,
+       "drums": 1.2028,
+       "harmony": null,
+       "timing": 0.9779
+      },
+      "mean": 1.0323
+     }
+    },
+    "contemporary": {
+     "ballad": {
+      "layers": {
+       "bass": 0.7993,
+       "comp": 1.4263,
+       "drums": 0.8152,
+       "harmony": null,
+       "timing": 0.8046
+      },
+      "mean": 0.9614
+     },
+     "bluegrass": {
+      "layers": {
+       "bass": 0.8269,
+       "comp": 1.3811,
+       "drums": 0.9135,
+       "harmony": null,
+       "timing": 0.958
+      },
+      "mean": 1.0199
+     },
+     "contemporary": {
+      "layers": {
+       "bass": 0.7469,
+       "comp": 1.3367,
+       "drums": 0.8241,
+       "harmony": null,
+       "timing": 0.4318
+      },
+      "mean": 0.8349
+     },
+     "train_beat": {
+      "layers": {
+       "bass": 0.7906,
+       "comp": 1.4666,
+       "drums": 1.1141,
+       "harmony": null,
+       "timing": 0.7455
+      },
+      "mean": 1.0292
+     },
+     "two_step": {
+      "layers": {
+       "bass": 0.8396,
+       "comp": 1.29,
+       "drums": 1.0449,
+       "harmony": null,
+       "timing": 1.0642
+      },
+      "mean": 1.0597
+     }
+    },
+    "défaut (sans variante)": {
+     "ballad": {
+      "layers": {
+       "bass": 0.6623,
+       "comp": 1.3851,
+       "drums": 0.8711,
+       "harmony": null,
+       "timing": 0.7869
+      },
+      "mean": 0.9263
+     },
+     "bluegrass": {
+      "layers": {
+       "bass": 0.7074,
+       "comp": 1.3601,
+       "drums": 0.8767,
+       "harmony": null,
+       "timing": 0.9405
+      },
+      "mean": 0.9712
+     },
+     "contemporary": {
+      "layers": {
+       "bass": 0.7502,
+       "comp": 1.3132,
+       "drums": 0.8773,
+       "harmony": null,
+       "timing": 0.3307
+      },
+      "mean": 0.8178
+     },
+     "train_beat": {
+      "layers": {
+       "bass": 0.6457,
+       "comp": 1.4217,
+       "drums": 1.1047,
+       "harmony": null,
+       "timing": 0.8705
+      },
+      "mean": 1.0107
+     },
+     "two_step": {
+      "layers": {
+       "bass": 0.689,
+       "comp": 1.2668,
+       "drums": 1.0503,
+       "harmony": null,
+       "timing": 1.0837
+      },
+      "mean": 1.0225
+     }
+    },
+    "train_beat": {
+     "ballad": {
+      "layers": {
+       "bass": 0.6628,
+       "comp": 1.1989,
+       "drums": 1.3081,
+       "harmony": null,
+       "timing": 0.8457
+      },
+      "mean": 1.0039
+     },
+     "bluegrass": {
+      "layers": {
+       "bass": 0.7861,
+       "comp": 1.3528,
+       "drums": 1.3088,
+       "harmony": null,
+       "timing": 0.9671
+      },
+      "mean": 1.1037
+     },
+     "contemporary": {
+      "layers": {
+       "bass": 0.7084,
+       "comp": 1.0906,
+       "drums": 1.5091,
+       "harmony": null,
+       "timing": 0.4312
+      },
+      "mean": 0.9348
+     },
+     "train_beat": {
+      "layers": {
+       "bass": 0.4999,
+       "comp": 1.507,
+       "drums": 1.1727,
+       "harmony": null,
+       "timing": 0.4807
+      },
+      "mean": 0.9151
+     },
+     "two_step": {
+      "layers": {
+       "bass": 0.6969,
+       "comp": 1.1083,
+       "drums": 1.3174,
+       "harmony": null,
+       "timing": 1.1429
+      },
+      "mean": 1.0664
+     }
+    },
+    "two_step": {
+     "ballad": {
+      "layers": {
+       "bass": 0.7412,
+       "comp": 1.4639,
+       "drums": 1.1739,
+       "harmony": null,
+       "timing": 0.9798
+      },
+      "mean": 1.0897
+     },
+     "bluegrass": {
+      "layers": {
+       "bass": 0.708,
+       "comp": 1.4958,
+       "drums": 1.0558,
+       "harmony": null,
+       "timing": 1.0058
+      },
+      "mean": 1.0664
+     },
+     "contemporary": {
+      "layers": {
+       "bass": 0.9189,
+       "comp": 1.3805,
+       "drums": 1.3056,
+       "harmony": null,
+       "timing": 0.4237
+      },
+      "mean": 1.0072
+     },
+     "train_beat": {
+      "layers": {
+       "bass": 0.6386,
+       "comp": 1.451,
+       "drums": 1.2519,
+       "harmony": null,
+       "timing": 0.8876
+      },
+      "mean": 1.0573
+     },
+     "two_step": {
+      "layers": {
+       "bass": 0.7129,
+       "comp": 1.3512,
+       "drums": 1.3063,
+       "harmony": null,
+       "timing": 1.0626
+      },
+      "mean": 1.1083
+     }
+    }
+   }
+  }
+ }
+}
