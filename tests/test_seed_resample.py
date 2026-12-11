@@ -106,3 +106,41 @@ def test_draw_plan_is_deterministic_and_the_same_for_both_sides() -> None:
 def test_draw_plan_odd_count_leaves_one_seed_out_of_each_split() -> None:
     _, halves = sr.draw_plan(9, 5, 4)
     assert all(len(x) == len(y) == 4 and not set(x) & set(y) for x, y in halves)
+
+
+def test_matched_halves_split_every_pair_of_neighbouring_tempos() -> None:
+    tempos = [100.0, 200.0, 101.0, 201.0, 102.0, 202.0, 103.0, 203.0, 150.0]   # 9 graines : la plus rapide est laissée de côté
+    order = np.argsort(tempos, kind="stable")
+    pairs = [{int(order[2 * k]), int(order[2 * k + 1])} for k in range(4)]
+    _, halves = sr.draw_plan(9, 5, 30, tempos)
+    seen_first = set()
+    for first, second in halves:
+        assert len(first) == len(second) == 4 and not set(first) & set(second)
+        assert all(len(pair & set(first)) == 1 and len(pair & set(second)) == 1 for pair in pairs)   # chaque paire est coupée en deux
+        seen_first.add(tuple(first))
+    assert len(seen_first) > 1                                        # d'un partage à l'autre, les côtés changent
+    again = sr.draw_plan(9, 5, 30, tempos)[1]
+    assert all((a == c).all() and (b == d).all() for (a, b), (c, d) in zip(halves, again))
+
+
+def test_matched_halves_remove_the_tempo_composition_noise() -> None:
+    """Deux moitiés au hasard n'ont pas le même mélange de tempos ; appariées, elles ont presque le même."""
+    rng = np.random.default_rng(0)
+    tempos = [float(t) for t in rng.integers(90, 300, size=32)]
+    _, plain = sr.draw_plan(32, 5, 200)
+    _, matched = sr.draw_plan(32, 5, 200, tempos)
+    gap = lambda halves: float(np.mean([abs(np.mean([tempos[i] for i in a]) - np.mean([tempos[i] for i in b])) for a, b in halves]))  # noqa: E731
+    assert gap(matched) < gap(plain) / 3
+
+
+def test_seed_key_orders_by_feel_then_drawn_sub_style_then_tempo() -> None:
+    seeds = [{"feel": "ternary", "session": {"sous_style": "son"}, "bpm": 90.0},
+             {"feel": "straight", "session": {"sous_style": "mambo"}, "bpm": 140.0},
+             {"feel": "straight", "session": {"sous_style": "mambo"}, "bpm": 120.0},
+             {"feel": "straight", "session": {"sous_style": "bolero"}, "bpm": 200.0},
+             {"feel": "straight", "bpm": 100.0}]                  # profil sans groupe `sous_style`, graine sans session
+    keys = [sr.seed_key(s) for s in seeds]
+    assert sorted(range(5), key=keys.__getitem__) == [4, 3, 2, 1, 0]
+    _, halves = sr.draw_plan(5, 5, 30, keys)
+    for first, second in halves:   # les pairs de voisines (4, 3) et (2, 1) sont coupées en deux ; la graine 0 est laissée de côté
+        assert {int(first[0]), int(second[0])} == {4, 3} and {int(first[1]), int(second[1])} == {2, 1}

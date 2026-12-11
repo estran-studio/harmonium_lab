@@ -102,17 +102,37 @@ def measure_seed(piece: Any, info: dict[str, Any], harmony: bool) -> ec.Measured
 DRAWS = 200            # tirages bootstrap (graines tirées avec remise)
 SPLITS = 40            # partages A/A (deux moitiés disjointes des graines)
 RESAMPLE_SEED = 1      # mêmes tirages d'indices pour la base et le candidat (un tirage = les mêmes graines des deux côtés)
+SUB_STYLE_GROUP = "sous_style"   # groupe de session que le moteur expose pour les sous-styles (`--force-variant sous_style=…`)
 MEAN = "mean"
 
 
-def draw_plan(n: int, draws: int = DRAWS, splits: int = SPLITS) -> tuple[np.ndarray, list[tuple[np.ndarray, np.ndarray]]]:
+def seed_key(info: dict[str, Any]) -> tuple[str, str, float]:
+    """Ce que la graine tire et qui change les mesures : feel détecté (droit / ternaire), sous-style tiré (profil sans variante
+    imposée), tempo. Le moteur rejoue les mêmes graines des deux côtés de la règle ; deux moitiés au hasard n'ont pas la même composition."""
+    return (info.get("feel") or "", (info.get("session") or {}).get(SUB_STYLE_GROUP, ""), float(info.get("bpm") or 0.0))
+
+
+def draw_plan(n: int, draws: int = DRAWS, splits: int = SPLITS, keys: Sequence[Any] | None = None
+              ) -> tuple[np.ndarray, list[tuple[np.ndarray, np.ndarray]]]:
     """Indices de graines : `draws` tirages de `n` avec remise ; `splits` partages disjoints en deux moitiés de `n // 2`.
-    Ne dépend que de `(n, draws, splits)` : la base et le candidat (même nombre de graines) reçoivent les mêmes indices."""
+
+    Sans `keys`, les moitiés sont des permutations au hasard. Avec une clé par graine (`seed_key`), elles sont **appariées** : les graines
+    sont classées par clé, chaque paire de voisines est répartie au hasard entre les deux moitiés. Pourquoi : le candidat et la base
+    rejouent les mêmes graines, donc la même composition (tempo, feel, sous-style tirés) ; deux moitiés au hasard n'ont pas le même mélange,
+    ce qui gonfle le bruit de bien plus que celui de la comparaison (mesuré : « mise en place, tempo, swing » de `wjazzd_swing` 0,17 → 0,04
+    à 16 graines, `gmd_afrocuban:son` moyenne des couches 0,11 → 0,03 à 48).
+
+    Ne dépend que de `(n, draws, splits, keys)` : la base et le candidat (même nombre de graines) reçoivent les mêmes tirages."""
     rng = np.random.default_rng(RESAMPLE_SEED)
     boot = rng.integers(0, n, size=(draws, n))
     half = n // 2
-    cuts = [rng.permutation(n) for _ in range(splits)]
-    return boot, [(c[:half], c[half:2 * half]) for c in cuts]
+    if keys is None:
+        cuts = [rng.permutation(n) for _ in range(splits)]
+        return boot, [(c[:half], c[half:2 * half]) for c in cuts]
+    pairs = np.array(sorted(range(n), key=keys.__getitem__)[:2 * half]).reshape(half, 2)
+    rows = np.arange(half)
+    flips = [rng.integers(0, 2, size=half) for _ in range(splits)]
+    return boot, [(pairs[rows, f], pairs[rows, 1 - f]) for f in flips]
 
 
 def layer_distances(ref: dict[str, Any], summary: dict[str, Any], extra: dict[str, Any], scales: dict[str, Any]) -> dict[str, float | None]:
@@ -148,7 +168,7 @@ def noise_job(args: tuple) -> tuple[str, tuple, str, dict[str, Any]]:
     harmony = grid == "default"
     parts = [measure_seed(*ec.piece_from_run(run, style), harmony) for run in runs]
     refs, scales = refs_and_scales(str(refs_dir))
-    boot, halves = draw_plan(len(parts), draws, splits)
+    boot, halves = draw_plan(len(parts), draws, splits, [seed_key(p.infos[0]) for p in parts])
     samples: dict[str, dict[str, list[dict[str, float | None]]]] = {stem: {"full": [], "boot": [], "aa": []} for stem in stems}
 
     def measure(idx: Sequence[int], kind: str) -> None:

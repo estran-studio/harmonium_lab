@@ -42,6 +42,7 @@ import os
 import shutil
 import subprocess
 import sys
+import time
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
@@ -367,11 +368,14 @@ def collect(side: Side, plan: Plan, opts: argparse.Namespace) -> dict[str, Any]:
     if cached.is_file():
         print(f"{side.label} : rapport en cache {cached.name}", file=sys.stderr, flush=True)
         return json.loads(cached.read_text(encoding="utf-8"))
-    report = {"key": key,
-              "l3": collect_l3(side, plan, refs_dir=opts.refs, out_dir=opts.out / plan.profile / f"l3-{side.label}", work_dir=opts.l3_work,
-                               seeds=opts.l3_seeds, bars=opts.l3_bars, jobs=opts.jobs),
+    started = time.monotonic()
+    l3 = collect_l3(side, plan, refs_dir=opts.refs, out_dir=opts.out / plan.profile / f"l3-{side.label}", work_dir=opts.l3_work,
+                    seeds=opts.l3_seeds, bars=opts.l3_bars, jobs=opts.jobs)
+    l3_done = time.monotonic()
+    report = {"key": key, "l3": l3,
               "l4": collect_l4(side, plan, soundfont=soundfont, work_root=opts.l4_work, seeds=opts.l4_seeds, bars=opts.l4_bars,
                                abl_seeds=opts.ablation_seeds, abl_refs=opts.ablation_refs)}
+    print(f"{side.label} : L3 {l3_done - started:.0f} s, L4 {time.monotonic() - l3_done:.0f} s", file=sys.stderr, flush=True)
     cached.parent.mkdir(parents=True, exist_ok=True)
     tmp = cached.with_suffix(".tmp")
     tmp.write_text(json.dumps(report), encoding="utf-8")
@@ -414,7 +418,8 @@ def delta_interval(delta: float, base_boot: list[float | None], cand_boot: list[
 
 
 def aa_floor(aa: list[float | None]) -> float | None:
-    """Plancher de bruit A/A : écart quadratique moyen entre les distances de deux moitiés disjointes des graines de la base."""
+    """Plancher de bruit A/A : écart quadratique moyen entre les distances de deux moitiés disjointes des graines de la base
+    (appariées par tempo : `seed_resample.draw_plan`)."""
     values = np.asarray([x for x in aa if x is not None], dtype=float)
     return round(float(np.sqrt(np.mean(values ** 2))), 4) if values.size else None
 
@@ -574,8 +579,9 @@ def render(plan: Plan, result: dict[str, Any], meta: dict[str, Any], cand_l3: di
     w(f"- Règle : L3, une distance au corpus (plus bas = mieux) qui augmente de plus de {num(result['tolerance'], 2)} **et** dont l'intervalle à "
       f"{int(100 * DELTA_CI)} % du delta (bootstrap par graine, mêmes graines des deux côtés) exclut zéro échoue ; "
       f"L4, P(cible) moyenne sous l'intervalle à {int(100 * L4_CI)} % de la moyenne de base échoue ; « non concluant » et « sans base » ne bloquent pas.")
-    w(f"- Plancher de bruit A/A : écart quadratique moyen entre les distances de {sr.SPLITS} partages de la base en deux moitiés disjointes de graines "
-      f"(moitiés de {meta['params']['l3'][0] // 2} graines : plus bruitées que l'échantillon entier, donc prudent). Visé : < {num(AA_TARGET, 2)}.")
+    w(f"- Plancher de bruit A/A : écart quadratique moyen entre les distances de {sr.SPLITS} partages de la base en deux moitiés disjointes de graines, "
+      f"appariées par tempo comme le sont les graines rejouées des deux côtés (moitiés de {meta['params']['l3'][0] // 2} graines : plus bruitées que "
+      f"l'échantillon entier, donc prudent). Visé : < {num(AA_TARGET, 2)}.")
     fm = result.get("floor_max")
     if fm:
         flag = "" if fm["floor"] < AA_TARGET else f" — **au-dessus de {num(AA_TARGET, 2)}** : un écart de cet ordre se confond avec le tirage des graines, augmenter `L3_SEEDS`"
