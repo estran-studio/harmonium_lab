@@ -432,6 +432,15 @@ afrocuban-measures: setup ## 021/L1 : statistiques par sous-style afro-cubain [F
 country-measures: setup ## 021/N1 : statistiques par sous-groupe country
 	$(VENV)/bin/python -m harmonium_lab.styles.country_build
 
+# ── Phase 021, G3 : références de `wjazzd_swing` par classe de tempo (references/styles/swing_<classe>.json, swing-classes-tempo.json) ──
+# make swing-measures   répartit les pièces classées `swing` de la banque (mêmes sources que swing.json, XMIDI écartée : tempo par défaut)
+#   en quatre classes de tempo (slow < 120, medium < 145, medium_up < 190, up_tempo) et les mesure (S1) ; chaque référence porte
+#   `engine_variants = {sous_style: <classe>}` : `make styles-distance` la compare à des graines rendues avec `--force-variant`.
+#   Reprend les tranches de L2 (corpus/<source>/raw/shards/) ; aucun MIDI n'est versionné.
+.PHONY: swing-measures
+swing-measures: setup ## 021/G3 : statistiques de la banque swing par classe de tempo
+	$(VENV)/bin/python -m harmonium_lab.styles.swing_build
+
 # ── Phase 021, H1 : harmonie (grilles d'accords) par style et sous-style, banque et moteur (references/styles/harmonie/) ──
 # make harmony-measures [ENGINE_DIR=../harmonium] [ENGINE_BIN=…/harmonium-cli] [HARMONY_CACHE=~/orca/harmonium-cache/harmony]
 #   1. lit les grilles des sources (WJazzD, POP909, GuitarSet, FiloBass, MIDI d'amateurs classés, pool afro-cubain, Chordonomicon…) et les
