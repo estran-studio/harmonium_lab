@@ -169,6 +169,8 @@ ELIGIBLE_BARS = 100     # une source pèse dans la part d'un motif si elle compt
 ELIGIBLE_PIECES = 3     # ... et au moins ce nombre de pièces (le seuil « juste » de L2)
 MIN_PIECES = 3          # un motif est retenu s'il est vu dans au moins ce nombre de pièces
 TOP = 16
+DRUM_MIN_SHARE = 0.03   # part minimale d'un motif de batterie dans les mesures de sa source
+DRUM_TOP = 8
 
 
 class Motifs:
@@ -186,6 +188,7 @@ class Motifs:
         self.count: dict[str, dict[str, Counter]] = {k: defaultdict(Counter) for k in ("bass", "comp", "drums")}
         self.who: dict[str, dict[str, set]] = {k: defaultdict(set) for k in ("bass", "comp", "drums")}
         self.pieces: dict[str, dict[str, set]] = {k: defaultdict(set) for k in ("bass", "comp", "drums")}
+        self.who_source: dict[str, dict[tuple[str, str], set]] = {k: defaultdict(set) for k in ("bass", "comp", "drums")}
         self.sources: dict[str, dict[str, Counter]] = {k: defaultdict(Counter) for k in ("bass", "comp", "drums")}
         self.bass: dict[str, dict] = defaultdict(lambda: defaultdict(lambda: {"deg": Counter(), "vel": [], "dur": []}))
         self.comp: dict[str, dict] = defaultdict(lambda: defaultdict(lambda: {"notes": [], "vel": [], "dur": []}))
@@ -196,6 +199,7 @@ class Motifs:
         self.count[layer][pattern][source] += 1
         self.who[layer][pattern].add(pid)
         self.pieces[layer][source].add(pid)
+        self.who_source[layer][pattern, source].add(pid)
 
     def add(self, piece: Piece) -> None:
         grid = grid_for(piece)
@@ -274,6 +278,18 @@ class Motifs:
             rows.sort(key=lambda r: -r["share"])
             out[layer] = rows[:TOP]
             out[f"{layer}_eligible_sources"] = sorted(eligible)
+        # Batterie, source par source (la mesure d'un pattern de profil ne somme pas les sources) : les motifs de chaque source qui joue au moins
+        # `DRUM_MIN_SHARE` de ses mesures de batterie, vus dans au moins deux de ses pièces.
+        by_source: dict[str, list[dict[str, Any]]] = {}
+        for source, n in sorted(self.bars["drums"].items()):
+            if n < ELIGIBLE_BARS or len(self.pieces["drums"][source]) < 2:
+                continue
+            rows = [{"pattern": pat, "share": round(c[source] / n, 4), "pieces": len(self.who_source["drums"][pat, source])}
+                    for pat, c in self.count["drums"].items() if source in c and c[source] / n >= DRUM_MIN_SHARE
+                    and len(self.who_source["drums"][pat, source]) >= 2]
+            rows.sort(key=lambda r: -r["share"])
+            by_source[source] = rows[:DRUM_TOP]
+        out["drums_by_source"] = by_source
         return out
 
 
