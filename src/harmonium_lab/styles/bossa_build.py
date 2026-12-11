@@ -41,7 +41,7 @@ from . import build as s1
 from .core import Piece, attacks, detect_feel
 from .harmony import infer_chords
 from .measure import RELIABILITY_RULE, drum_role
-from .harmony_report import CAP, LABEL, LICENSE, PROXY_GROUPS, role_of, source_key
+from .harmony_report import CAP, LABEL, LICENSE, role_of, source_key
 from .harmony_sources import DEFAULT_CACHE, read_grids
 from .harmony_stats import RELIABILITY_RULE as HARMONY_RULE, HarmonyAcc
 from .sources import gmd, groove2groove, guitarset, mckenzie, rwc, wjazzd

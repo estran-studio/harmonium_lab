@@ -515,3 +515,11 @@ style-check: setup ## Règle d'acceptation contre main : PROFILE=id [VARIANTS="g
 		$(if $(PROFILES_DIR),--profiles-dir "$(PROFILES_DIR)",) --base-ref "$(BASE_REF)" \
 		$(if $(BASE_ENGINE_DIR),--base-engine-dir "$(BASE_ENGINE_DIR)",) $(if $(BASE_ENGINE_BIN),--base-engine-bin "$(BASE_ENGINE_BIN)",) \
 		--out "$(STYLE_CHECK_OUT)"
+
+# ── Phase 021, G2 : références de bossa par sous-style ──
+# make bossa-measures   écrit references/styles/bossa_{medium,slow}.json, bossa-classification.jsonl, bossa-sous-styles.json et
+#   references/styles/harmonie/bossa_{medium,slow}.json (règle de classement : src/harmonium_lab/styles/bossa_build.py ; compte rendu :
+#   references/styles/bossa-sous-styles.md). Caches de L2 (`corpus/<source>/raw/`, tranches `shards/`) ; ~5 à 10 minutes.
+.PHONY: bossa-measures
+bossa-measures: setup ## 021/G2 : références de bossa par sous-style (bossa_medium, bossa_slow), classement par pièce, harmonie
+	$(PYTHON) -m harmonium_lab.styles.bossa_build
