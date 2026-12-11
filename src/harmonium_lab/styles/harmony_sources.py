@@ -342,14 +342,41 @@ def collect_g2g_charts(cache: Path, force: bool) -> int | None:
     return n
 
 
+def collect_wjazzd_blues(cache: Path, force: bool) -> int | None:
+    """021/G1 : les solos de WJazzD dont la **composition** a le gabarit « Blues » (champ natif `composition_info.template`), en 4/4 : accords annotés au
+    temps, grille d'un blues de jazz (forme de douze mesures, retournements, ii-V). Source séparée `wjazzd:blues`, style `blues_shuffle`, groupe `blues`."""
+    from ..backing import wjazzd as wj
+    from .sources import wjazzd
+
+    out = cache / "wjazzd_blues.jsonl"
+    if out.is_file() and not force:
+        return None
+    con = wj.open_db(wj.RAW_DB)
+    try:
+        melids = {str(r[0]) for r in con.execute("select s.melid from solo_info s join composition_info c using(compid) where c.template = 'Blues'")}
+    finally:
+        con.close()
+
+    def grids() -> Iterator[Grid]:
+        for piece in wjazzd.pieces():
+            if piece.pid in melids and piece.beats_per_bar == 4.0:
+                g = grid_from_piece(piece, "blues_shuffle", group="blues")
+                if g is not None:
+                    yield g
+
+    n = write_grids(out, grids(), {"source": "wjazzd", "group": "blues", "selection": "composition_info.template = 'Blues', 4/4"})
+    print(f"G1: WJazzD blues : {n} grilles", flush=True)
+    return n
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--cache", type=Path, default=DEFAULT_CACHE)
-    ap.add_argument("--only", nargs="*", default=None, help=f"parmi {', '.join((*S1_SOURCES, 'pool', 'chordonomicon', 'g2g_charts'))}")
+    ap.add_argument("--only", nargs="*", default=None, help=f"parmi {', '.join((*S1_SOURCES, 'pool', 'chordonomicon', 'g2g_charts', 'wjazzd_blues'))}")
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args(argv)
-    todo = args.only or [*S1_SOURCES, "pool", "chordonomicon", "g2g_charts"]
+    todo = args.only or [*S1_SOURCES, "pool", "chordonomicon", "g2g_charts", "wjazzd_blues"]
     for name in todo:
         if name == "pool":
             collect_pool(args.cache, args.force)
@@ -357,6 +384,8 @@ def main(argv: list[str] | None = None) -> int:
             collect_chordonomicon(args.cache, args.force)
         elif name == "g2g_charts":
             collect_g2g_charts(args.cache, args.force)
+        elif name == "wjazzd_blues":
+            collect_wjazzd_blues(args.cache, args.force)
         elif name in S1_SOURCES:
             collect_s1(name, args.cache, args.workers, args.force)
         else:

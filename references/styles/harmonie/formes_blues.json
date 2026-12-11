@@ -1,0 +1,110 @@
+{
+ "version": "G1-1",
+ "source": "wjazzd",
+ "licence": "ODbL-1.0 + DbCL-1.0 (Weimar Jazz Database, Jazzomat Research Project)",
+ "selection": "composition_info.template = 'Blues', 4/4, forme A12, choruses de 12 mesures consécutives",
+ "unit": "composition (moyenne de ses choruses)",
+ "compositions": 51,
+ "choruses": 389,
+ "reliability": "assez",
+ "limits": [
+  "blues de jazz (bebop, hard bop, trad) : la forme, pas le shuffle de Chicago ou du Texas",
+  "tonique lue dans `solo_info.key` (la clé de signature, parfois fausse pour un blues : une composition sur 25 environ)"
+ ],
+ "feature_definitions": {
+  "minor": "l'accord de la mesure 1 est mineur",
+  "quick_change": "mesure 2 sur le IV (changement rapide)",
+  "bar4_moves": "la mesure 4 quitte la tonique ou change d'accord à mi-mesure (ii-V du IV, V7 du IV)",
+  "bar8_moves": "la mesure 8 quitte la tonique ou change d'accord à mi-mesure (III-VI7, VI7, ii-V)",
+  "VI7_before_ii": "un VI7 (dominante du ii) à la mesure 8",
+  "ii_V_bars_9_10": "mesure 9 sur le IIm (ii-V jazz)",
+  "V_IV_bars_9_10": "mesure 9 sur le V puis mesure 10 sur le IV (forme de base)",
+  "turnaround_bar_12": "un V ou un II sur la mesure 12 (retournement)",
+  "ii_V_in_bar_12": "mesure 12 en deux accords dont un V ou un II (ii-V de retournement)"
+ },
+ "feature_shares": {
+  "VI7_before_ii": 0.4523,
+  "V_IV_bars_9_10": 0.0972,
+  "bar4_moves": 0.1139,
+  "bar8_moves": 0.6481,
+  "ii_V_bars_9_10": 0.5625,
+  "ii_V_in_bar_12": 0.3168,
+  "minor": 0.0784,
+  "quick_change": 0.7313,
+  "turnaround_bar_12": 0.7109
+ },
+ "bars": {
+  "1": {
+   "I7": 0.7765,
+   "Im": 0.0784,
+   "I": 0.0704,
+   "V7": 0.0314
+  },
+  "2": {
+   "IV7": 0.6581,
+   "I7": 0.1315,
+   "Im": 0.0627
+  },
+  "3": {
+   "I7": 0.7817,
+   "Im": 0.0784,
+   "V7": 0.032
+  },
+  "4": {
+   "I7": 0.7848,
+   "Im": 0.0719,
+   "Vm / I7": 0.0427,
+   "V7": 0.032
+  },
+  "5": {
+   "IV7": 0.802,
+   "IVm": 0.0588,
+   "I7": 0.0314
+  },
+  "6": {
+   "IV7": 0.733,
+   "IVm": 0.0584,
+   "I7": 0.0342
+  },
+  "7": {
+   "I7": 0.7482,
+   "Im": 0.0784,
+   "I": 0.049,
+   "V7": 0.0314
+  },
+  "8": {
+   "IIIm / VI7": 0.2829,
+   "I7": 0.244,
+   "VI7": 0.148,
+   "Im": 0.0588,
+   "bVIIm / bIII7": 0.0392
+  },
+  "9": {
+   "IIm": 0.5429,
+   "II7": 0.1307,
+   "V7": 0.1284,
+   "bVI7": 0.0654,
+   "Vsus": 0.0392,
+   "VIm": 0.0314
+  },
+  "10": {
+   "V7": 0.7736,
+   "IV7": 0.0696,
+   "II7": 0.0314
+  },
+  "11": {
+   "I7": 0.5885,
+   "Im": 0.0784,
+   "I7 / VI7": 0.0709,
+   "I7 / VIm": 0.0417,
+   "I7 / IV7": 0.0392,
+   "V7": 0.0314
+  },
+  "12": {
+   "V7": 0.3693,
+   "IIm / V7": 0.244,
+   "I7": 0.1813
+  }
+ },
+ "per_bar_note": "part des compositions dont la mesure n joue cet accord (degré + famille ; `a / b` = deux moitiés) ; accords à moins de 3 % omis"
+}

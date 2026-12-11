@@ -60,6 +60,11 @@ LABEL = {
     "rwc": "genre RWC : bonne mais 100 morceaux", "mckenzie": "recueils de standards : moyenne",
     "chordonomicon": "tags Spotify **de l'artiste** (pas de la chanson) ou genre principal du jeu de données : faible à moyenne",
 }
+# Étiquette d'un groupe quand elle diffère de celle de la source (021/G1).
+GROUP_LABEL = {
+    ("wjazzd", "blues"): "native : champ `composition_info.template` = « Blues » de la composition (forme de douze mesures) ; blues de jazz (bebop, hard bop, "
+                         "trad) : bonne pour la forme et les accords (annotés au temps), moyenne pour le jeu en shuffle",
+}
 PROXY_GROUPS = {"latin_jazz", "funk_jazz", "singer_songwriter", "jazz", "salsa", "tag:salsa", "tag:blues", "tag:electric blues", "tag:texas blues",
                 "tag:chicago blues", "tag:jazz blues", "genre:jazz", "tag:forro", "tag:vintage jazz", "tag:bebop", "tag:hard bop", "tag:cool jazz"}
 
@@ -127,7 +132,7 @@ def build_reference(cache: Path, out: Path) -> dict[str, dict[str, Any]]:
                 continue
             summary["source"], summary["group"] = source, group
             summary["role"] = role_of(source, group)
-            summary["label_reliability"] = LABEL.get(source, "")
+            summary["label_reliability"] = GROUP_LABEL.get((source, group), LABEL.get(source, ""))
             summary["license"] = LICENSE.get(source, "")
             if source == "chordonomicon" and group:
                 summary["songs_available"] = available.get(f"{style}|{group}")
@@ -196,8 +201,13 @@ def _engine_job(args: tuple) -> tuple[str, dict[str, Any]]:
     return key, {"profile": profile, "variants": dict(variants), "seeds": seeds, "bars": bars, "timed": acc.summary(), "events": acc_events.summary()}
 
 
-def measure_engine(engine_dir: Path, engine_bin: Path, out: Path, seeds: int, bars: int, work: Path, jobs: int) -> dict[str, Any]:
-    targets = engine_targets(engine_dir)
+def measure_engine(engine_dir: Path, engine_bin: Path, out: Path, seeds: int, bars: int, work: Path, jobs: int,
+                   only: list[str] | None = None, extra_variants: list[str] | None = None) -> dict[str, Any]:
+    targets = [t for t in engine_targets(engine_dir) if not only or t[0] in only]
+    for spec in extra_variants or []:   # `profil:groupe=nom` : une variante imposée, mesurée comme un sous-style (021/G1 : groupe `grille`)
+        profile, _, variant = spec.partition(":")
+        group, _, name = variant.partition("=")
+        targets.append((f"{profile}__{name}", profile, ((group, name),)))
     tasks = [(k, p, v, str(engine_bin), str(engine_dir), seeds, bars, str(work)) for k, p, v in targets]
     results: dict[str, Any] = {}
     with ProcessPoolExecutor(jobs) as pool:
@@ -388,6 +398,70 @@ def render_proposals(w: Any, data: dict[str, Any], refs: dict[str, dict[str, Any
       "Le mode de la banque proposée est lu par le même estimateur de tonique que le corpus (il lit parfois mineur un montuno Im–bVII, d'où 0,30–0,34 mesuré pour 0,40–0,45 écrit).\n")
 
 
+def render_g1(w: Any, out: Path, refs: dict[str, dict[str, Any]], engines: dict[str, dict[str, Any]]) -> None:
+    """§ 6 : funk et blues (021/G1) : forme du blues (WJazzD annoté) et vamps du funk, avec le moteur mesuré."""
+    formes_path = out / "formes_blues.json"
+    funk, blues = refs.get("funk"), refs.get("blues_shuffle")
+    if not (formes_path.is_file() and funk and blues):
+        return
+    formes = json.loads(formes_path.read_text(encoding="utf-8"))
+    w("## 6. Funk et blues : forme et vamps (021/G1)\n")
+    w("### Blues : la référence devient WJazzD « Blues » (annoté)\n")
+    w("`wjazzd:blues` : solos dont la composition porte le gabarit natif « Blues » (`composition_info.template`), en 4/4 ; accords **annotés au temps**. "
+      "C'est un blues de jazz (bebop, hard bop, trad), pas un shuffle de Chicago : la forme et les accords y sont mesurés, pas le jeu. Il passe devant "
+      "LMD (accords **inférés**, 26 pièces) par la règle du palier (accord annoté avant inféré, § 1) ; LMD reste dans le fichier. Constat de mesure : "
+      "LMD donne 46 % de temps en septièmes, 18 % de dominantes et 3 % de dominantes secondaires, **WJazzD 90 %, 73 % et 22 %** : un blues est en accords "
+      "de septième de dominante (Open Music Theory : « in a standard 12-bar blues, all chords are dominant seventh chords »), les MIDI d'amateurs "
+      "les lisent en triades. Les écarts à LMD sur ces trois mesures étaient un défaut de la **mesure**, pas du profil.\n")
+    eng = engines.get("gmd_blues_shuffle")
+    ref = blues["sources"].get("wjazzd:blues")
+    if ref and eng:
+        w("| mesure | WJazzD blues | moteur |\n|---|---:|---:|")
+        for _, label, path in HEADLINE:
+            w(f"| {label} | {fmt(dig(ref, path))} | {fmt(dig(eng['timed'], path))} |")
+        w("")
+    w(f"Formes de douze mesures ({formes['compositions']} compositions, {formes['choruses']} choruses ; unité = la composition ; "
+      f"fiabilité `{formes['reliability']}`) : part des compositions pour chaque trait.\n")
+    w("| trait | part |\n|---|---:|")
+    for key, text in formes["feature_definitions"].items():
+        w(f"| {text} | {fmt(formes['feature_shares'].get(key))} |")
+    w("")
+    w("Accord le plus joué à chaque mesure (part des compositions ; `a / b` = deux moitiés de mesure) :\n")
+    w("| mesure | accords |\n|---|---|")
+    for bar, chords in formes["bars"].items():
+        w(f"| {bar} | " + ", ".join(f"{k} ({fmt(v)})" for k, v in chords.items()) + " |")
+    w("")
+    w("Limites : blues de jazz ; WJazzD est une base de solos, un blues joué par seize solistes compte pour une composition ; le mineur y est rare (8 %) "
+      "contre 14 à 28 % des chansons étiquetées blues de Chordonomicon (événements, § 2) : la part de blues mineurs de la banque du profil est un arbitrage de métier entre les deux.\n")
+    w("### Funk : la part de vamp\n")
+    w("Le vamp (≤ 2 accords sur une fenêtre de huit mesures) est une **forme du funk** : il n'est pas retiré, il est pesé. Mesuré par source :\n")
+    w("| source | accords | pièces | fenêtres en vamp | pièces au moins à moitié en vamp | changements/mesure |\n|---|---|---:|---:|---:|---:|")
+    for k, src in funk["sources"].items():
+        if src["role"] == "control" or src["kind"] != "timed":
+            continue
+        v = src.get("vamp", {})
+        w(f"| `{short(k)}` | {'inférés' if src['chords_inferred_share'] else 'annotés'} | {src['pieces']} | {fmt(v.get('window_share'))} | "
+          f"{fmt(v.get('pieces_half_or_more'))} | {fmt(dig(src, 'rhythm.changes_per_bar.p50'))} |")
+    eng = engines.get("gmd_funk")
+    if eng:
+        v = eng["timed"].get("vamp", {})
+        w(f"| **moteur** | écrits | {eng['seeds']} graines | {fmt(v.get('window_share'))} | {fmt(v.get('pieces_half_or_more'))} | "
+          f"{fmt(dig(eng['timed'], 'rhythm.changes_per_bar.p50'))} |")
+    w("\nLes sources se contredisent (0,21 à 0,68) : WJazzD FUNK est du jazz-funk (Miles Davis électrique, vamps longs), LMD, PDMX et RWC des MIDI d'amateurs "
+      "à accords inférés (le rythme harmonique y est surestimé d'environ 13 % : § 4), Chordonomicon donne des événements sans durée (les répétitions y sont fusionnées : "
+      "le vamp s'y voit à peine, 0,10). Un vamp à deux accords peut alterner à la mesure : WJazzD FUNK a 68 % de fenêtres en vamp **et** 1,0 changement d'accord par mesure ; "
+      "la part de vamp ne dit donc pas que l'harmonie reste immobile.\n")
+    w("### Sources cherchées pour le funk et le blues (021/G1)\n")
+    w("| source | verdict |\n|---|---|")
+    w("| WJazzD, gabarit « Blues » et `rhythmfeel` FUNK | retenue : accords annotés au temps (ODbL + DbCL) ; blues de jazz et jazz-funk, donc forme et accords, pas le shuffle |")
+    w("| Chordonomicon, tags `blues`, `chicago blues`, `texas blues`, `electric blues`, `jazz blues`, `funk` | déjà là (§ 2) : événements sans durée ; les accords répétés y sont fusionnés, le vamp et la durée d'un accord ne s'y lisent pas ; "
+      "étiquette = genre de l'**artiste** (la part de sections à ≤ 2 accords distincts est de 14,5 % pour `funk`, 11 % pour soul et rock : l'étiquette ne sépare presque rien) |")
+    w("| McGill Billboard 2.0 (CC0, 890 titres, accords au temps) | **écartée** : aucune étiquette de genre ; l'artiste ne dit pas le style d'une chanson et `musicbrainz.org/robots.txt` interdit `/ws` aux robots : pas d'étiquetage par cette voie |")
+    w("| Katz, « Harmonic Syntax of the Twelve-Bar Blues Form » (Music Perception 35, 2017 ; 12 mesures du Real Book) | **inaccessible** (HTTP 403 du dépôt de l'université, pas de contournement) ; la forme du blues est lue dans WJazzD et dans la documentation ci-dessous |")
+    w("| Open Music Theory, « Blues Harmony » (CC BY-SA 4.0) | règle de métier citée : forme de base I (4) IV (2) I (2) V IV I (2), changement rapide, retournement, blues de seize mesures, blues mineur (i et iv mineurs, ii-V ou bVI-V au lieu de V-IV-I), blues de jazz (ii-V, III-VI-II-V) |")
+    w("| forum iReal Pro | interdit aux robots (`robots.txt`), non utilisé |\n")
+
+
 def render_readme(out: Path) -> str:
     refs = {k: v for k, v in load_dir(out).items() if k != "temoins" and "sources" in v}
     engines = load_dir(out / "moteur")
@@ -531,6 +605,7 @@ def render_readme(out: Path) -> str:
     proposals = out / "propositions.json"
     if proposals.is_file():
         render_proposals(w, json.loads(proposals.read_text(encoding="utf-8")), refs)
+    render_g1(w, out, refs, engines)
     return "\n".join(L).rstrip() + "\n"
 
 
@@ -548,6 +623,8 @@ def main(argv: list[str] | None = None) -> int:
     e.add_argument("--bars", type=int, default=48)
     e.add_argument("--work-dir", type=Path, default=ROOT / "target" / "harmony_engine")
     e.add_argument("--jobs", type=int, default=4)
+    e.add_argument("--only", action="append", help="clé de profil à mesurer seulement (ex. gmd_funk), répétable")
+    e.add_argument("--variant", action="append", help="mesure en plus une variante imposée `profil:groupe=nom` (ex. gmd_funk:grille=vamp), répétable")
     b = sub.add_parser("bias")
     b.add_argument("--out", type=Path, default=OUT)
     b.add_argument("--pieces", type=int, default=80)
@@ -564,7 +641,7 @@ def main(argv: list[str] | None = None) -> int:
         res = build_reference(args.cache, args.out)
         print(f"H1: {len(res)} styles écrits dans {args.out}")
     elif args.cmd == "engine":
-        res = measure_engine(args.engine_dir, args.engine_bin, args.out, args.seeds, args.bars, args.work_dir, args.jobs)
+        res = measure_engine(args.engine_dir, args.engine_bin, args.out, args.seeds, args.bars, args.work_dir, args.jobs, args.only, args.variant)
         print(f"H1: {len(res)} profils/sous-styles du moteur mesurés")
     return 0
 
