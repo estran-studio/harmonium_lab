@@ -248,3 +248,13 @@ def test_iemp_cycle_is_rotated_to_three_two() -> None:
     assert aligned(two_three, "two_three") == set(CLAVE_EIGHTHS["son_three_two"])
     assert aligned({3}, "three_two") == {3}
     assert key_of({0, 3, 6}) == "x..x..x........."
+
+
+def test_drum_role_reads_general_midi_bass_drum_and_floor_tom() -> None:
+    """021/G4 : les sources GM jouent la grosse caisse en 35 et le tom grave en 41 ; la table Roland du GMD (36) reste inchangée."""
+    from harmonium_lab.styles.measure import drum_role
+
+    assert drum_role(36) == "kick" and drum_role(35) == "kick"
+    assert drum_role(41) == "tom" and drum_role(43) == "tom"
+    assert drum_role(38) == "snare" and drum_role(37) == "sidestick"
+    assert drum_role(39) is None and drum_role(54) is None
