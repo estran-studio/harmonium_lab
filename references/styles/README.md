@@ -58,3 +58,7 @@ Provenance et licences par source : [`corpus/sources-styles.md`](../../corpus/so
 ### Sous-styles afro-cubains (phase 021, L1)
 
 `afrocuban_<sous_style>.json` (`son`, `cha_cha`, `bolero`, `mambo`, `songo`, `guajira`, `guaracha`, `timba`, `mozambique`, `rumba`) : même schéma que `afrocuban.json`, plus `clave`, `latin_percussion`, `tumbao`, `tempo_sources`. Règle de classement, sources, convention de tempo et valeurs : [`afrocuban-sous-styles.md`](afrocuban-sous-styles.md) ; verdicts par pièce (sans titre) : `afrocuban-l1-classification.jsonl` ; régénérer : `make afrocuban-measures`. `afrocuban.json` (global) est régénéré par L2 (sources ajoutées, voir [`banque.md`](banque.md)) ; les `afrocuban_<sous_style>.json` ne le sont pas.
+
+### Sous-styles du swing (phase 021, G3)
+
+`swing_<classe>.json` (`slow` < 120 BPM, `medium` 120 à < 145, `medium_up` 145 à < 190, `up_tempo` ≥ 190) : mêmes pièces et même classement que `swing.json`, réparties **par tempo de la pièce** (tempo nominal du style pour Groove2Groove, dont les fichiers sont rendus à 120 BPM ; XMIDI est écartée, son tempo vaut 119-120 presque partout). Même schéma que `swing.json`, plus `sub_style`, `engine_variants = {"sous_style": <classe>}` (variante du profil `wjazzd_swing`), `tempo_class`. Effectifs par source et classe : `swing-classes-tempo.json`. Régénérer : `make swing-measures` (`src/harmonium_lab/styles/swing_build.py`, tranches de L2 reprises). Les bornes sont celles des classes de tempo du profil (B1), prises à mi-chemin des plages de graine.
