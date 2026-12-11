@@ -394,11 +394,12 @@ def render_readme(styles: dict[str, dict[str, Any]], meta: dict[str, Any], sub: 
 
     # Synthèse
     w("## Synthèse globale\n")
-    w("Distance moyenne des quatre couches, grille par défaut ; du plus éloigné au plus proche. « 1,0 » = l'écart typique entre deux "
-      "styles de la banque.\n")
+    w("Distance moyenne des couches mesurées (basse, comping, batterie, mise en place, harmonie), grille par défaut ; du plus éloigné au plus proche. "
+      "« 1,0 » = l'écart typique entre deux styles de la banque.\n")
     ranked = sorted(styles.items(), key=lambda kv: -(kv[1]["grids"]["default"]["distance"] or 0))
-    w("| rang | style | profil | basse | comping | batterie | mise en place | **moyenne** (couches mesurées) | grille utilisateur | perc. hors rôles | plus grand écart (grille par défaut) |")
-    w("|---|---|---|---|---|---|---|---|---|---|---|")
+    w("| rang | style | profil | " + " | ".join(ed.LAYER_LABELS[l] for l in LAYER_ORDER)
+      + " | **moyenne** (couches mesurées) | grille utilisateur | perc. hors rôles | plus grand écart (grille par défaut) |")
+    w("|---" * (7 + len(LAYER_ORDER)) + "|")
     for rank, (style, data) in enumerate(ranked, 1):
         g = data["grids"]["default"]
         u = data["grids"]["user"]

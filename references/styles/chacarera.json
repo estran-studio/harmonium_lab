@@ -921,8 +921,8 @@
         }
       },
       "drums": {
-        "bars_empty": 3,
-        "bars_non_empty": 19,
+        "bars_empty": 8,
+        "bars_non_empty": 82,
         "chords": {
           "annotated_pieces": 0,
           "inferred_pieces": 0
@@ -931,8 +931,9 @@
           "3/4 droit (12 pas)": 1
         },
         "hits_per_bar_by_role": {
-          "ride": 0.05,
-          "ride_bell": 2.79
+          "kick": 2.06,
+          "ride": 0.01,
+          "ride_bell": 0.65
         },
         "kick_patterns": [],
         "kick_snare_patterns": [],
@@ -942,23 +943,27 @@
         "reliability": "peu",
         "repetition_kick_snare": {
           "lag_1": {
-            "n": 17,
-            "same_share": 1.0
+            "n": 80,
+            "same_share": 0.775
           },
           "lag_2": {
-            "n": 15,
-            "same_share": 1.0
+            "n": 78,
+            "same_share": 0.7308
           },
           "lag_4": {
-            "n": 12,
-            "same_share": 1.0
+            "n": 74,
+            "same_share": 0.7297
           },
           "lag_8": {
-            "n": 10,
-            "same_share": 1.0
+            "n": 66,
+            "same_share": 0.6818
           }
         },
         "role_signed_ms_vs_grid": {
+          "kick": {
+            "median": 0.0,
+            "n": 169
+          },
           "ride_bell": {
             "median": 0.0,
             "n": 53
@@ -967,8 +972,22 @@
         "snare_patterns": [],
         "step_probability_by_role": {
           "3/4 droit (12 pas)": {
+            "kick": [
+              0.0244,
+              0.0,
+              0.0244,
+              0.0,
+              0.8902,
+              0.0,
+              0.0244,
+              0.0,
+              0.9146,
+              0.0732,
+              0.1098,
+              0.0
+            ],
             "ride": [
-              0.0526,
+              0.0122,
               0.0,
               0.0,
               0.0,
@@ -982,17 +1001,17 @@
               0.0
             ],
             "ride_bell": [
-              0.6842,
+              0.1585,
               0.0,
-              0.2632,
+              0.061,
               0.0,
-              0.3684,
+              0.0854,
               0.0,
-              0.6842,
+              0.1585,
               0.0,
-              0.3158,
+              0.0732,
               0.0,
-              0.4737,
+              0.1098,
               0.0
             ]
           }
@@ -1026,12 +1045,12 @@
           "quarters": 0.0667
         },
         "timing_to_grid": {
-          "n": 54,
+          "n": 223,
           "quantized_share": 1.0,
           "quantized_source": true,
           "signed_ms": {
             "mean": 0.0,
-            "n": 54,
+            "n": 223,
             "p10": 0.0,
             "p25": 0.0,
             "p50": 0.0,
@@ -1041,7 +1060,7 @@
           },
           "signed_ms_off_beat": {
             "mean": 0.0,
-            "n": 27,
+            "n": 46,
             "p10": 0.0,
             "p25": 0.0,
             "p50": 0.0,
@@ -1051,7 +1070,7 @@
           },
           "signed_ms_on_beat": {
             "mean": 0.0,
-            "n": 27,
+            "n": 177,
             "p10": 0.0,
             "p25": 0.0,
             "p50": 0.0,

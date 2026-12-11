@@ -1348,37 +1348,73 @@
         "hits_per_bar_by_role": {
           "crash": 0.0,
           "hat_closed": 7.56,
+          "kick": 5.53,
           "snare": 2.46,
           "tom": 2.0
         },
         "kick_patterns": [
           {
-            "bars": 999,
+            "bars": 816,
+            "grid": "4/4 droit (16 pas)",
+            "pattern": "x..x..x.x..x..x.",
+            "pieces": 4,
+            "share": 0.8168
+          },
+          {
+            "bars": 111,
+            "grid": "4/4 droit (16 pas)",
+            "pattern": "x..x..x.x..x....",
+            "pieces": 4,
+            "share": 0.1111
+          },
+          {
+            "bars": 48,
             "grid": "4/4 droit (16 pas)",
             "pattern": "................",
             "pieces": 4,
-            "share": 1.0
+            "share": 0.048
+          },
+          {
+            "bars": 10,
+            "grid": "4/4 droit (16 pas)",
+            "pattern": "........x..x..x.",
+            "pieces": 4,
+            "share": 0.01
+          },
+          {
+            "bars": 9,
+            "grid": "4/4 droit (16 pas)",
+            "pattern": "x..x..x.........",
+            "pieces": 3,
+            "share": 0.009
+          },
+          {
+            "bars": 3,
+            "grid": "4/4 droit (16 pas)",
+            "pattern": "........x..x....",
+            "pieces": 2,
+            "share": 0.003
           }
         ],
         "kick_snare_patterns": [
           {
             "bars": 816,
             "grid": "4/4 droit (16 pas)",
-            "pattern": "................/...x.......x....",
+            "pattern": "x..x..x.x..x..x./...x.......x....",
             "pieces": 4,
             "share": 0.8168
           },
           {
             "bars": 74,
             "grid": "4/4 droit (16 pas)",
-            "pattern": "................/...x.....x.xxxxx",
+            "pattern": "x..x..x.x..x..../...x.....x.xxxxx",
             "pieces": 4,
             "share": 0.0741
           },
           {
             "bars": 37,
             "grid": "4/4 droit (16 pas)",
-            "pattern": "................/...x.......x.x.x",
+            "pattern": "x..x..x.x..x..../...x.......x.x.x",
             "pieces": 4,
             "share": 0.037
           },
@@ -1397,25 +1433,18 @@
             "share": 0.015
           },
           {
-            "bars": 10,
+            "bars": 9,
             "grid": "4/4 droit (16 pas)",
-            "pattern": "................/x..........x....",
+            "pattern": "........x..x..x./x..........x....",
             "pieces": 4,
-            "share": 0.01
+            "share": 0.009
           },
           {
             "bars": 7,
             "grid": "4/4 droit (16 pas)",
-            "pattern": "................/...x....x.......",
+            "pattern": "x..x..x........./...x....x.......",
             "pieces": 3,
             "share": 0.007
-          },
-          {
-            "bars": 2,
-            "grid": "4/4 droit (16 pas)",
-            "pattern": "................/...x............",
-            "pieces": 2,
-            "share": 0.002
           },
           {
             "bars": 2,
@@ -1451,6 +1480,10 @@
           "hat_closed": {
             "median": 0.0,
             "n": 7551
+          },
+          "kick": {
+            "median": 15.8,
+            "n": 5520
           },
           "snare": {
             "median": 15.8,
@@ -1564,6 +1597,24 @@
               0.973,
               0.0
             ],
+            "kick": [
+              0.9379,
+              0.0,
+              0.0,
+              0.9379,
+              0.0,
+              0.0,
+              0.9379,
+              0.0,
+              0.9419,
+              0.0,
+              0.0,
+              0.9419,
+              0.0,
+              0.0,
+              0.8278,
+              0.0
+            ],
             "snare": [
               0.0581,
               0.0,
@@ -1632,41 +1683,41 @@
           "n": 953
         },
         "timing_to_grid": {
-          "n": 12012,
-          "quantized_share": 0.6607,
+          "n": 17532,
+          "quantized_share": 0.5598,
           "quantized_source": false,
           "signed_ms": {
-            "mean": 5.5348,
-            "n": 12012,
+            "mean": 6.8239,
+            "n": 17532,
             "p10": 0.0,
             "p25": 0.0,
             "p50": 0.0,
             "p75": 15.79,
             "p90": 15.79,
-            "sd": 8.5446
+            "sd": 8.3488
           },
           "signed_ms_off_beat": {
-            "mean": 7.9188,
-            "n": 7997,
+            "mean": 10.0076,
+            "n": 11639,
             "p10": 0.0,
             "p25": 0.0,
-            "p50": 10.53,
+            "p50": 15.79,
             "p75": 15.79,
             "p90": 15.79,
-            "sd": 7.8613
+            "sd": 7.3188
           },
           "signed_ms_on_beat": {
-            "mean": 0.7865,
-            "n": 4015,
+            "mean": 0.5359,
+            "n": 5893,
             "p10": 0.0,
             "p25": 0.0,
             "p50": 0.0,
             "p75": 0.0,
             "p90": 0.0,
-            "sd": 7.8406
+            "sd": 6.4822
           },
           "tolerance_steps": 0.18,
-          "within_tolerance_share": 0.9967
+          "within_tolerance_share": 0.9977
         },
         "velocity_by_role": {
           "crash": {
@@ -1676,6 +1727,10 @@
           "hat_closed": {
             "mean": 68.8,
             "n": 7551
+          },
+          "kick": {
+            "mean": 56.2,
+            "n": 5520
           },
           "snare": {
             "mean": 67.8,
@@ -1692,12 +1747,14 @@
       "source": "groove2groove",
       "sync": {
         "bass_minus_kick_ms": {
-          "n": 0,
-          "p10": null,
-          "p25": null,
-          "p50": null,
-          "p75": null,
-          "p90": null
+          "mean": -4.2185,
+          "n": 5391,
+          "p10": -15.79,
+          "p25": -10.53,
+          "p50": 0.0,
+          "p75": 0.0,
+          "p90": 0.0,
+          "sd": 6.3663
         },
         "comp_minus_snare_ms": {
           "mean": -6.7672,
@@ -1709,7 +1766,7 @@
           "p90": 10.53,
           "sd": 10.869
         },
-        "exact_share_lt_1ms": 0.0,
+        "exact_share_lt_1ms": 0.4719,
         "informative": true,
         "note": "positif = la basse (ou le comping) tombe après la grosse caisse (la caisse claire) ; sans valeur si presque toutes les paires sont à moins de 1 ms (séquencé)",
         "pieces": 4,

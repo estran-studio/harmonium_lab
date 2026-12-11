@@ -1631,7 +1631,7 @@
           "hat_closed": 3.13,
           "hat_open": 0.01,
           "hat_pedal": 3.58,
-          "kick": 0.56,
+          "kick": 0.57,
           "ride": 0.84,
           "snare": 0.24,
           "tom": 0.07
@@ -1845,7 +1845,7 @@
           },
           "kick": {
             "median": 0.0,
-            "n": 2776
+            "n": 2824
           },
           "ride": {
             "median": 0.0,
@@ -2027,7 +2027,7 @@
               0.0,
               0.0006,
               0.0,
-              0.3455,
+              0.3551,
               0.0,
               0.0166,
               0.0,
@@ -2127,28 +2127,28 @@
           "quarters": 0.0435
         },
         "timing_to_grid": {
-          "n": 42138,
-          "quantized_share": 0.5463,
+          "n": 42186,
+          "quantized_share": 0.5469,
           "quantized_source": false,
           "signed_ms": {
-            "mean": -1.2931,
-            "n": 42138,
+            "mean": -1.2916,
+            "n": 42186,
             "p10": -21.43,
             "p25": 0.0,
             "p50": 0.0,
             "p75": 4.0,
             "p90": 14.29,
-            "sd": 15.3843
+            "sd": 15.3756
           },
           "signed_ms_off_beat": {
-            "mean": -3.8069,
-            "n": 25722,
+            "mean": -3.7998,
+            "n": 25770,
             "p10": -32.14,
             "p25": -8.0,
             "p50": 0.0,
             "p75": 0.0,
             "p90": 14.29,
-            "sd": 17.9644
+            "sd": 17.9484
           },
           "signed_ms_on_beat": {
             "mean": 2.6459,
@@ -2161,7 +2161,7 @@
             "sd": 8.7429
           },
           "tolerance_steps": 0.18,
-          "within_tolerance_share": 0.8358
+          "within_tolerance_share": 0.836
         },
         "velocity_by_role": {
           "crash": {
@@ -2181,8 +2181,8 @@
             "n": 17909
           },
           "kick": {
-            "mean": 84.5,
-            "n": 2776
+            "mean": 84.0,
+            "n": 2824
           },
           "ride": {
             "mean": 90.3,
@@ -5775,8 +5775,8 @@
         }
       },
       "drums": {
-        "bars_empty": 8,
-        "bars_non_empty": 606,
+        "bars_empty": 4,
+        "bars_non_empty": 615,
         "chords": {
           "annotated_pieces": 0,
           "inferred_pieces": 2
@@ -5786,33 +5786,54 @@
           "4/4 droit (16 pas)": 3
         },
         "hits_per_bar_by_role": {
-          "crash": 0.94,
-          "hat_closed": 8.59,
-          "hat_open": 1.3,
+          "crash": 0.93,
+          "hat_closed": 8.47,
+          "hat_open": 1.28,
           "hat_pedal": 0.01,
-          "kick": 0.94,
-          "ride": 0.42,
-          "ride_bell": 0.31,
+          "kick": 2.74,
+          "ride": 0.41,
+          "ride_bell": 0.3,
           "sidestick": 0.04,
-          "snare": 0.61,
-          "tom": 1.46
+          "snare": 0.6,
+          "tom": 1.74
         },
         "kick_patterns": [
           {
-            "bars": 190,
+            "bars": 340,
+            "grid": "4/4 droit (16 pas)",
+            "pattern": "x.......x.......",
+            "pieces": 2,
+            "share": 0.5528
+          },
+          {
+            "bars": 101,
+            "grid": "4/4 droit (16 pas)",
+            "pattern": "x...x...x...x...",
+            "pieces": 2,
+            "share": 0.1642
+          },
+          {
+            "bars": 4,
+            "grid": "4/4 droit (16 pas)",
+            "pattern": "x...x...x.......",
+            "pieces": 2,
+            "share": 0.0065
+          },
+          {
+            "bars": 3,
             "grid": "4/4 droit (16 pas)",
             "pattern": "................",
             "pieces": 3,
-            "share": 0.3135
+            "share": 0.0049
           }
         ],
         "kick_snare_patterns": [
           {
-            "bars": 100,
+            "bars": 101,
             "grid": "4/4 droit (16 pas)",
-            "pattern": "................/................",
-            "pieces": 3,
-            "share": 0.165
+            "pattern": "x...x...x...x.../................",
+            "pieces": 2,
+            "share": 0.1642
           }
         ],
         "performers": null,
@@ -5821,20 +5842,20 @@
         "reliability": "juste",
         "repetition_kick_snare": {
           "lag_1": {
-            "n": 597,
-            "same_share": 0.809
+            "n": 607,
+            "same_share": 0.7842
           },
           "lag_2": {
-            "n": 595,
-            "same_share": 0.795
+            "n": 606,
+            "same_share": 0.7838
           },
           "lag_4": {
-            "n": 585,
-            "same_share": 0.8085
+            "n": 598,
+            "same_share": 0.796
           },
           "lag_8": {
-            "n": 569,
-            "same_share": 0.8049
+            "n": 582,
+            "same_share": 0.7887
           }
         },
         "role_signed_ms_vs_grid": {
@@ -5852,7 +5873,7 @@
           },
           "kick": {
             "median": 0.0,
-            "n": 571
+            "n": 1685
           },
           "ride": {
             "median": 0.0,
@@ -5868,16 +5889,16 @@
           },
           "tom": {
             "median": 0.0,
-            "n": 882
+            "n": 1069
           }
         },
         "snare_patterns": [
           {
-            "bars": 367,
+            "bars": 376,
             "grid": "4/4 droit (16 pas)",
             "pattern": "................",
             "pieces": 3,
-            "share": 0.6056
+            "share": 0.6114
           }
         ],
         "step_probability_by_role": {
@@ -5913,14 +5934,14 @@
               0.0336
             ],
             "kick": [
-              0.1477,
+              0.9933,
               0.0,
               0.0,
+              0.8456,
+              0.8456,
               0.0,
               0.0,
-              0.0,
-              0.0,
-              0.1477
+              0.9933
             ],
             "ride": [
               0.3758,
@@ -5963,73 +5984,73 @@
               0.2013
             ],
             "tom": [
-              1.745,
-              0.2617,
-              0.0738,
-              0.6913,
-              1.3557,
+              2.3624,
+              0.2886,
+              0.0872,
+              0.9128,
+              1.4631,
               0.2349,
-              0.4161,
-              1.1141
+              0.4564,
+              1.2081
             ]
           },
           "4/4 droit (16 pas)": {
             "crash": [
-              0.0766,
+              0.0751,
               0.0,
               0.0,
-              0.0022,
+              0.0021,
               0.0,
               0.0,
-              0.0022,
+              0.0021,
               0.0,
-              0.0066,
+              0.0064,
               0.0,
-              0.0022,
+              0.0021,
               0.0,
               0.0,
               0.0,
-              0.0044,
+              0.0043,
               0.0
             ],
             "hat_closed": [
-              1.4748,
-              0.2582,
-              0.0788,
+              1.4464,
+              0.2532,
+              0.0773,
               0.0,
-              1.4376,
-              0.1947,
-              1.3479,
-              0.105,
-              1.5295,
-              0.2954,
-              0.2319,
+              1.4099,
+              0.191,
+              1.3219,
+              0.103,
+              1.5,
+              0.2897,
+              0.2275,
               0.0,
-              1.4223,
-              0.1926,
-              1.151,
-              0.0963
+              1.3948,
+              0.1888,
+              1.1288,
+              0.0944
             ],
             "hat_open": [
-              0.0263,
+              0.0258,
               0.0,
-              0.2998,
-              0.0919,
-              0.105,
-              0.0656,
-              0.1969,
+              0.294,
+              0.0901,
+              0.103,
+              0.0644,
+              0.1931,
               0.0,
-              0.0044,
+              0.0043,
               0.0,
-              0.3042,
-              0.1028,
-              0.1138,
-              0.0897,
-              0.2407,
+              0.2983,
+              0.1009,
+              0.1116,
+              0.088,
+              0.2361,
               0.0
             ],
             "hat_pedal": [
-              0.0044,
+              0.0043,
               0.0,
               0.0,
               0.0,
@@ -6037,7 +6058,7 @@
               0.0,
               0.0,
               0.0,
-              0.0044,
+              0.0043,
               0.0,
               0.0,
               0.0,
@@ -6047,55 +6068,55 @@
               0.0
             ],
             "kick": [
-              0.5842,
+              0.9936,
               0.0,
+              0.0021,
+              0.0021,
+              0.2253,
+              0.0021,
+              0.0043,
+              0.0021,
+              0.9742,
               0.0,
+              0.0129,
               0.0,
+              0.2189,
               0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.5689,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
+              0.0021,
               0.0
             ],
             "snare": [
-              0.0066,
-              0.0088,
-              0.0394,
-              0.0372,
-              0.2319,
-              0.0044,
-              0.0044,
-              0.0022,
-              0.0153,
-              0.0088,
-              0.0306,
-              0.0153,
-              0.1991,
-              0.0153,
-              0.0306,
-              0.0175
+              0.0064,
+              0.0086,
+              0.0386,
+              0.0365,
+              0.2275,
+              0.0043,
+              0.0043,
+              0.0021,
+              0.015,
+              0.0086,
+              0.03,
+              0.015,
+              0.1953,
+              0.015,
+              0.03,
+              0.0172
             ],
             "tom": [
+              0.015,
               0.0,
               0.0,
               0.0,
+              0.0215,
               0.0,
+              0.0043,
+              0.0021,
+              0.0021,
+              0.0021,
+              0.0021,
               0.0,
-              0.0,
-              0.0044,
-              0.0022,
-              0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.0022,
+              0.0021,
               0.0,
               0.0,
               0.0
@@ -6138,41 +6159,41 @@
           "sixteenths_or_triplets": 0.116
         },
         "timing_to_grid": {
-          "n": 8852,
-          "quantized_share": 0.9219,
+          "n": 10153,
+          "quantized_share": 0.9236,
           "quantized_source": true,
           "signed_ms": {
-            "mean": -1.6593,
-            "n": 8852,
-            "p10": -4.77,
-            "p25": 0.0,
-            "p50": 0.0,
-            "p75": 0.0,
-            "p90": 0.0,
-            "sd": 10.9786
-          },
-          "signed_ms_off_beat": {
-            "mean": -1.939,
-            "n": 4212,
-            "p10": -4.77,
-            "p25": 0.0,
-            "p50": 0.0,
-            "p75": 0.0,
-            "p90": 0.0,
-            "sd": 10.9816
-          },
-          "signed_ms_on_beat": {
-            "mean": -1.4054,
-            "n": 4640,
+            "mean": -1.4021,
+            "n": 10153,
             "p10": -2.39,
             "p25": 0.0,
             "p50": 0.0,
             "p75": 0.0,
             "p90": 0.0,
-            "sd": 10.9697
+            "sd": 10.7889
+          },
+          "signed_ms_off_beat": {
+            "mean": -1.8129,
+            "n": 4538,
+            "p10": -4.77,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "sd": 11.0835
+          },
+          "signed_ms_on_beat": {
+            "mean": -1.0701,
+            "n": 5615,
+            "p10": -2.39,
+            "p25": 0.0,
+            "p50": 0.0,
+            "p75": 0.0,
+            "p90": 0.0,
+            "sd": 10.5332
           },
           "tolerance_steps": 0.18,
-          "within_tolerance_share": 0.9747
+          "within_tolerance_share": 0.9764
         },
         "velocity_by_role": {
           "crash": {
@@ -6192,8 +6213,8 @@
             "n": 4
           },
           "kick": {
-            "mean": 105.6,
-            "n": 571
+            "mean": 105.7,
+            "n": 1685
           },
           "ride": {
             "mean": 76.2,
@@ -6212,8 +6233,8 @@
             "n": 371
           },
           "tom": {
-            "mean": 80.4,
-            "n": 882
+            "mean": 81.9,
+            "n": 1069
           }
         }
       },
@@ -6376,14 +6397,14 @@
       "source": "lmd",
       "sync": {
         "bass_minus_kick_ms": {
-          "mean": -0.0063,
-          "n": 398,
+          "mean": 0.1663,
+          "n": 860,
           "p10": 0.0,
           "p25": 0.0,
           "p50": 0.0,
           "p75": 0.0,
           "p90": 0.0,
-          "sd": 0.1252
+          "sd": 0.6994
         },
         "comp_minus_snare_ms": {
           "n": 0,
@@ -6393,10 +6414,10 @@
           "p75": null,
           "p90": null
         },
-        "exact_share_lt_1ms": 0.9975,
+        "exact_share_lt_1ms": 0.9372,
         "informative": false,
         "note": "positif = la basse (ou le comping) tombe après la grosse caisse (la caisse claire) ; sans valeur si presque toutes les paires sont à moins de 1 ms (séquencé)",
-        "pieces": 1,
+        "pieces": 3,
         "window_beats": 0.125
       },
       "tempo_bpm_pieces": {
@@ -7010,59 +7031,44 @@
           "hat_closed": 8.04,
           "hat_open": 1.44,
           "hat_pedal": 0.45,
-          "kick": 2.05,
+          "kick": 3.56,
           "ride": 0.75,
           "ride_bell": 0.02,
           "sidestick": 0.51,
           "snare": 2.82,
-          "tom": 1.79
+          "tom": 2.02
         },
         "kick_patterns": [
           {
-            "bars": 105,
-            "grid": "4/4 droit (16 pas)",
-            "pattern": "................",
-            "pieces": 2,
-            "share": 0.3659
-          },
-          {
-            "bars": 100,
+            "bars": 102,
             "grid": "4/4 droit (16 pas)",
             "pattern": "x...x...x...x...",
             "pieces": 2,
-            "share": 0.3484
+            "share": 0.3554
           },
           {
-            "bars": 44,
+            "bars": 28,
             "grid": "4/4 droit (16 pas)",
-            "pattern": "x...............",
+            "pattern": "....x.......x...",
             "pieces": 2,
-            "share": 0.1533
-          }
-        ],
-        "kick_snare_patterns": [
-          {
-            "bars": 35,
-            "grid": "4/4 droit (16 pas)",
-            "pattern": "................/....x.......x...",
-            "pieces": 2,
-            "share": 0.122
-          },
-          {
-            "bars": 5,
-            "grid": "4/4 droit (16 pas)",
-            "pattern": "x.............../................",
-            "pieces": 2,
-            "share": 0.0174
+            "share": 0.0976
           },
           {
             "bars": 3,
             "grid": "4/4 droit (16 pas)",
-            "pattern": "................/............x...",
+            "pattern": "................",
             "pieces": 2,
             "share": 0.0105
+          },
+          {
+            "bars": 2,
+            "grid": "4/4 droit (16 pas)",
+            "pattern": "x...............",
+            "pieces": 2,
+            "share": 0.007
           }
         ],
+        "kick_snare_patterns": [],
         "performers": null,
         "performers_note": "2 pièces sans interprète connu",
         "pieces": 2,
@@ -7070,19 +7076,19 @@
         "repetition_kick_snare": {
           "lag_1": {
             "n": 281,
-            "same_share": 0.3559
+            "same_share": 0.5267
           },
           "lag_2": {
             "n": 278,
-            "same_share": 0.4712
+            "same_share": 0.4928
           },
           "lag_4": {
             "n": 271,
-            "same_share": 0.6273
+            "same_share": 0.6605
           },
           "lag_8": {
             "n": 263,
-            "same_share": 0.5513
+            "same_share": 0.5627
           }
         },
         "role_signed_ms_vs_grid": {
@@ -7104,7 +7110,7 @@
           },
           "kick": {
             "median": 0.0,
-            "n": 589
+            "n": 1023
           },
           "ride": {
             "median": 0.0,
@@ -7120,7 +7126,7 @@
           },
           "tom": {
             "median": 0.0,
-            "n": 514
+            "n": 581
           }
         },
         "snare_patterns": [
@@ -7235,21 +7241,21 @@
               0.0
             ],
             "kick": [
-              0.8188,
+              1.1916,
               0.0,
               0.0314,
               0.0,
-              0.4913,
+              0.7491,
               0.0,
-              0.0139,
+              0.0453,
               0.0,
-              0.3484,
+              0.7422,
               0.0,
+              0.0523,
               0.0,
+              0.7213,
               0.0,
-              0.3484,
-              0.0,
-              0.0,
+              0.0314,
               0.0
             ],
             "ride": [
@@ -7325,11 +7331,11 @@
               0.0523
             ],
             "tom": [
-              0.1707,
+              0.3031,
               0.0,
-              0.0209,
+              0.0523,
               0.0,
-              0.1463,
+              0.216,
               0.0035,
               0.0314,
               0.0,
@@ -7379,41 +7385,41 @@
           "sixteenths_or_triplets": 0.4302
         },
         "timing_to_grid": {
-          "n": 5354,
-          "quantized_share": 0.9961,
+          "n": 5855,
+          "quantized_share": 0.9964,
           "quantized_source": true,
           "signed_ms": {
-            "mean": -0.0729,
-            "n": 5354,
+            "mean": -0.0667,
+            "n": 5855,
             "p10": 0.0,
             "p25": 0.0,
             "p50": 0.0,
             "p75": 0.0,
             "p90": 0.0,
-            "sd": 1.759
+            "sd": 1.6822
           },
           "signed_ms_off_beat": {
-            "mean": -0.1779,
-            "n": 2763,
+            "mean": -0.1753,
+            "n": 2805,
             "p10": 0.0,
             "p25": 0.0,
             "p50": 0.0,
             "p75": 0.0,
             "p90": 0.0,
-            "sd": 2.3606
+            "sd": 2.343
           },
           "signed_ms_on_beat": {
-            "mean": 0.039,
-            "n": 2591,
+            "mean": 0.0331,
+            "n": 3050,
             "p10": 0.0,
             "p25": 0.0,
             "p50": 0.0,
             "p75": 0.0,
             "p90": 0.0,
-            "sd": 0.6534
+            "sd": 0.6024
           },
           "tolerance_steps": 0.18,
-          "within_tolerance_share": 0.9978
+          "within_tolerance_share": 0.998
         },
         "velocity_by_role": {
           "crash": {
@@ -7433,8 +7439,8 @@
             "n": 129
           },
           "kick": {
-            "mean": 81.6,
-            "n": 589
+            "mean": 86.9,
+            "n": 1023
           },
           "ride": {
             "mean": 87.1,
@@ -7453,8 +7459,8 @@
             "n": 810
           },
           "tom": {
-            "mean": 84.2,
-            "n": 514
+            "mean": 84.1,
+            "n": 581
           }
         }
       },
@@ -9278,7 +9284,7 @@
           "hat_closed": 4.2,
           "hat_open": 0.2,
           "hat_pedal": 0.01,
-          "kick": 0.2,
+          "kick": 1.21,
           "ride": 0.0,
           "ride_bell": 0.05,
           "sidestick": 1.44,
@@ -9286,41 +9292,34 @@
         },
         "kick_patterns": [
           {
-            "bars": 188,
+            "bars": 179,
             "grid": "4/4 droit (16 pas)",
             "pattern": "................",
             "pieces": 3,
-            "share": 0.5095
+            "share": 0.4851
           },
           {
-            "bars": 144,
+            "bars": 79,
             "grid": "2/4 droit (8 pas)",
             "pattern": "........",
             "pieces": 2,
-            "share": 0.3902
+            "share": 0.2141
           }
         ],
         "kick_snare_patterns": [
           {
-            "bars": 147,
+            "bars": 138,
             "grid": "4/4 droit (16 pas)",
             "pattern": "................/................",
             "pieces": 3,
-            "share": 0.3984
+            "share": 0.374
           },
           {
-            "bars": 58,
-            "grid": "2/4 droit (8 pas)",
-            "pattern": "......../x.x.xx.x",
-            "pieces": 2,
-            "share": 0.1572
-          },
-          {
-            "bars": 48,
+            "bars": 7,
             "grid": "2/4 droit (8 pas)",
             "pattern": "......../........",
             "pieces": 2,
-            "share": 0.1301
+            "share": 0.019
           }
         ],
         "performers": null,
@@ -9330,19 +9329,19 @@
         "repetition_kick_snare": {
           "lag_1": {
             "n": 349,
-            "same_share": 0.4642
+            "same_share": 0.4241
           },
           "lag_2": {
             "n": 340,
-            "same_share": 0.8735
+            "same_share": 0.6471
           },
           "lag_4": {
             "n": 322,
-            "same_share": 0.7919
+            "same_share": 0.7422
           },
           "lag_8": {
             "n": 294,
-            "same_share": 0.7109
+            "same_share": 0.6701
           }
         },
         "role_signed_ms_vs_grid": {
@@ -9360,7 +9359,7 @@
           },
           "kick": {
             "median": 0.0,
-            "n": 73
+            "n": 447
           },
           "sidestick": {
             "median": 0.0,
@@ -9417,14 +9416,14 @@
               0.0
             ],
             "kick": [
+              0.5525,
+              0.0055,
               0.0,
-              0.0,
-              0.0,
-              0.0,
-              0.2044,
-              0.0,
-              0.1989,
-              0.0
+              0.3923,
+              0.3591,
+              0.2099,
+              0.3978,
+              0.3149
             ],
             "sidestick": [
               0.4641,
@@ -9520,6 +9519,24 @@
               0.0,
               0.0
             ],
+            "kick": [
+              0.0213,
+              0.0,
+              0.0,
+              0.0372,
+              0.0,
+              0.0,
+              0.0372,
+              0.0,
+              0.0426,
+              0.0,
+              0.0,
+              0.0372,
+              0.0053,
+              0.0,
+              0.0479,
+              0.0
+            ],
             "ride": [
               0.0053,
               0.0,
@@ -9609,41 +9626,41 @@
           "sixteenths_or_triplets": 0.587
         },
         "timing_to_grid": {
-          "n": 2544,
-          "quantized_share": 0.9733,
+          "n": 2918,
+          "quantized_share": 0.9767,
           "quantized_source": true,
           "signed_ms": {
-            "mean": 0.0354,
-            "n": 2544,
+            "mean": 0.0309,
+            "n": 2918,
             "p10": 0.0,
             "p25": 0.0,
             "p50": 0.0,
             "p75": 0.0,
             "p90": 0.0,
-            "sd": 5.4669
+            "sd": 5.1045
           },
           "signed_ms_off_beat": {
-            "mean": -0.0534,
-            "n": 1558,
+            "mean": -0.0464,
+            "n": 1791,
             "p10": 0.0,
             "p25": 0.0,
             "p50": 0.0,
             "p75": 0.0,
             "p90": 0.0,
-            "sd": 4.7202
+            "sd": 4.4025
           },
           "signed_ms_on_beat": {
-            "mean": 0.1758,
-            "n": 986,
+            "mean": 0.1538,
+            "n": 1127,
             "p10": 0.0,
             "p25": 0.0,
             "p50": 0.0,
             "p75": 0.0,
             "p90": 0.0,
-            "sd": 6.4709
+            "sd": 6.0529
           },
           "tolerance_steps": 0.18,
-          "within_tolerance_share": 0.9953
+          "within_tolerance_share": 0.9959
         },
         "velocity_by_role": {
           "crash": {
@@ -9663,8 +9680,8 @@
             "n": 5
           },
           "kick": {
-            "mean": 89.5,
-            "n": 73
+            "mean": 106.0,
+            "n": 447
           },
           "ride": {
             "mean": 107.0,
@@ -10553,7 +10570,7 @@
       "sync": {
         "bass_minus_kick_ms": {
           "mean": 0.0,
-          "n": 35,
+          "n": 201,
           "p10": 0.0,
           "p25": 0.0,
           "p50": 0.0,
@@ -10571,10 +10588,10 @@
           "p90": 12.74,
           "sd": 14.109
         },
-        "exact_share_lt_1ms": 0.627,
+        "exact_share_lt_1ms": 0.7408,
         "informative": false,
         "note": "positif = la basse (ou le comping) tombe après la grosse caisse (la caisse claire) ; sans valeur si presque toutes les paires sont à moins de 1 ms (séquencé)",
-        "pieces": 3,
+        "pieces": 4,
         "window_beats": 0.125
       },
       "tempo_bpm_pieces": {
