@@ -8,9 +8,11 @@ Pour un profil (et ses sous-styles imposés par `--force-variant`), le script re
 (par défaut `main` du moteur, compilé dans un répertoire de build dédié du cache), compare, et applique la règle de
 `specs/021-sous-styles/boucle-evaluation.md` §4 :
 
-* L3 — pour chaque (sous-style, grille, couche) : échec si la distance au corpus **augmente** de plus de `L3_TOLERANCE`
-  (0,05) entre la base et le candidat (la moyenne des couches est donnée à titre indicatif : elle ne peut dégrader de plus
-  de 0,05 sans qu'une couche l'ait fait) ;
+* L3 — pour chaque (sous-style, grille, couche) : le delta candidat − base de la distance au corpus (plus bas = mieux) est publié
+  avec son intervalle à 90 % (bootstrap par graine, mêmes graines des deux côtés) et le plancher de bruit A/A de la base (deux
+  moitiés disjointes de ses graines) ; échec seulement si la dégradation dépasse `L3_TOLERANCE` (0,05) **et** que l'intervalle
+  exclut zéro (un écart de plus de 0,05 qui reste dans le bruit passe, avec une note). La moyenne des couches est indicative : elle
+  ne peut dégrader de plus de 0,05 sans qu'une couche l'ait fait ;
 * L4 — pour chaque cible du profil dont le verdict du juge est concluant **des deux côtés** : échec si P(cible) moyenne
   du candidat tombe **sous** l'intervalle à 90 % (bootstrap sur les graines) de la moyenne de la base ;
   « non concluant » ne bloque jamais (les références elles-mêmes ne sont pas reconnues : rien à conclure) ;
@@ -21,7 +23,8 @@ Sortie : tableau Markdown (avant / après / delta / verdict) sur la sortie stand
 `<out>/<profil>/README.md` ; code de sortie 0 (règle tenue), 1 (règle violée), 2 (usage, environnement).
 Rien n'est joué : exports hors ligne, rendus fluidsynth en fichier (jamais de son).
 
-Caches réutilisés : mesures L3 (`target/styles_distance/measured`, clé = binaire + profil + code de mesure), clips et
+Caches réutilisés : rendus des graines (`target/styles_distance/runs`, clé = binaire + profil + sous-style, indépendante du nombre
+de graines), mesures L3 (`target/styles_distance/measured`, clé = binaire + profil + code de mesure), clips et
 manifestes du juge (`target/judge/<commit>-<binaire>-p<profil>`, clips et pièces partagés entre binaires dans
 `target/judge/_shared`, clé de clip = contenu du MIDI), et rapport de chaque côté (`<out>/cache/<profil>-<empreinte>.json`,
 empreinte = binaire + dossier du profil + références + code du labo + paramètres) : relancer sans rien changer est immédiat,
@@ -39,6 +42,7 @@ import os
 import shutil
 import subprocess
 import sys
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -47,12 +51,17 @@ import numpy as np
 
 from .styles import engine_distance as ed
 from .styles import engine_report as er
+from .styles import seed_resample as sr
 from .judge.targets import BY_KEY, TARGETS
 
 L3_TOLERANCE = 0.05  # dégradation maximale tolérée d'une distance L3 (échelle de `engine_distance`, 0 = identique au corpus)
+DELTA_CI = 0.90  # niveau de l'intervalle bootstrap du delta L3
+MIN_DRAWS = 20  # en dessous, pas d'intervalle fiable : la dégradation de plus de L3_TOLERANCE bloque
+AA_TARGET = 0.03  # plancher de bruit A/A visé par les défauts (graines) : au-delà, le tableau le signale
 L4_CI = 0.90  # niveau de l'intervalle de la moyenne de base
 L4_DRAWS = 4000
 EPS = 1e-9
+DEFAULT_L3_SEEDS, DEFAULT_L3_BARS = 16, "air"   # `air` : un air complet du profil, mesuré sur le moteur (voir `engine_report.air_bars`)
 DEFAULT_L4_SEEDS, DEFAULT_L4_BARS = 16, 32
 GRID_SHORT = {"default": "défaut", "user": "utilisateur"}
 MEAN = "mean"
@@ -184,7 +193,8 @@ def code_files() -> list[Path]:
     styles = _HERE / "styles"
     judge = _HERE / "judge"
     return [Path(__file__), _HERE / "usergrid.py", _HERE / "backing" / "chords.py",
-            *(styles / f for f in ("engine_report.py", "engine_distance.py", "engine_compare.py", "measure.py", "engine_fields.py")),
+            *(styles / f for f in ("engine_report.py", "engine_distance.py", "engine_compare.py", "measure.py", "engine_fields.py",
+                                   "seed_resample.py")),
             *(judge / f for f in ("analysis.py", "score.py", "targets.py", "audio.py", "refs.py", "run.py", "model.py"))]
 
 
@@ -211,7 +221,8 @@ def fingerprint(side: Side, plan: Plan, params: dict[str, Any], refs_dir: Path, 
 
 
 def read_l3(out_dir: Path, plan: Plan) -> dict[str, Any]:
-    """Distances L3 d'une exécution de `engine_report`, normalisées : `{référence: {variants, error, grids: {grille: {mean, layers}}}}`."""
+    """Distances L3 d'une exécution de `engine_report`, normalisées : `{référence: {variants, error, grids: {grille: {mean, layers, bars}}}}`
+    (`bars` : mesures par graine sous cette grille)."""
     scopes: dict[str, Any] = {}
     for path in sorted(out_dir.glob("*.json")):
         doc = json.loads(path.read_text(encoding="utf-8"))
@@ -219,16 +230,61 @@ def read_l3(out_dir: Path, plan: Plan) -> dict[str, Any]:
             for f in doc.get("failures", []):
                 scopes[f["style"]] = {"variants": dict(map(tuple, f["engine_variants"])), "error": f["error"], "grids": {}}
             continue
+        bars_by_grid = doc["meta"]["bars_by_grid"]
         scopes[doc["style"]] = {
             "variants": doc.get("engine_variants"), "error": None,
-            "grids": {g: {MEAN: gd["distance"], "layers": {l: v["distance"] for l, v in gd["layers"].items()}} for g, gd in doc["grids"].items()},
+            "grids": {g: {MEAN: gd["distance"], "layers": {l: v["distance"] for l, v in gd["layers"].items()},
+                          "bars": bars_by_grid[f"{doc['profile']}/{g}"]} for g, gd in doc["grids"].items()},
         }
     for stem in plan.l3_stems:
         scopes.setdefault(stem, {"variants": None, "error": "non mesuré (aucun résultat de engine_report)", "grids": {}})
     return {"scopes": scopes}
 
 
-def collect_l3(side: Side, plan: Plan, *, refs_dir: Path, out_dir: Path, work_dir: Path, seeds: int, bars: int, jobs: int) -> dict[str, Any]:
+def noise_jobs(side: Side, plan: Plan, scopes: dict[str, Any], *, refs_dir: Path, work_dir: Path, seeds: int) -> list[tuple]:
+    """Un travail de rééchantillonnage par jeu de graines (profil, variantes imposées, grille) que servent les références mesurées du plan."""
+    refs = er.load_refs(refs_dir)
+    base_all, subs_all, _ = er.split_refs(refs)
+    base = {s: r for s, r in base_all.items() if s in plan.l3_stems}
+    subs = {s: rv for s, rv in subs_all.items() if s in plan.l3_stems}
+    style_of = er.wanted_styles(base, subs, base_all)
+    serving: dict[tuple[str, Variants], list[str]] = {}
+    for stem, ref in base.items():
+        serving.setdefault((ref["profile"], ()), []).append(stem)
+    for stem, (ref, variants) in subs.items():
+        serving.setdefault((ref["profile"], variants), []).append(stem)
+    jobs = []
+    for (profile, variants), stems in serving.items():
+        stems = [s for s in stems if not scopes[s]["error"]]
+        for grid in er.GRIDS:
+            if stems:
+                jobs.append((profile, variants, grid, str(side.profiles_dir / profile), style_of[(profile, variants)], str(side.engine_bin),
+                             str(side.engine_dir), seeds, scopes[stems[0]]["grids"][grid]["bars"], str(work_dir), stems, str(refs_dir),
+                             sr.DRAWS, sr.SPLITS))
+    return jobs
+
+
+def add_noise(side: Side, plan: Plan, l3: dict[str, Any], *, refs_dir: Path, work_dir: Path, seeds: int, jobs: int) -> None:
+    """Ajoute à chaque (référence, grille) mesurée les tirages bootstrap (`boot`) et les partages A/A (`aa`) de ses graines."""
+    scopes = l3["scopes"]
+    todo = noise_jobs(side, plan, scopes, refs_dir=refs_dir, work_dir=work_dir, seeds=seeds)
+    if not todo:
+        return
+    print(f"{side.label} : bruit d'échantillonnage ({len(todo)} jeux de graines × {sr.DRAWS} tirages, {sr.SPLITS} partages A/A)", file=sys.stderr, flush=True)
+    with ProcessPoolExecutor(max_workers=jobs) as pool:
+        for profile, variants, grid, result in pool.map(sr.noise_job, todo):
+            if "error" in result:
+                raise SystemExit(f"rééchantillonnage de {profile} {variants} ({grid}) : {result['error'].splitlines()[0]}")
+            for stem, noise in result.items():
+                got = scopes[stem]["grids"][grid]
+                for layer, value in noise["full"].items():   # la fusion des graines doit redonner la distance de `engine_report`
+                    expected = got[MEAN] if layer == MEAN else got["layers"].get(layer)
+                    if (value is None) != (expected is None) or (value is not None and abs(value - expected) > 2e-3):
+                        raise SystemExit(f"rééchantillonnage incohérent pour {stem} ({grid}, {layer}) : {value} contre {expected} mesuré")
+                got["boot"], got["aa"] = noise["boot"], noise["aa"]
+
+
+def collect_l3(side: Side, plan: Plan, *, refs_dir: Path, out_dir: Path, work_dir: Path, seeds: int, bars: int | str, jobs: int) -> dict[str, Any]:
     if not plan.l3_stems:
         return {"scopes": {}}
     shutil.rmtree(out_dir, ignore_errors=True)
@@ -241,7 +297,9 @@ def collect_l3(side: Side, plan: Plan, *, refs_dir: Path, out_dir: Path, work_di
         code = er.main(argv)
     if code not in (0, 3):  # 3 : sous-styles refusés par le binaire, dits dans sous_styles.json
         raise SystemExit(f"engine_report a échoué (code {code}) pour {side.label}")
-    return read_l3(out_dir, plan)
+    l3 = read_l3(out_dir, plan)
+    add_noise(side, plan, l3, refs_dir=refs_dir, work_dir=work_dir, seeds=seeds, jobs=jobs)
+    return l3
 
 
 def judge_work_name(info: dict[str, Any], profile_hash: str, seeds: int, bars: int) -> str:
@@ -301,7 +359,8 @@ def collect_l4(side: Side, plan: Plan, *, soundfont: Path, work_root: Path, seed
 
 def collect(side: Side, plan: Plan, opts: argparse.Namespace) -> dict[str, Any]:
     """Rapport L3 + L4 d'un côté, lu du cache si l'empreinte est déjà connue."""
-    params = {"l3": [opts.l3_seeds, opts.l3_bars], "l4": [opts.l4_seeds, opts.l4_bars, opts.ablation_seeds, opts.ablation_refs]}
+    params = {"l3": [opts.l3_seeds, opts.l3_bars, sr.DRAWS, sr.SPLITS, sr.RESAMPLE_SEED],
+              "l4": [opts.l4_seeds, opts.l4_bars, opts.ablation_seeds, opts.ablation_refs]}
     soundfont = opts.soundfont
     key = fingerprint(side, plan, params, opts.refs, soundfont)
     cached = opts.out / "cache" / f"{plan.profile}-{key}.json"
@@ -338,6 +397,54 @@ def row(level: str, scope: str, grid: str, metric: str, before: float | None, af
             "verdict": verdict, "blocking": blocking, "note": note, "interval": interval, **(extra or {})}
 
 
+def delta_interval(delta: float, base_boot: list[float | None], cand_boot: list[float | None],
+                   level: float = DELTA_CI) -> tuple[float, float] | None:
+    """Intervalle bilatéral à `level` du delta candidat − base, par bootstrap par graine : le tirage `i` rejoue les mêmes graines des
+    deux côtés (`seed_resample.draw_plan`) ; la distribution des écarts est recentrée sur sa médiane (les tirages avec remise
+    voient moins de graines distinctes que l'échantillon : un biais commun aux deux côtés ne doit pas décaler l'intervalle).
+    `None` : moins de `MIN_DRAWS` tirages exploitables."""
+    if len(base_boot) != len(cand_boot):
+        raise ValueError(f"tirages bootstrap incompatibles : {len(base_boot)} (base) contre {len(cand_boot)} (candidat) : même nombre de graines et de tirages requis")
+    diff = np.asarray(cand_boot, dtype=float) - np.asarray(base_boot, dtype=float)
+    diff = diff[~np.isnan(diff)]
+    if diff.size < MIN_DRAWS:
+        return None
+    lo, hi = np.quantile(diff - np.median(diff), [(1 - level) / 2, 1 - (1 - level) / 2])
+    return round(delta + float(lo), 4), round(delta + float(hi), 4)
+
+
+def aa_floor(aa: list[float | None]) -> float | None:
+    """Plancher de bruit A/A : écart quadratique moyen entre les distances de deux moitiés disjointes des graines de la base."""
+    values = np.asarray([x for x in aa if x is not None], dtype=float)
+    return round(float(np.sqrt(np.mean(values ** 2))), 4) if values.size else None
+
+
+def l3_noise(bg: dict[str, Any], cg: dict[str, Any], metric: str, delta: float) -> tuple[tuple[float, float] | None, float | None]:
+    """(intervalle à 90 % du delta, plancher A/A de la base) d'une couche ; `(None, None)` si un rapport n'a pas de tirages."""
+    if metric not in (bg.get("boot") or {}) or metric not in (cg.get("boot") or {}):
+        return None, None
+    return delta_interval(delta, bg["boot"][metric], cg["boot"][metric]), aa_floor((bg.get("aa") or {}).get(metric, []))
+
+
+def l3_row(scope: str, grid: str, metric: str, bg: dict[str, Any], cg: dict[str, Any], before: float, after: float, tol: float) -> dict[str, Any]:
+    """Une couche mesurée des deux côtés. Échec seulement si la dégradation dépasse `tol` ET que l'intervalle à 90 % du delta exclut
+    zéro ; sans tirages (rapport sans `boot`), aucun écart de plus de `tol` ne peut être attribué au bruit : il bloque."""
+    delta = round(after - before, 4)
+    ci, floor = l3_noise(bg, cg, metric, delta)
+    extra = {"ci": ci, "floor": floor}
+    if metric == MEAN:   # indicatif : une moyenne qui dégrade de plus de `tol` implique une couche qui l'a fait
+        return row("L3", scope, grid, metric, before, after, "indicatif", blocking=False, extra=extra)
+    if delta <= tol + EPS:
+        return row("L3", scope, grid, metric, before, after, "passe", blocking=False, extra=extra)
+    if ci is None:
+        return row("L3", scope, grid, metric, before, after, "échoue", blocking=True, note="pas d'intervalle de bruit (tirages absents)", extra=extra)
+    if ci[0] > EPS:
+        return row("L3", scope, grid, metric, before, after, "échoue", blocking=True,
+                   note=f"dégradation > {num(tol, 2)}, IC90 [{num(ci[0], 3, True)} ; {num(ci[1], 3, True)}] exclut zéro", extra=extra)
+    return row("L3", scope, grid, metric, before, after, "passe", blocking=False,
+               note=f"dégradation > {num(tol, 2)} dans le bruit : IC90 [{num(ci[0], 3, True)} ; {num(ci[1], 3, True)}] inclut zéro", extra=extra)
+
+
 def compare_l3(base: dict[str, Any], cand: dict[str, Any], tol: float = L3_TOLERANCE) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     b_scopes, c_scopes = base.get("scopes", {}), cand.get("scopes", {})
@@ -365,11 +472,8 @@ def compare_l3(base: dict[str, Any], cand: dict[str, Any], tol: float = L3_TOLER
                         rows.append(row("L3", scope, grid, metric, before, None, "échoue", blocking=True, note="couche non mesurable avec le candidat"))
                     elif before is None:
                         rows.append(row("L3", scope, grid, metric, None, after, "sans base", blocking=False, note="couche absente de la base"))
-                    elif metric == MEAN:  # indicatif : une moyenne qui dégrade de plus de `tol` implique une couche qui l'a fait
-                        rows.append(row("L3", scope, grid, metric, before, after, "indicatif", blocking=False))
                     else:
-                        bad = round(after - before, 4) > tol + EPS
-                        rows.append(row("L3", scope, grid, metric, before, after, "échoue" if bad else "passe", blocking=bad))
+                        rows.append(l3_row(scope, grid, metric, bg, cg, before, after, tol))
     return rows
 
 
@@ -402,7 +506,10 @@ def compare_l4(base: dict[str, Any], cand: dict[str, Any]) -> list[dict[str, Any
 
 def compare(base: dict[str, Any], cand: dict[str, Any], tol: float = L3_TOLERANCE) -> dict[str, Any]:
     rows = compare_l3(base["l3"], cand["l3"], tol) + compare_l4(base["l4"], cand["l4"])
-    return {"ok": not any(r["blocking"] for r in rows), "rows": rows, "tolerance": tol}
+    floors = [r for r in rows if r["level"] == "L3" and r["metric"] != MEAN and r.get("floor") is not None]
+    worst = max(floors, key=lambda r: r["floor"], default=None)
+    return {"ok": not any(r["blocking"] for r in rows), "rows": rows, "tolerance": tol,
+            "floor_max": None if worst is None else {k: worst[k] for k in ("floor", "scope", "grid", "metric")}}
 
 
 # ── Rapport ────────────────────────────────────────────────────────────────────────────────────
@@ -436,6 +543,17 @@ def scope_name(scope: str, plan_scopes: dict[str, Any]) -> str:
     return f"`{scope}` (`{variants_text(tuple(sorted(v.items())))}`)" if v else f"`{scope}`"
 
 
+def bars_text(bars: int | str, plan_scopes: dict[str, Any]) -> str:
+    """Mesures par graine : le nombre demandé, ou (`air`) la longueur de l'air de chaque grille, lue dans le rapport du candidat."""
+    if bars != "air":
+        return f"{bars} mesures"
+    seen: dict[str, set[int]] = {}
+    for scope in plan_scopes.values():
+        for grid, g in scope["grids"].items():
+            seen.setdefault(grid, set()).add(g["bars"])
+    return "un air complet (" + ", ".join(f"{GRID_SHORT.get(g, g)} : {'/'.join(map(str, sorted(n)))} mesures" for g, n in sorted(seen.items())) + ")"
+
+
 def render(plan: Plan, result: dict[str, Any], meta: dict[str, Any], cand_l3: dict[str, Any]) -> str:
     rows = result["rows"]
     l3 = [r for r in rows if r["level"] == "L3"]
@@ -451,10 +569,18 @@ def render(plan: Plan, result: dict[str, Any], meta: dict[str, Any], cand_l3: di
     w(f"- Sélection : profil sans variante{''.join(', sous-style `' + variants_text(v) + '`' for v in plan.variants)} ; "
       f"{len(plan.l3_stems)} référence(s) L3 ({', '.join(f'`{s}`' for s in plan.l3_stems) or '—'}), "
       f"{len(plan.l4_keys)} cible(s) L4 ({', '.join(f'`{k}`' for k in plan.l4_keys) or '—'}).")
-    w(f"- Paramètres : L3 {meta['params']['l3'][0]} graines × {meta['params']['l3'][1]} mesures ; "
+    w(f"- Paramètres : L3 {meta['params']['l3'][0]} graines × {bars_text(meta['params']['l3'][1], cand_l3)} ; "
       f"L4 {meta['params']['l4'][0]} graines × {meta['params']['l4'][1]} mesures.")
-    w(f"- Règle : L3, une distance au corpus (plus bas = mieux) qui augmente de plus de {num(result['tolerance'], 2)} échoue ; "
-      f"L4, P(cible) moyenne sous l'intervalle à {int(100 * L4_CI)} % de la moyenne de base échoue ; « non concluant » et « sans base » ne bloquent pas.\n")
+    w(f"- Règle : L3, une distance au corpus (plus bas = mieux) qui augmente de plus de {num(result['tolerance'], 2)} **et** dont l'intervalle à "
+      f"{int(100 * DELTA_CI)} % du delta (bootstrap par graine, mêmes graines des deux côtés) exclut zéro échoue ; "
+      f"L4, P(cible) moyenne sous l'intervalle à {int(100 * L4_CI)} % de la moyenne de base échoue ; « non concluant » et « sans base » ne bloquent pas.")
+    w(f"- Plancher de bruit A/A : écart quadratique moyen entre les distances de {sr.SPLITS} partages de la base en deux moitiés disjointes de graines "
+      f"(moitiés de {meta['params']['l3'][0] // 2} graines : plus bruitées que l'échantillon entier, donc prudent). Visé : < {num(AA_TARGET, 2)}.")
+    fm = result.get("floor_max")
+    if fm:
+        flag = "" if fm["floor"] < AA_TARGET else f" — **au-dessus de {num(AA_TARGET, 2)}** : un écart de cet ordre se confond avec le tirage des graines, augmenter `L3_SEEDS`"
+        w(f"- Plancher le plus haut des couches : {num(fm['floor'])} ({fm['scope']} · {GRID_SHORT.get(fm['grid'], fm['grid'])} · {layer_name(fm['metric'])}){flag}.")
+    w("")
     if bad:
         w("## Échecs\n")
         for r in bad:
@@ -464,13 +590,15 @@ def render(plan: Plan, result: dict[str, Any], meta: dict[str, Any], cand_l3: di
         w("")
     w("## L3 — distance au corpus de référence (plus bas = mieux)\n")
     if l3:
-        w("| sous-style | grille | couche | avant | après | delta | verdict |")
-        w("|---|---|---|---:|---:|---:|---|")
+        w("| sous-style | grille | couche | avant | après | delta | IC90 du delta | plancher A/A | verdict |")
+        w("|---|---|---|---:|---:|---:|---:|---:|---|")
         for r in l3:
             verdict = f"**{r['verdict']}**" if r["verdict"] == "échoue" else r["verdict"]
             note = f" ({r['note']})" if r["note"] else ""
+            ci = "—" if not r.get("ci") else f"[{num(r['ci'][0], 3, True)} ; {num(r['ci'][1], 3, True)}]"
+            floor = "—" if r.get("floor") is None else num(r["floor"]) + ("" if r["floor"] < AA_TARGET or r["metric"] == MEAN else " (> " + num(AA_TARGET, 2) + ")")
             w(f"| {scope_name(r['scope'], cand_l3)} | {GRID_SHORT.get(r['grid'], r['grid'])} | {layer_name(r['metric'])} | "
-              f"{num(r['before'])} | {num(r['after'])} | {num(r['delta'], 3, True)} | {verdict}{note} |")
+              f"{num(r['before'])} | {num(r['after'])} | {num(r['delta'], 3, True)} | {ci} | {floor} | {verdict}{note} |")
         w("")
     else:
         w("Aucune référence L3 pour cette sélection.\n")
@@ -515,8 +643,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", type=Path, default=Path("target/style-check"))
     ap.add_argument("--l3-work", type=Path, default=Path("target/styles_distance"))
     ap.add_argument("--l4-work", type=Path, default=Path("target/judge"))
-    ap.add_argument("--l3-seeds", type=int, default=16)
-    ap.add_argument("--l3-bars", type=int, default=48)
+    ap.add_argument("--l3-seeds", type=int, default=DEFAULT_L3_SEEDS)
+    ap.add_argument("--l3-bars", type=er.bars_arg, default=DEFAULT_L3_BARS, help="mesures par graine, ou `air` : un air complet du profil sous chaque grille (défaut)")
     ap.add_argument("--l4-seeds", type=int, default=DEFAULT_L4_SEEDS)
     ap.add_argument("--l4-bars", type=int, default=DEFAULT_L4_BARS)
     ap.add_argument("--ablation-seeds", type=int, default=8)

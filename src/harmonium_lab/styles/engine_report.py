@@ -123,6 +123,18 @@ def split_refs(refs: dict[str, dict[str, Any]]) -> tuple[dict[str, dict[str, Any
     return base, subs, ignored
 
 
+def wanted_styles(base: dict[str, dict[str, Any]], subs: dict[str, tuple[dict[str, Any], Variants]],
+                  base_all: dict[str, dict[str, Any]]) -> dict[tuple[str, Variants], str]:
+    """`(profil, variantes)` → nom de style passé aux accumulateurs, pour chaque jeu de graines à rendre."""
+    wanted: dict[tuple[str, Variants], str] = {}
+    for style, ref in base.items():
+        wanted.setdefault((ref["profile"], ()), style)
+    for stem, (ref, variants) in subs.items():
+        wanted.setdefault((ref["profile"], variants), stem)
+        wanted.setdefault((ref["profile"], ()), next((s for s, r in base_all.items() if r["profile"] == ref["profile"]), stem))
+    return wanted
+
+
 def engine_meta(engine_dir: Path, engine_bin: Path) -> dict[str, Any]:
     def git(*args: str) -> str:
         proc = subprocess.run(["git", "-C", str(engine_dir), *args], capture_output=True, text=True)
@@ -138,38 +150,108 @@ def engine_meta(engine_dir: Path, engine_bin: Path) -> dict[str, Any]:
 
 # ── Rendu et mesure d'un (profil, grille) ───────────────────────────────────────────────────────
 
-def cache_key(engine_bin: Path, profile_dir: Path, grid: str, seeds: int, bars: int, variants: Variants = ()) -> str:
-    """Empreinte de tout ce qui change la mesure : binaire, fichiers du profil, variantes, mesures S1 et leur adaptation."""
+def render_key(engine_bin: Path, profile_dir: Path, grid: str, variants: Variants = ()) -> str:
+    """Empreinte de ce qui change un MIDI rendu : binaire, fichiers du profil, grille, variantes. Ni le nombre de graines ni
+    le code de mesure n'y entrent : rendre plus de graines (ou mesurer autrement) réutilise les graines déjà rendues."""
     h = hashlib.sha1()
     h.update(engine_bin.read_bytes())
     for path in sorted(p for p in profile_dir.rglob("*") if p.is_file()):
         h.update(str(path.relative_to(profile_dir)).encode())
         h.update(path.read_bytes())
-    for module in (ec, usergrid, measure, backing_chords, harmony_stats):
-        h.update(Path(module.__file__).read_bytes())
-    h.update(f"{grid}:{seeds}:{bars}:{variants!r}".encode())
+    h.update(f"{grid}:{variants!r}".encode())
     return h.hexdigest()[:16]
 
 
-def measure_job(args: tuple) -> tuple[str, Variants, str, dict[str, Any]]:
-    """Processus fils : rend et mesure un profil (avec ses variantes imposées) sous une grille ; renvoie résumé,
-    compteurs, tempos, infos. Résultat en cache (`<travail>/measured/`) tant que binaire, profil, variantes et code de
-    mesure sont inchangés ; les MIDI sont rangés par la même empreinte (un binaire recompilé ne réutilise jamais d'ancien MIDI).
-    Un export refusé avec des variantes imposées renvoie `{"error": message}` ; sans variante, l'erreur remonte."""
-    profile, variants, grid, profile_dir, style, engine_bin, engine_dir, seeds, bars, work = args
-    engine_bin, engine_dir, work, profile_dir = Path(engine_bin), Path(engine_dir), Path(work), Path(profile_dir)
+def cache_key(engine_bin: Path, profile_dir: Path, grid: str, seeds: int, bars: int, variants: Variants = ()) -> str:
+    """Empreinte de tout ce qui change la mesure : rendu, nombre de graines et de mesures, mesures S1 et leur adaptation."""
+    h = hashlib.sha1(render_key(engine_bin, profile_dir, grid, variants).encode())
+    for module in (ec, usergrid, measure, backing_chords, harmony_stats):
+        h.update(Path(module.__file__).read_bytes())
+    h.update(f"{seeds}:{bars}".encode())
+    return h.hexdigest()[:16]
+
+
+# ── Un air complet ─────────────────────────────────────────────────────────────────────────────
+
+AIR_PROBE_BARS = (64, 256, 1024)   # mesures demandées à l'export de sondage (la vérité terrain en publie davantage, jamais moins)
+
+
+def air_from_truth(truth: dict[str, Any]) -> int | None:
+    """Longueur d'un air en mesures, lue sur la vérité terrain : la mesure où `position.tune_index` change pour la première
+    fois ouvre l'air suivant (`None` : l'export s'arrête avant la fin du premier air). L'export MIDI s'arrête à la fin du
+    premier air, quel que soit `--bars` : demander plus de mesures que l'air ne rend rien de plus, que des mesures vides."""
+    measures = truth["measures"]
+    first = measures[0]
+    tune = first["measure"]["position"]["tune_index"]
+    for entry in measures:
+        if entry["measure"]["position"]["tune_index"] != tune:
+            return entry["bar"] - first["bar"]
+    return None
+
+
+def air_bars(profile: str, grid: str, profile_dir: Path, engine_bin: Path, engine_dir: Path, work: Path) -> int:
+    """Mesures d'un air complet du profil sous cette grille, mesurées sur la vérité terrain de la graine 1 (sans variante :
+    un sous-style ne change ni la forme ni le nombre de chorus). Le profil de la grille utilisateur compte ses propres
+    mesures (une partie de 8 mesures × les chorus de `arrangement.toml`). Résultat gardé dans `<travail>/air/`.
+    À appeler hors des processus parallèles (les sondages de deux appels simultanés se réécriraient)."""
+    if grid == "user":
+        dst = work / "usergrid" / f"{profile}_air"
+        usergrid.make_profile(profile_dir, dst)
+        profile_dir = dst
+    key = render_key(engine_bin, profile_dir, grid)
+    cached = work / "air" / f"{profile}_{grid}_{key}.json"
+    if cached.is_file():
+        return int(json.loads(cached.read_text(encoding="utf-8"))["bars"])
+    for probe in AIR_PROBE_BARS:
+        run = ec.run_engine(engine_bin, engine_dir, profile_dir, 1, probe, work / "air-probe" / key, f"{profile}_{grid}")
+        bars = air_from_truth(json.loads(run.truth.read_text(encoding="utf-8")))
+        if bars:
+            cached.parent.mkdir(parents=True, exist_ok=True)
+            cached.write_text(json.dumps({"bars": bars}), encoding="utf-8")
+            return bars
+    raise RuntimeError(f"{profile} ({grid}) : aucune fin d'air dans les {AIR_PROBE_BARS[-1]} premières mesures de la vérité terrain")
+
+
+def bars_arg(text: str) -> int | str:
+    return text if text == "air" else int(text)
+
+
+def resolve_bars(requested: int | str, profile: str, grid: str, profile_dir: Path, engine_bin: Path, engine_dir: Path, work: Path) -> int:
+    """`--bars` : un nombre de mesures, ou `air` (longueur d'un air complet du profil sous cette grille, `air_bars`)."""
+    return requested if isinstance(requested, int) else air_bars(profile, grid, profile_dir, engine_bin, engine_dir, work)
+
+
+def render_runs(profile: str, variants: Variants, grid: str, profile_dir: Path, engine_bin: Path, engine_dir: Path, seeds: int,
+                bars: int, work: Path) -> list[ec.Run]:
+    """Graines 1 à `seeds` du profil (variantes imposées, grille donnée), rendues ou lues du cache. Erreur d'export : `RuntimeError`."""
     tag = f"{profile}{'__' + variant_name(variants) if variants else ''}_{grid}"
     if grid == "user":
         dst = work / "usergrid" / tag   # un dossier par tâche : des tâches parallèles du même profil ne se réécrivent pas
         usergrid.make_profile(profile_dir, dst)
         profile_dir = dst
-    key = cache_key(engine_bin, profile_dir, grid, seeds, bars, variants)
+    key = render_key(engine_bin, profile_dir, grid, variants)
+    return [ec.run_engine(engine_bin, engine_dir, profile_dir, seed, bars, work / "runs" / key, tag, variants=variants)
+            for seed in range(1, seeds + 1)]
+
+
+def measure_job(args: tuple) -> tuple[str, Variants, str, dict[str, Any]]:
+    """Processus fils : rend et mesure un profil (avec ses variantes imposées) sous une grille ; renvoie résumé,
+    compteurs, tempos, infos. Résultat en cache (`<travail>/measured/`) tant que binaire, profil, variantes
+    et code de mesure sont inchangés ; les MIDI sont rangés par l'empreinte du rendu (un binaire recompilé ne réutilise
+    jamais d'ancien MIDI). Un export refusé avec des variantes imposées renvoie `{"error": message}` ; sans variante,
+    l'erreur remonte."""
+    profile, variants, grid, profile_dir, style, engine_bin, engine_dir, seeds, bars, work = args
+    engine_bin, engine_dir, work, profile_dir = Path(engine_bin), Path(engine_dir), Path(work), Path(profile_dir)
+    tag = f"{profile}{'__' + variant_name(variants) if variants else ''}_{grid}"
+    used_dir = work / "usergrid" / tag if grid == "user" else profile_dir
+    if grid == "user":
+        usergrid.make_profile(profile_dir, used_dir)
+    key = cache_key(engine_bin, used_dir, grid, seeds, bars, variants)
     cached = work / "measured" / f"{tag}_{key}.json"
     if cached.is_file():
         return profile, variants, grid, json.loads(cached.read_text(encoding="utf-8"))
     try:
-        runs = [ec.run_engine(engine_bin, engine_dir, profile_dir, seed, bars, work / "runs" / key, tag, variants=variants)
-                for seed in range(1, seeds + 1)]
+        runs = render_runs(profile, variants, grid, profile_dir, engine_bin, engine_dir, seeds, bars, work)
     except RuntimeError as exc:
         if not variants:
             raise
@@ -354,12 +436,19 @@ def detail_text(d: dict[str, Any]) -> str:
     return f"écart moyen {fr(d['distance'])} vs {d['nearest_source']} ; plus grands écarts : {bins}"
 
 
+def bars_text(meta: dict[str, Any]) -> str:
+    if meta["bars"] != "air":
+        return f"{meta['bars']} mesures"
+    by_grid = meta["bars_by_grid"]
+    return "un air complet (" + ", ".join(f"{k} : {n} mesures" for k, n in sorted(by_grid.items())) + ")"
+
+
 def render_readme(styles: dict[str, dict[str, Any]], meta: dict[str, Any], sub: dict[str, Any] | None = None) -> str:
     out: list[str] = []
     w = out.append
     w("# Distance du généré à la banque de référence (021, L3)\n")
     w(f"Moteur `{meta['engine']['commit']}` (`TUNING_VERSION` {meta['engine']['tuning_version']}), "
-      f"{meta['seeds']} graines × {meta['bars']} mesures par profil, hors ligne et sans audio ; banque : `{meta['refs']}` "
+      f"{meta['seeds']} graines × {bars_text(meta)} par profil, hors ligne et sans audio ; banque : `{meta['refs']}` "
       f"({', '.join(sorted({r['version'] for r in meta['ref_versions'].values()}))}). "
       "Lecture, constats et recommandations : [`LECTURE.md`](LECTURE.md).\n")
     if meta.get("note"):
@@ -557,7 +646,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--engine-bin", type=Path, default=None, help="harmonium-cli compilé (défaut : <moteur>/target/release/harmonium-cli)")
     ap.add_argument("--profiles-dir", type=Path, default=None, help="défaut : <moteur>/profiles")
     ap.add_argument("--seeds", type=int, default=16)
-    ap.add_argument("--bars", type=int, default=48)
+    ap.add_argument("--bars", type=bars_arg, default=48, help="mesures par graine, ou `air` : un air complet du profil, mesuré sur le moteur (défaut : 48)")
     ap.add_argument("--work-dir", type=Path, default=Path("target/styles_distance"))
     ap.add_argument("--out", type=Path, default=Path("references/styles-distance"))
     ap.add_argument("--only", action="append", help="référence(s) à traiter, par nom de fichier sans .json (défaut : toute la banque)")
@@ -585,13 +674,10 @@ def main(argv: list[str] | None = None) -> int:
     scales = ed.compute_scales(list(base_all.values()))
     work = args.work_dir.resolve()
 
-    wanted: dict[tuple[str, Variants], str] = {}   # (profil, variantes) → nom de style passé aux accumulateurs
-    for style, ref in base.items():
-        wanted.setdefault((ref["profile"], ()), style)
-    for stem, (ref, variants) in subs.items():
-        wanted.setdefault((ref["profile"], variants), stem)
-        wanted.setdefault((ref["profile"], ()), next((s for s, r in base_all.items() if r["profile"] == ref["profile"]), stem))
-    jobs = [(prof, variants, grid, str(profiles_dir / prof), style, str(engine_bin), str(engine_dir), args.seeds, args.bars, str(work))
+    wanted = wanted_styles(base, subs, base_all)
+    bars_of = {(prof, grid): resolve_bars(args.bars, prof, grid, profiles_dir / prof, engine_bin, engine_dir, work)
+               for prof in sorted({p for p, _ in wanted}) for grid in GRIDS}
+    jobs = [(prof, variants, grid, str(profiles_dir / prof), style, str(engine_bin), str(engine_dir), args.seeds, bars_of[(prof, grid)], str(work))
             for (prof, variants), style in wanted.items() for grid in GRIDS]
     measured: dict[tuple[str, Variants, str], Any] = {}
     errors: dict[tuple[str, Variants], str] = {}
@@ -606,7 +692,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"mesuré : {label}", flush=True)
 
     check_chords_parsed(measured)
-    meta = {"engine": engine_meta(engine_dir, engine_bin), "seeds": args.seeds, "bars": args.bars,
+    meta = {"engine": engine_meta(engine_dir, engine_bin), "seeds": args.seeds, "bars": args.bars, "bars_by_grid": {f"{p}/{g}": n for (p, g), n in bars_of.items()},
             "refs": str(args.refs), "note": args.note_file.read_text(encoding="utf-8").strip() if args.note_file else None, "scale_note": "échelles tirées des références de profil de la banque (voir `scales`)",
             "ref_versions": {s: {"version": r.get("version", "?")} for s, r in refs_all.items()}}
     args.out.mkdir(parents=True, exist_ok=True)
