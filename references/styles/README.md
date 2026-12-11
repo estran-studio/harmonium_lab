@@ -13,6 +13,10 @@ distincts, confiance). Effectifs avant/après, règle de classement, rejets, acc
 manuel et limites : [`banque.md`](banque.md). Règle en données : `src/harmonium_lab/styles/bank/rules.json`.
 Journal par pièce : `corpus/<source>/classification.jsonl` ; synthèse : `bank/summary.json`. Les onze styles ajoutés n'ont pas de champ `profile` (pas de profil moteur) : le banc `styles-distance` ne les reprend donc pas.
 
+## 021/R1 — correctif de la grosse caisse GM 35 et du tom GM 41
+
+Tous les JSON de ce dossier (24 styles, `afrocuban_*`, `country_*`, `country-motifs.json`) ont été **remesurés** après le correctif de `measure.drum_role` (`c59d2c4`) : la grosse caisse GM 35 et le tom GM 41 n'étaient pas comptés, si bien que les sources General MIDI (Groove2Groove, Lakh, XMIDI, PDMX, Dubroom, RWC, archives MIDI) semblaient sans grosse caisse. Seuls les blocs `drums` et `sync` des sources GM changent ; les valeurs de batterie d'avant ne sont plus à citer. Avant / après par style × source, cause et conséquences pour les profils du moteur : [`correctif-batterie-gm.md`](correctif-batterie-gm.md).
+
 ## Reproduire (dans le worktree du labo)
 
 ```sh
