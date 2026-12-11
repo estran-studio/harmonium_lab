@@ -7,13 +7,14 @@ reprenables de `corpus/<source>/raw/shards/`), réparties **par tempo de la piè
 
 | classe       | tempo (BPM) | variante moteur `sous_style` |
 |--------------|-------------|------------------------------|
-| `slow`       | < 120       | `slow`                       |
+| `slow`       | 90 à < 120  | `slow`                       |
 | `medium`     | 120 à < 145 | `medium`                     |
 | `medium_up`  | 145 à < 190 | `medium_up`                  |
 | `up_tempo`   | ≥ 190       | `up_tempo`                   |
 
 Bornes = celles des classes de tempo du profil (B1 : lent 100-118, medium 122-142, medium-up 148-186, up 192-265), prises à
-mi-chemin des plages de graine. Tempo de la pièce : celui du fichier (JTD, WJazzD : tempo moyen annoté ; MIDI : tempo du fichier),
+mi-chemin des plages de graine ; sous 90 BPM (plage du profil : 90 à 285) la pièce est hors profil (`wjazzd_ballad` : 44 à 84 BPM) et
+n'entre dans aucune classe (WJazzD en compte 29 ; ils tiraient la médiane de la classe lente à 82 BPM). Tempo de la pièce : celui du fichier (JTD, WJazzD : tempo moyen annoté ; MIDI : tempo du fichier),
 tempo NOMINAL du style pour Groove2Groove (les fichiers y sont rendus à 120 BPM). **XMIDI est écartée** : son tempo vaut 119-120
 presque partout (valeur par défaut des fichiers), il ne sépare aucune classe. Les sources restent séparées (`sources.<id>`),
 jamais sommées ; seules des statistiques agrégées sortent (principe VII).
@@ -41,7 +42,7 @@ VERSION = "G3-021-1"
 OUT = ROOT / "references" / "styles"
 #: (nom, borne basse incluse, borne haute exclue) en BPM.
 CLASSES: list[tuple[str, float, float]] = [
-    ("slow", 0.0, 120.0),
+    ("slow", 90.0, 120.0),
     ("medium", 120.0, 145.0),
     ("medium_up", 145.0, 190.0),
     ("up_tempo", 190.0, 10_000.0),
@@ -51,8 +52,9 @@ EXCLUDED = {"xmidi": "tempo 119-120 presque partout (défaut des fichiers) : ne 
 SOURCE_ORDER = ("wjazzd", "filobass", "jtd", "gmd", "rwc", "guitarset", "mckenzie", "groove2groove", "lmd", "pdmx")
 
 
-def class_of(bpm: float) -> str:
-    return next(n for n, lo, hi in CLASSES if lo <= bpm < hi)
+def class_of(bpm: float) -> str | None:
+    """Classe du tempo, `None` sous la plage du profil (90 BPM)."""
+    return next((n for n, lo, hi in CLASSES if lo <= bpm < hi), None)
 
 
 def source_pieces(source: str, workers: int) -> Iterable[Piece]:
@@ -119,6 +121,9 @@ def main() -> None:
                 continue
             prepare(source, p)
             cls = class_of(p.bpm)
+            if cls is None:
+                counts[source]["sous_90_bpm"] += 1
+                continue
             group = f"{source}:jazz" if proxy else source
             accs[cls][group].add(p)
             counts[source][cls] += 1

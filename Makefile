@@ -434,7 +434,7 @@ country-measures: setup ## 021/N1 : statistiques par sous-groupe country
 
 # ── Phase 021, G3 : références de `wjazzd_swing` par classe de tempo (references/styles/swing_<classe>.json, swing-classes-tempo.json) ──
 # make swing-measures   répartit les pièces classées `swing` de la banque (mêmes sources que swing.json, XMIDI écartée : tempo par défaut)
-#   en quatre classes de tempo (slow < 120, medium < 145, medium_up < 190, up_tempo) et les mesure (S1) ; chaque référence porte
+#   en quatre classes de tempo (slow 90 à < 120, medium < 145, medium_up < 190, up_tempo) et les mesure (S1) ; chaque référence porte
 #   `engine_variants = {sous_style: <classe>}` : `make styles-distance` la compare à des graines rendues avec `--force-variant`.
 #   Reprend les tranches de L2 (corpus/<source>/raw/shards/) ; aucun MIDI n'est versionné.
 .PHONY: swing-measures
