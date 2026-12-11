@@ -794,8 +794,14 @@ DRUM_ROLES = (
 )
 
 
+GM_ROLE_EXTRA = {35: "kick", 41: "tom_low"}
+"""General MIDI que la table Roland du GMD (`PITCH_ROLE`) ne connaît pas : 35 (Acoustic Bass Drum) est la grosse caisse
+de toutes les sources GM (Band-in-a-Box, Lakh, Dubroom, RWC : 021/G4 a trouvé des pièces sans aucune grosse caisse mesurée
+alors qu'elles en jouaient en 35) ; 41 (Low Floor Tom) est un tom. Le GMD ne joue ni l'un ni l'autre : ses mesures sont inchangées."""
+
+
 def drum_role(pitch: int) -> str | None:
-    role = fine_role(pitch)
+    role = fine_role(pitch) or GM_ROLE_EXTRA.get(pitch)
     if role is None:
         return None
     return "tom" if role.startswith("tom") else role
