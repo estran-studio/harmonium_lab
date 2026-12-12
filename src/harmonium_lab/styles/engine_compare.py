@@ -164,7 +164,7 @@ def piece_from_run(run: Run, style: str) -> tuple[Piece, dict[str, Any]]:
     total_drum = sum(1 for n in notes(CH_DRUMS))
     info = {"chords_unparsed": sum(skipped.values()), "chords_unparsed_qualities": dict(skipped), "drum_hits": total_drum,
             "unmapped_hits": sum(unmapped.values()), "unmapped_pitches": dict(unmapped),
-            "bpm": bpm, "feel": piece.feel}
+            "bpm": bpm, "feel": piece.feel, "session": {g["group"]: g["name"] for g in first.get("session", [])}}
     return piece, info
 
 

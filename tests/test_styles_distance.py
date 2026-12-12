@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 import mido
+import pytest
 
 from harmonium_lab.styles import engine_compare as ec
 from harmonium_lab.styles import engine_distance as ed
@@ -271,3 +272,75 @@ def test_harmony_layer_distance_between_identical_summaries_is_zero() -> None:
     assert same["layers"]["harmony"]["distance"] == 0.0
     assert off["layers"]["harmony"]["distance"] > 0.0
     assert same["layers"]["bass"]["distance"] is None                  # les autres couches ne sont pas inventées
+
+
+# ── Un air complet (021/L5b) ───────────────────────────────────────────────────────────────────
+
+def _tune_truth(bars: int, air: int | None, first_bar: int = 1) -> dict:
+    return {"measures": [{"bar": first_bar + i, "measure": {"position": {"tune_index": 0 if air is None or i < air else 1}}} for i in range(bars)]}
+
+
+def test_air_from_truth_reads_the_first_change_of_tune() -> None:
+    assert er.air_from_truth(_tune_truth(299, 176)) == 176
+    assert er.air_from_truth(_tune_truth(120, 80)) == 80
+    assert er.air_from_truth(_tune_truth(50, 8, first_bar=5)) == 8
+    assert er.air_from_truth(_tune_truth(60, None)) is None       # l'export s'arrête avant la fin du premier air
+
+
+def _air_engine(tmp_path: Path, air: int | None) -> Path:
+    """Faux moteur : la vérité terrain publie 1,5 × `--bars` mesures, l'air change de `tune_index` après `air` mesures."""
+    script = tmp_path / "fake-air"
+    script.write_text("#!/usr/bin/env python3\nimport json, sys\na = sys.argv\n"
+                      "bars = int(a[a.index('--bars') + 1])\n"
+                      "open(a[a.index('--record-midi') + 1], 'wb').close()\n"
+                      "open(sys.argv[0] + '.calls', 'a').write(f'{bars}\\n')\n"
+                      f"air = {air!r}\n"
+                      "n = int(bars * 1.5)\n"
+                      "json.dump({'measures': [{'bar': i, 'measure': {'position': {'tune_index': 0 if air is None or i <= air else 1}}} for i in range(1, n + 1)]},\n"
+                      "          open(a[a.index('--record-truth') + 1], 'w'))\n", encoding="utf-8")
+    script.chmod(0o755)
+    return script
+
+
+def test_air_bars_probes_wider_until_the_tune_changes_and_remembers(tmp_path: Path) -> None:
+    engine = _air_engine(tmp_path, 100)
+    profile = tmp_path / "profiles" / "p"
+    profile.mkdir(parents=True)
+    (profile / "profile.toml").write_text("x = 1\n")
+    work = tmp_path / "work"
+    assert er.air_bars("p", "default", profile, engine, tmp_path, work) == 100
+    assert (tmp_path / "fake-air.calls").read_text().split() == ["64", "256"]     # 64 mesures ne montrent pas la fin de l'air
+    assert er.air_bars("p", "default", profile, engine, tmp_path, work) == 100
+    assert (tmp_path / "fake-air.calls").read_text().split() == ["64", "256"]     # relu du cache : aucun nouveau sondage
+    (profile / "profile.toml").write_text("x = 2\n")                              # un autre profil : nouvelle mesure
+    er.air_bars("p", "default", profile, engine, tmp_path, work)
+    assert (tmp_path / "fake-air.calls").read_text().split() == ["64", "256", "64", "256"]
+
+
+def test_air_bars_fails_loudly_when_the_tune_never_ends(tmp_path: Path) -> None:
+    engine = _air_engine(tmp_path, None)
+    profile = tmp_path / "profiles" / "p"
+    profile.mkdir(parents=True)
+    (profile / "profile.toml").write_text("x = 1\n")
+    with pytest.raises(RuntimeError, match="aucune fin d'air"):
+        er.air_bars("p", "default", profile, engine, tmp_path, tmp_path / "work")
+
+
+def test_bars_argument_is_a_number_or_air() -> None:
+    assert er.bars_arg("48") == 48 and er.bars_arg("air") == "air"
+    assert er.resolve_bars(48, "p", "default", Path("."), Path("."), Path("."), Path(".")) == 48
+
+
+def test_render_key_ignores_seed_count_and_measure_code_but_not_profile_or_variant(tmp_path: Path) -> None:
+    binary = tmp_path / "bin"
+    binary.write_bytes(b"x")
+    profile = tmp_path / "p"
+    profile.mkdir()
+    (profile / "profile.toml").write_text("a = 1\n")
+    base = er.render_key(binary, profile, "default")
+    assert base == er.render_key(binary, profile, "default")
+    assert base != er.render_key(binary, profile, "default", (("sous_style", "son"),))
+    assert base != er.render_key(binary, profile, "user")
+    assert er.cache_key(binary, profile, "default", 16, 48) != er.cache_key(binary, profile, "default", 32, 48)   # la mesure en dépend
+    (profile / "profile.toml").write_text("a = 2\n")
+    assert base != er.render_key(binary, profile, "default")

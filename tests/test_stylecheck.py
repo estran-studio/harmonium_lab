@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 from harmonium_lab import stylecheck as sc
@@ -12,11 +13,25 @@ from harmonium_lab import stylecheck as sc
 
 # ── Rapports factices ──────────────────────────────────────────────────────────────────────────
 
+DRAWS = 100
+
+
+def normal(seed: int, sd: float, n: int = DRAWS) -> list[float]:
+    return [float(x) for x in np.random.default_rng(seed).normal(0.0, sd, n)]
+
+
 def l3_scope(default: dict[str, float | None], user: dict[str, float | None] | None = None, variants: dict | None = None,
-             error: str | None = None) -> dict:
+             error: str | None = None, *, sd: float = 0.005, seed: int = 0, bars: int = 80) -> dict:
+    """Un rapport L3 factice. `boot` : la valeur de chaque couche plus un bruit de `sd` propre à (`seed`, couche) : deux rapports de
+    même `seed` rejouent les mêmes graines (bruit identique, delta sans bruit) ; des `seed` différentes, un bruit indépendant.
+    `aa` : écarts de deux moitiés de la base, d'écart type `2 * sd`."""
     def grid(layers: dict[str, float | None]) -> dict:
         present = [v for v in layers.values() if v is not None]
-        return {"mean": sum(present) / len(present) if present else None, "layers": layers}
+        mean = sum(present) / len(present) if present else None
+        boot = {l: [v + n for n in normal(seed * 1000 + i, sd)] for i, (l, v) in enumerate(sorted(layers.items())) if v is not None}
+        boot["mean"] = [float(np.mean(draw)) for draw in zip(*boot.values())] if boot else []
+        aa = {l: normal(seed * 1000 + 500 + i, 2 * sd, 40) for i, l in enumerate([*sorted(boot)])}
+        return {"mean": mean, "layers": layers, "bars": bars, "boot": boot, "aa": aa}
     grids = {} if error else {"default": grid(default), **({"user": grid(user)} if user else {})}
     return {"variants": variants, "error": error, "grids": grids}
 
@@ -125,6 +140,90 @@ def test_l3_scope_missing_from_the_base_is_without_base() -> None:
     assert verdicts(result, scope="afrocuban_mambo") == ["sans base"]
 
 
+# Règle de bruit (021/L5b) : un écart de plus de 0,05 n'échoue que si l'intervalle à 90 % du delta exclut zéro.
+
+def drums(value: float, **kw: float) -> dict:
+    return report(l3(afrocuban=l3_scope({**LAYERS, "drums": value}, **kw)))
+
+
+def test_l3_noise_alone_passes_even_beyond_the_tolerance() -> None:
+    # +0,07 sur la batterie, mais avec 16 graines les distances bougent de ±0,05 d'un tirage à l'autre : IC90 [-0,02 ; +0,16]
+    base, cand = drums(0.50, sd=0.05, seed=1), drums(0.57, sd=0.05, seed=2)
+    result = sc.compare(base, cand)
+    row = next(r for r in result["rows"] if r["metric"] == "drums")
+    assert result["ok"] and row["verdict"] == "passe" and not row["blocking"]
+    assert row["delta"] == 0.07 and row["ci"][0] < 0 < row["ci"][1]
+    assert "dans le bruit" in row["note"]
+
+
+def test_l3_real_degradation_fails_when_the_interval_excludes_zero() -> None:
+    base, cand = drums(0.50, sd=0.01, seed=1), drums(0.60, sd=0.01, seed=2)
+    result = sc.compare(base, cand)
+    row = next(r for r in result["rows"] if r["metric"] == "drums")
+    assert not result["ok"] and row["verdict"] == "échoue" and row["blocking"]
+    assert 0 < row["ci"][0] < 0.10 < row["ci"][1]
+    assert "exclut zéro" in row["note"]
+
+
+def test_l3_a_certain_degradation_below_the_tolerance_still_passes() -> None:
+    base, cand = drums(0.50, sd=0.001, seed=1), drums(0.54, sd=0.001, seed=2)
+    result = sc.compare(base, cand)
+    row = next(r for r in result["rows"] if r["metric"] == "drums")
+    assert result["ok"] and row["verdict"] == "passe" and row["ci"][0] > 0
+
+
+def test_l3_the_same_degradation_is_noise_with_few_seeds_and_a_failure_with_many() -> None:
+    # même delta (+0,08), même loi ; seule la dispersion des tirages change (peu / beaucoup de graines)
+    few = sc.compare(drums(0.50, sd=0.06, seed=1), drums(0.58, sd=0.06, seed=2))
+    many = sc.compare(drums(0.50, sd=0.01, seed=1), drums(0.58, sd=0.01, seed=2))
+    assert few["ok"] and not many["ok"]
+
+
+def test_l3_without_draws_a_degradation_beyond_the_tolerance_blocks() -> None:
+    def bare(drums_value: float) -> dict:
+        scope = l3_scope({**LAYERS, "drums": drums_value})
+        for g in scope["grids"].values():
+            del g["boot"], g["aa"]
+        return report(l3(afrocuban=scope))
+    result = sc.compare(bare(0.50), bare(0.56))
+    row = next(r for r in result["rows"] if r["metric"] == "drums")
+    assert not result["ok"] and row["ci"] is None and "pas d'intervalle" in row["note"]
+    assert sc.compare(bare(0.50), bare(0.54))["ok"]
+
+
+def test_l3_noise_never_excuses_a_layer_when_another_is_judged_alone() -> None:
+    base = report(l3(afrocuban=l3_scope(LAYERS, sd=0.05, seed=1)))
+    cand = report(l3(afrocuban=l3_scope({**LAYERS, "bass": 0.50, "comp": 0.48}, sd=0.05, seed=2)))   # bass +0,20 : au-delà du bruit
+    result = sc.compare(base, cand)
+    assert verdicts(result, metric="bass") == ["échoue"]
+    assert verdicts(result, metric="comp") == ["passe"]
+
+
+def test_delta_interval_is_deterministic_recentred_and_checks_its_inputs() -> None:
+    base, cand = normal(1, 0.02), normal(2, 0.02)
+    lo, hi = sc.delta_interval(0.07, base, cand)
+    assert (lo, hi) == sc.delta_interval(0.07, base, cand)
+    assert lo < 0.07 < hi and 0.04 < hi - lo < 0.2
+    shifted = sc.delta_interval(0.07, [x + 0.3 for x in base], [x + 0.3 for x in cand])   # un biais commun ne décale rien
+    assert shifted == (lo, hi)
+    assert sc.delta_interval(0.07, [float("nan")] * 50, cand[:50]) is None            # tirages inexploitables
+    assert sc.delta_interval(0.07, base[:10], cand[:10]) is None                       # moins de MIN_DRAWS
+    with pytest.raises(ValueError, match="incompatibles"):
+        sc.delta_interval(0.07, base, cand[:-1])
+
+
+def test_aa_floor_is_the_root_mean_square_of_half_to_half_differences() -> None:
+    assert sc.aa_floor([0.03, -0.03, 0.03, -0.03]) == 0.03
+    assert sc.aa_floor([0.01, None, -0.01]) == 0.01
+    assert sc.aa_floor([None]) is None and sc.aa_floor([]) is None
+
+
+def test_compare_reports_the_highest_noise_floor_of_the_layers() -> None:
+    rep = report(l3(afrocuban=l3_scope(LAYERS, LAYERS, sd=0.01)))
+    worst = sc.compare(rep, rep)["floor_max"]
+    assert worst["metric"] in LAYERS and 0.01 < worst["floor"] < 0.04
+
+
 # ── L4 ─────────────────────────────────────────────────────────────────────────────────────────
 
 def test_mean_interval_is_deterministic_and_contains_the_mean() -> None:
@@ -222,7 +321,8 @@ def test_plan_rejects_unknown_variant_and_empty_selection() -> None:
 def test_read_l3_normalises_engine_report_output(tmp_path: Path) -> None:
     def doc(style: str, variants: dict | None, dist: float) -> dict:
         grid = {"distance": dist, "layers": {l: {"distance": dist} for l in ("bass", "comp", "drums", "timing")}}
-        return {"style": style, "profile": "gmd_afrocuban", "engine_variants": variants, "grids": {"default": grid, "user": grid}}
+        return {"style": style, "profile": "gmd_afrocuban", "engine_variants": variants, "grids": {"default": grid, "user": grid},
+                "meta": {"bars_by_grid": {"gmd_afrocuban/default": 80, "gmd_afrocuban/user": 40}}}
     (tmp_path / "gmd_afrocuban.json").write_text(json.dumps(doc("afrocuban", None, 0.3)))
     (tmp_path / "gmd_afrocuban__son.json").write_text(json.dumps(doc("afrocuban_son", {"sous_style": "son"}, 0.4)))
     (tmp_path / "sous_styles.json").write_text(json.dumps({"failures": [
@@ -230,9 +330,28 @@ def test_read_l3_normalises_engine_report_output(tmp_path: Path) -> None:
     plan = sc.Plan("gmd_afrocuban", ("afrocuban", "afrocuban_son", "afrocuban_mambo", "afrocuban_bolero"), (), ())
     scopes = sc.read_l3(tmp_path, plan)["scopes"]
     assert scopes["afrocuban"]["grids"]["user"]["layers"]["drums"] == 0.3
+    assert (scopes["afrocuban"]["grids"]["default"]["bars"], scopes["afrocuban"]["grids"]["user"]["bars"]) == (80, 40)
     assert scopes["afrocuban_son"]["variants"] == {"sous_style": "son"}
     assert "force-variant" in scopes["afrocuban_mambo"]["error"]
     assert scopes["afrocuban_bolero"]["error"].startswith("non mesuré")
+
+
+def test_noise_jobs_group_the_references_that_share_the_same_seeds(tmp_path: Path) -> None:
+    refs = tmp_path / "refs"
+    refs.mkdir()
+    for stem, extra in {"afrocuban": {}, "afrocuban_son": {"sub_style": "son"}, "afrocuban_mambo": {"sub_style": "mambo"}}.items():
+        (refs / f"{stem}.json").write_text(json.dumps({"profile": "gmd_afrocuban", "sources": {}, **extra}))
+    scopes = {s: l3_scope(LAYERS, LAYERS, bars=80) for s in ("afrocuban", "afrocuban_son", "afrocuban_mambo")}
+    scopes["afrocuban_mambo"] = l3_scope({}, error="export refusé")
+    plan = sc.Plan("gmd_afrocuban", tuple(scopes), (), ())
+    side = sc.Side("candidat", tmp_path, tmp_path / "bin", tmp_path / "profiles")
+    jobs = sc.noise_jobs(side, plan, scopes, refs_dir=refs, work_dir=tmp_path / "w", seeds=32)
+    got = {(j[0], j[1], j[2]): (j[10], j[7], j[8]) for j in jobs}   # (profil, variantes, grille) → (références, graines, mesures)
+    assert got == {
+        ("gmd_afrocuban", (), "default"): (["afrocuban"], 32, 80), ("gmd_afrocuban", (), "user"): (["afrocuban"], 32, 80),
+        ("gmd_afrocuban", (("sous_style", "son"),), "default"): (["afrocuban_son"], 32, 80),
+        ("gmd_afrocuban", (("sous_style", "son"),), "user"): (["afrocuban_son"], 32, 80),
+    }   # le sous-style que le binaire refuse n'est pas rééchantillonné
 
 
 def test_render_lists_failures_first_and_decimal_commas() -> None:
@@ -241,11 +360,25 @@ def test_render_lists_failures_first_and_decimal_commas() -> None:
     result = sc.compare(base, cand)
     side = {"commit": "abc", "working_tree_dirty": False, "tuning_version": 38, "binary": "/b", "profiles_dir": "/p"}
     plan = sc.Plan("gmd_afrocuban", ("afrocuban",), ("gmd_afrocuban:son",), ((("sous_style", "son"),),))
-    text = sc.render(plan, result, {"candidat": side, "base": side, "params": {"l3": [16, 48], "l4": [16, 32]}}, cand["l3"]["scopes"])
+    text = sc.render(plan, result, {"candidat": side, "base": side, "params": {"l3": [16, "air"], "l4": [16, 32]}}, cand["l3"]["scopes"])
     assert text.startswith("# style-check `gmd_afrocuban` : **ÉCHOUE**")
     assert text.index("## Échecs") < text.index("## L3")
-    assert "| `afrocuban` | défaut | comping | 0,400 | 0,500 | +0,100 | **échoue** |" in text
+    assert "L3 16 graines × un air complet (défaut : 80 mesures)" in text
+    assert "| sous-style | grille | couche | avant | après | delta | IC90 du delta | plancher A/A | verdict |" in text
+    assert "| `afrocuban` | défaut | comping | 0,400 | 0,500 | +0,100 | [+0,100 ; +0,100] | 0,0" in text
+    assert "**échoue** (dégradation > 0,05, IC90 [+0,100 ; +0,100] exclut zéro)" in text
     assert "**échoue**" in text.split("## L4")[1]
+
+
+def test_render_flags_a_noise_floor_above_the_target() -> None:
+    rep = report(l3(afrocuban=l3_scope(LAYERS, sd=0.05)))    # plancher A/A ≈ 0,10
+    result = sc.compare(rep, rep)
+    side = {"commit": "abc", "working_tree_dirty": False, "tuning_version": 38, "binary": "/b", "profiles_dir": "/p"}
+    text = sc.render(sc.Plan("gmd_afrocuban", ("afrocuban",), (), ()), result,
+                     {"candidat": side, "base": side, "params": {"l3": [16, 48], "l4": [16, 32]}}, rep["l3"]["scopes"])
+    assert "L3 16 graines × 48 mesures" in text
+    assert "**au-dessus de 0,03**" in text
+    assert "(> 0,03)" in text
 
 
 # ── Base : extraction du moteur et caches partagés ─────────────────────────────────────────────
