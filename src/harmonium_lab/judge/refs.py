@@ -73,9 +73,27 @@ def _l2_rows(style: str, min_conf: float) -> list[RefRow]:
     return rows
 
 
+def _country_sub_rows(sub: str) -> list[RefRow]:
+    """Pièces Groove2Groove d'un sous-groupe country (021/N1, P4) : celles que L2 a acceptées dans `country_bluegrass`, dont le style
+    d'éditeur est dans `biab_styles` de `references/styles/country_<sous-groupe>_straight.json`. Aucun seuil de confiance : le groupe
+    est défini par le nom du style de l'éditeur, non par le vote de L2 (la confiance de C_VINCE est 0,60, celle de C_VINCE2 0,96)."""
+    names = set(json.loads((ROOT / "references" / "styles" / f"country_{sub}_straight.json").read_text(encoding="utf-8"))["biab_styles"])
+    rows = []
+    for line in (ROOT / "corpus" / "groove2groove" / "classification.jsonl").read_text(encoding="utf-8").splitlines():
+        r = json.loads(line)
+        if r.get("reason") != "accepted" or r.get("style") != "country_bluegrass" or r.get("meter") != "4/4" or r.get("feel") != "straight":
+            continue
+        style = r["id"].split("/")[1].rsplit("_", 1)[0]
+        if style in names:
+            rows.append(RefRow("groove2groove", r["id"], style, float(r["confidence"])))
+    return rows
+
+
 def candidates(target: Target) -> list[RefRow]:
     if target.ref_label.startswith("afrocuban:"):
         return _l1_rows(target.ref_label.split(":", 1)[1])
+    if target.ref_label.startswith("country_sub:"):
+        return _country_sub_rows(target.ref_label.split(":", 1)[1])
     rows = _l2_rows(target.ref_label, MIN_CONFIDENCE)
     if len({r.source for r in rows}) < 2 or len(rows) < 8:  # banque trop étroite : on descend le seuil, et on le dit
         rows = _l2_rows(target.ref_label, FALLBACK_CONFIDENCE)

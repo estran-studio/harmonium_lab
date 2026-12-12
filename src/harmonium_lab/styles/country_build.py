@@ -49,7 +49,17 @@ GROUPS: list[tuple[str, tuple[str, ...]]] = [
 
 
 #: Sous-groupe de la banque → variante `sous_style` du profil moteur (groupes à feel droit seulement : le profil est en 16 pas).
-ENGINE_VARIANT = {"bluegrass": "bluegrass", "boom_chick": "train_beat", "ballad": "ballad", "classic": "two_step", "contemporary": "contemporary"}
+ENGINE_VARIANT = {"bluegrass": "bluegrass", "train_beat": "train_beat", "ballad": "ballad", "classic": "two_step", "contemporary": "contemporary"}
+
+#: Groupes transversaux (021/P4) : un style d'éditeur y entre par son NOM LONG (« Vince - Medium Tempo Train Beat »), en plus de son
+#: groupe de genre (un style peut être dans les deux : le groupe de genre, donc les références `classic` et `contemporary`, ne bouge pas).
+#: Règle : l'éditeur écrit lui-même « train beat » dans le nom du style. `boom_chick` (genre de l'éditeur : Chet Atkins, Judds,
+#: « Contemporary Country Brushes ») n'est PAS un train beat (aucune caisse claire en doubles croches) : il reste une référence sans profil.
+OVERLAYS: list[tuple[str, tuple[str, ...]]] = [("train_beat", ("train beat", "train-beat"))]
+OVERLAY_VERSION = "P4-021-1"
+#: Styles d'éditeur distincts qui doivent porter un motif d'une mesure pour qu'il soit retenu : 2 (règle de N1), sauf le groupe
+#: `train_beat`, qui n'a que deux styles aux motifs de batterie différents (caisse claire en doubles croches ou en croches) : 1.
+MIN_STYLES = {"train_beat": 1}
 
 
 def sub_group(genres: set[str]) -> str:
@@ -57,6 +67,11 @@ def sub_group(genres: set[str]) -> str:
         if any(w in genres for w in words):
             return name
     return "autre"
+
+
+def overlays_of(row: dict[str, str]) -> list[str]:
+    name = row["Long Name"].lower()
+    return [group for group, words in OVERLAYS if any(w in name for w in words)]
 
 
 def style_genres(row: dict[str, str]) -> set[str]:
@@ -160,7 +175,7 @@ class Motifs:
                     for vs in by_step.values():
                         e["vel"][role].extend(v for v in vs if v)
 
-    def summary(self, top: int = 14) -> dict[str, Any]:
+    def summary(self, top: int = 14, min_styles: int = 2) -> dict[str, Any]:
         def mean(xs: list[float]) -> float | None:
             return round(sum(xs) / len(xs), 1) if xs else None
 
@@ -177,7 +192,7 @@ class Motifs:
                 },
             }
             for pat, e in sorted(self.bass.items(), key=lambda kv: -kv[1]["n"])
-            if len(e["who"]) >= 2
+            if len(e["who"]) >= min_styles
         ][:top]
         total = max(1, self.bars["comp"])
         out["comp"] = [
@@ -189,14 +204,14 @@ class Motifs:
                 },
             }
             for pat, e in sorted(self.comp.items(), key=lambda kv: -kv[1]["n"])
-            if len(e["who"]) >= 2
+            if len(e["who"]) >= min_styles
         ][:top]
         total = max(1, self.bars["drums"])
         out["drums"] = [
             {"pattern": pat, "bars": e["n"], "share": round(e["n"] / total, 4), "styles": len(e["who"]),
              "vel": {r: mean(v) for r, v in sorted(e["vel"].items())}}
             for pat, e in sorted(self.drum.items(), key=lambda kv: -kv[1]["n"])
-            if len(e["who"]) >= 2
+            if len(e["who"]) >= min_styles
         ][:top]
         return out
 
@@ -208,6 +223,7 @@ def main() -> None:
     archive = open_verified(ROOT / "corpus" / "groove2groove" / "raw" / s1.SOURCES["groove2groove"]["archive"], G2G_SHA256)
     table = read_table(archive)
     group_of = classified_styles(table)
+    overlay_of = {b: overlays_of(table[b]) for b in group_of}
     accs: dict[str, s1.Acc] = defaultdict(s1.Acc)
     motifs: dict[str, Motifs] = defaultdict(Motifs)
     feel_of: dict[str, str] = {}
@@ -218,11 +234,12 @@ def main() -> None:
         biab = p.notes.get("biab_style", "")
         if STYLE not in p.styles or biab not in group_of:
             continue
-        key = f"{group_of[biab]}:{p.feel}"
-        accs[key].add(p)
-        motifs[key].add(p)
-        pieces_of[key].add(biab)
-        feel_of[key] = p.feel or ""
+        for group in [group_of[biab], *overlay_of[biab]]:
+            key = f"{group}:{p.feel}"
+            accs[key].add(p)
+            motifs[key].add(p)
+            pieces_of[key].add(biab)
+            feel_of[key] = p.feel or ""
     summary: dict[str, Any] = {}
     for key, acc in sorted(accs.items()):
         sub, feel = key.split(":")
@@ -248,12 +265,17 @@ def main() -> None:
                 "min": tempos[0],
                 "max": tempos[-1],
             },
-            "version": VERSION,
+            "version": OVERLAY_VERSION if sub in dict(OVERLAYS) else VERSION,
             "limits": [
                 "Band-in-a-Box : motifs d'arrangeur d'un seul éditeur, pas un jeu humain ; tempo = tempo nominal du style",
                 "une seule source (groove2groove), `juste` au mieux ; les sous-groupes à feel ternaire n'ont pas de profil (D1 : autre nombre de pas)",
             ],
         }
+        if sub in dict(OVERLAYS):
+            data["limits"].append(
+                "groupe transversal (P4) : styles dont le nom long de l'éditeur dit « train beat » ET classés `country_bluegrass` par L2 ; "
+                "`NR_DIRK+` (« Train-Beat Nashville Rock ») est classé `rock` par L2 : exclu ; la moitié des pièces ont une confiance de 0,60 (genre de l'éditeur seul)"
+            )
         if feel == "straight" and sub in ENGINE_VARIANT:
             # Référence de sous-style : comparée à des graines rendues avec `--force-variant sous_style=<nom>` (moteur 021/M1 ou plus
             # récent) ; sans cette option le banc la signale en échec (code 3) sans arrêter les autres références.
@@ -265,7 +287,7 @@ def main() -> None:
             "pieces": stat.get("bass", {}).get("pieces"),
             "tempo_nominal": data["tempo_nominal"],
         }
-    write_json(OUT / "country-motifs.json", {"version": VERSION, "note": "motifs d'une mesure de 16 pas vus dans au moins 2 styles Band-in-a-Box ; part = part des mesures du groupe", "groupes": {k: v.summary() for k, v in sorted(motifs.items())}})
+    write_json(OUT / "country-motifs.json", {"version": VERSION, "note": "motifs d'une mesure de 16 pas vus dans au moins 2 styles Band-in-a-Box (1 pour `train_beat`, qui n'en compte que 2) ; part = part des mesures du groupe", "groupes": {k: v.summary(min_styles=MIN_STYLES.get(k.split(":")[0], 2)) for k, v in sorted(motifs.items())}})
     write_json(OUT / "country-sous-groupes.json", {"version": VERSION, "groupes": summary, "regle": [[n, list(w)] for n, w in GROUPS]})
     print(json.dumps(summary, ensure_ascii=False, indent=1))
 

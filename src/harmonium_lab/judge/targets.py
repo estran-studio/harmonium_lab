@@ -62,6 +62,17 @@ TARGETS: tuple[Target, ...] = (
         ("Latin---MPB", "Latin---Samba", "Latin---Batucada"),
         "baiao",
     ),
+    # P4 : le train beat country (caisse claire en croches ou doubles croches continues). Références : les 8 pièces Groove2Groove des styles dont le nom long dit « train beat » (`country_train_beat_straight.json`), PAS
+    # les pièces de `country_bluegrass` en général.
+    Target(
+        "gmd_country:train_beat", "gmd_country", "train_beat", ("sous_style", "train_beat"),
+        ("Folk, World, & Country---Country", "Folk, World, & Country---Honky Tonk"),
+        (
+            "Folk, World, & Country---Bluegrass", "Rock---Country Rock", "Folk, World, & Country---Hillbilly", "Rock---Rockabilly",
+            "Rock---Folk Rock", "Folk, World, & Country---Folk", "Blues---Country Blues",
+        ),
+        "country_sub:train_beat",
+    ),
     Target(
         "gmd_reggae", "gmd_reggae", None, None,
         ("Reggae---Reggae", "Reggae---Roots Reggae"),
