@@ -62,7 +62,7 @@ AA_TARGET = 0.03  # plancher de bruit A/A visé par les défauts (graines) : au-
 L4_CI = 0.90  # niveau de l'intervalle de la moyenne de base
 L4_DRAWS = 4000
 EPS = 1e-9
-DEFAULT_L3_SEEDS, DEFAULT_L3_BARS = 16, "air"   # `air` : un air complet du profil, mesuré sur le moteur (voir `engine_report.air_bars`)
+DEFAULT_L3_SEEDS, DEFAULT_L3_BARS = 64, "air"   # `air` : un air complet du profil, mesuré sur le moteur (voir `engine_report.air_bars`)
 DEFAULT_L4_SEEDS, DEFAULT_L4_BARS = 16, 32
 GRID_SHORT = {"default": "défaut", "user": "utilisateur"}
 MEAN = "mean"
@@ -419,7 +419,7 @@ def delta_interval(delta: float, base_boot: list[float | None], cand_boot: list[
 
 def aa_floor(aa: list[float | None]) -> float | None:
     """Plancher de bruit A/A : écart quadratique moyen entre les distances de deux moitiés disjointes des graines de la base
-    (appariées par tempo : `seed_resample.draw_plan`)."""
+    (appariées par classe et par tempo : `seed_resample.draw_plan`)."""
     values = np.asarray([x for x in aa if x is not None], dtype=float)
     return round(float(np.sqrt(np.mean(values ** 2))), 4) if values.size else None
 
@@ -580,11 +580,11 @@ def render(plan: Plan, result: dict[str, Any], meta: dict[str, Any], cand_l3: di
       f"{int(100 * DELTA_CI)} % du delta (bootstrap par graine, mêmes graines des deux côtés) exclut zéro échoue ; "
       f"L4, P(cible) moyenne sous l'intervalle à {int(100 * L4_CI)} % de la moyenne de base échoue ; « non concluant » et « sans base » ne bloquent pas.")
     w(f"- Plancher de bruit A/A : écart quadratique moyen entre les distances de {sr.SPLITS} partages de la base en deux moitiés disjointes de graines, "
-      f"appariées par tempo comme le sont les graines rejouées des deux côtés (moitiés de {meta['params']['l3'][0] // 2} graines : plus bruitées que "
+      f"appariées par feel, sous-style tiré et tempo comme le sont les graines rejouées des deux côtés (moitiés de {meta['params']['l3'][0] // 2} graines : plus bruitées que "
       f"l'échantillon entier, donc prudent). Visé : < {num(AA_TARGET, 2)}.")
     fm = result.get("floor_max")
     if fm:
-        flag = "" if fm["floor"] < AA_TARGET else f" — **au-dessus de {num(AA_TARGET, 2)}** : un écart de cet ordre se confond avec le tirage des graines, augmenter `L3_SEEDS`"
+        flag = "" if fm["floor"] < AA_TARGET else f" — **au-dessus de {num(AA_TARGET, 2)}** : un écart de cet ordre se confond avec le tirage des graines : seul l'intervalle du delta tranche (plus de graines, `L3_SEEDS`, le resserre lentement : la couche reste bruitée quand une métrique bascule d'une moitié à l'autre)"
         w(f"- Plancher le plus haut des couches : {num(fm['floor'])} ({fm['scope']} · {GRID_SHORT.get(fm['grid'], fm['grid'])} · {layer_name(fm['metric'])}){flag}.")
     w("")
     if bad:

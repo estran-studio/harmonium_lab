@@ -112,26 +112,44 @@ def seed_key(info: dict[str, Any]) -> tuple[str, str, float]:
     return (info.get("feel") or "", (info.get("session") or {}).get(SUB_STYLE_GROUP, ""), float(info.get("bpm") or 0.0))
 
 
+def matched_pairs(keys: Sequence[Any]) -> list[tuple[int, int]]:
+    """Paires de graines voisines : les graines de même classe (`key[:-1]`, ce que la graine tire de discret) sont classées par `key[-1]`
+    (le tempo) et appariées deux à deux ; dans une classe de taille impaire, la graine du milieu reste de côté (ni l'une ni l'autre moitié).
+    Une clé qui n'est pas un tuple est un tempo seul (une seule classe)."""
+    def classes(key: Any) -> Any:
+        return key[:-1] if isinstance(key, tuple) else ()
+
+    by_class: dict[Any, list[int]] = {}
+    for i in sorted(range(len(keys)), key=keys.__getitem__):
+        by_class.setdefault(classes(keys[i]), []).append(i)
+    pairs: list[tuple[int, int]] = []
+    for members in by_class.values():
+        if len(members) % 2:
+            del members[len(members) // 2]
+        pairs += [(members[k], members[k + 1]) for k in range(0, len(members), 2)]
+    return pairs
+
+
 def draw_plan(n: int, draws: int = DRAWS, splits: int = SPLITS, keys: Sequence[Any] | None = None
               ) -> tuple[np.ndarray, list[tuple[np.ndarray, np.ndarray]]]:
-    """Indices de graines : `draws` tirages de `n` avec remise ; `splits` partages disjoints en deux moitiés de `n // 2`.
+    """Indices de graines : `draws` tirages de `n` avec remise ; `splits` partages disjoints en deux moitiés de même taille.
 
-    Sans `keys`, les moitiés sont des permutations au hasard. Avec une clé par graine (`seed_key`), elles sont **appariées** : les graines
-    sont classées par clé, chaque paire de voisines est répartie au hasard entre les deux moitiés. Pourquoi : le candidat et la base
-    rejouent les mêmes graines, donc la même composition (tempo, feel, sous-style tirés) ; deux moitiés au hasard n'ont pas le même mélange,
-    ce qui gonfle le bruit de bien plus que celui de la comparaison (mesuré : « mise en place, tempo, swing » de `wjazzd_swing` 0,17 → 0,04
-    à 16 graines, `gmd_afrocuban:son` moyenne des couches 0,11 → 0,03 à 48).
+    Sans `keys`, les moitiés sont des permutations au hasard (`n // 2` graines chacune). Avec une clé par graine (`seed_key`), elles sont
+    **appariées** (`matched_pairs`) : chaque paire de voisines est répartie au hasard entre les deux moitiés, donc les deux moitiés ont
+    exactement les mêmes classes (feel, sous-style) et presque le même tempo. Pourquoi : le candidat et la base rejouent les mêmes
+    graines, donc la même composition ; deux moitiés au hasard n'ont pas le même mélange, ce qui gonfle le bruit de bien plus que celui
+    de la comparaison (mesuré : « mise en place, tempo, swing » de `wjazzd_swing` 0,17 → 0,04 à 16 graines).
 
     Ne dépend que de `(n, draws, splits, keys)` : la base et le candidat (même nombre de graines) reçoivent les mêmes tirages."""
     rng = np.random.default_rng(RESAMPLE_SEED)
     boot = rng.integers(0, n, size=(draws, n))
-    half = n // 2
-    if keys is None:
+    pairs = np.array(matched_pairs(keys), dtype=int).reshape(-1, 2) if keys is not None else None
+    if pairs is None or not len(pairs):
+        half = n // 2
         cuts = [rng.permutation(n) for _ in range(splits)]
         return boot, [(c[:half], c[half:2 * half]) for c in cuts]
-    pairs = np.array(sorted(range(n), key=keys.__getitem__)[:2 * half]).reshape(half, 2)
-    rows = np.arange(half)
-    flips = [rng.integers(0, 2, size=half) for _ in range(splits)]
+    rows = np.arange(len(pairs))
+    flips = [rng.integers(0, 2, size=len(pairs)) for _ in range(splits)]
     return boot, [(pairs[rows, f], pairs[rows, 1 - f]) for f in flips]
 
 

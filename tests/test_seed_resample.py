@@ -109,9 +109,9 @@ def test_draw_plan_odd_count_leaves_one_seed_out_of_each_split() -> None:
 
 
 def test_matched_halves_split_every_pair_of_neighbouring_tempos() -> None:
-    tempos = [100.0, 200.0, 101.0, 201.0, 102.0, 202.0, 103.0, 203.0, 150.0]   # 9 graines : la plus rapide est laissée de côté
-    order = np.argsort(tempos, kind="stable")
-    pairs = [{int(order[2 * k]), int(order[2 * k + 1])} for k in range(4)]
+    tempos = [100.0, 200.0, 101.0, 201.0, 102.0, 202.0, 103.0, 203.0, 150.0]   # 9 graines : celle du milieu (150) est laissée de côté
+    order = [int(i) for i in np.argsort(tempos, kind="stable") if tempos[i] != 150.0]
+    pairs = [{order[2 * k], order[2 * k + 1]} for k in range(4)]
     _, halves = sr.draw_plan(9, 5, 30, tempos)
     seen_first = set()
     for first, second in halves:
@@ -135,12 +135,16 @@ def test_matched_halves_remove_the_tempo_composition_noise() -> None:
 
 def test_seed_key_orders_by_feel_then_drawn_sub_style_then_tempo() -> None:
     seeds = [{"feel": "ternary", "session": {"sous_style": "son"}, "bpm": 90.0},
+             {"feel": "ternary", "session": {"sous_style": "son"}, "bpm": 95.0},
+             {"feel": "ternary", "session": {"sous_style": "son"}, "bpm": 92.0},
              {"feel": "straight", "session": {"sous_style": "mambo"}, "bpm": 140.0},
              {"feel": "straight", "session": {"sous_style": "mambo"}, "bpm": 120.0},
              {"feel": "straight", "session": {"sous_style": "bolero"}, "bpm": 200.0},
              {"feel": "straight", "bpm": 100.0}]                  # profil sans groupe `sous_style`, graine sans session
     keys = [sr.seed_key(s) for s in seeds]
-    assert sorted(range(5), key=keys.__getitem__) == [4, 3, 2, 1, 0]
-    _, halves = sr.draw_plan(5, 5, 30, keys)
-    for first, second in halves:   # les pairs de voisines (4, 3) et (2, 1) sont coupées en deux ; la graine 0 est laissée de côté
-        assert {int(first[0]), int(second[0])} == {4, 3} and {int(first[1]), int(second[1])} == {2, 1}
+    assert sorted(range(7), key=keys.__getitem__) == [6, 5, 4, 3, 0, 2, 1]
+    # une paire n'unit que des graines de même classe ; une classe impaire laisse de côté sa graine du milieu, une classe seule disparaît
+    assert sr.matched_pairs(keys) == [(4, 3), (0, 1)]
+    _, halves = sr.draw_plan(7, 5, 30, keys)
+    for first, second in halves:
+        assert {int(first[0]), int(second[0])} == {4, 3} and {int(first[1]), int(second[1])} == {0, 1}

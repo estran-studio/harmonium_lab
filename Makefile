@@ -515,12 +515,17 @@ judge: judge-run judge-report ## Juge externe : rendu, classement, rapport (voir
 #   Rejoue L3 (styles-distance, sous-styles par --force-variant) et L4 (judge, cibles du profil) pour le candidat ET pour la base
 #   (défaut : `main` du moteur, extrait et compilé dans ~/orca/harmonium-cache/style-check ; BASE_REF=autre-ref ; BASE_ENGINE_DIR
 #   et BASE_ENGINE_BIN pour un binaire déjà compilé — ses profils sont ceux de BASE_ENGINE_DIR). Règle (boucle-evaluation.md §4) :
-#   échec (code 1) si une distance L3 (sous-style × grille × couche) augmente de plus de 0,05, ou si P(cible) du juge tombe sous
-#   l'intervalle à 90 % de la base ; « non concluant » et « sans base » ne bloquent pas. Tableau avant/après/delta/verdict sur
-#   stdout et dans target/style-check/<profil>/README.md. PROFILE accepte plusieurs profils séparés par des espaces.
+#   échec (code 1) si une distance L3 (sous-style × grille × couche) se dégrade de plus de 0,05 ET que l'intervalle à 90 % du delta
+#   (bootstrap par graine, mêmes graines des deux côtés) exclut zéro, ou si P(cible) du juge tombe sous l'intervalle à 90 % de la
+#   base ; « non concluant » et « sans base » ne bloquent pas. Tableau avant/après/delta/IC90/plancher A/A/verdict sur stdout et dans
+#   target/style-check/<profil>/README.md. PROFILE accepte plusieurs profils séparés par des espaces.
 #   Sans VARIANTS ni ALL_EXPOSED : le profil sans variante seulement (les cibles du juge des sous-styles demandent la variante).
-#   L3_SEEDS (défaut 16) et L3_BARS (défaut 48) : taille de l'échantillon L3 ; deux profils de même loi de tirage s'écartent de ±0,08 par couche à 16 graines
-#   (021/G3), et 48 mesures ne couvrent que le premier chorus d'un arc de quatre : 64 graines × 176 mesures pour un profil à arc.
+#   L3_SEEDS (défaut 64) et L3_BARS (défaut `air` : un air complet du profil, fin d'air lue sur le moteur ; un nombre force des mesures) :
+#   taille de l'échantillon L3. Plancher de bruit A/A (deux moitiés de graines de la base, appariées par feel / sous-style / tempo) mesuré
+#   à 64 graines : swing ≤ 0,021 ; funk ≤ 0,03 sauf comping (0,045) et harmonie (0,088) ; afro-cubain (moyenne des couches 0,010 à 0,055)
+#   comping/harmonie 0,03–0,05 et « mise en place » jusqu'à 0,22 (sous-style son, grille utilisateur) : ces lignes sont marquées « > 0,03 »
+#   dans le tableau et seul l'intervalle du delta les tranche. Coût à froid (64 graines) : swing ≈ 5 min CPU, funk ≈ 4 min, afro-cubain
+#   avec ses 5 sous-styles ≈ 24 min CPU, par côté (la base est rejouée une fois par binaire) ; relancé sans changement : < 1 s.
 #   PROFILES_DIR : profils du candidat si ce n'est pas <ENGINE_DIR>/profiles. Caches réutilisés (mesures L3, clips du juge,
 #   rapport de chaque côté par empreinte binaire+profil) : relancer sans changement est immédiat. Mêmes prérequis que `make judge`.
 STYLE_CHECK_OUT ?= target/style-check
